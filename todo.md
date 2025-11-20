@@ -108,4 +108,6 @@
 - [x] Add inventory section to main landing page (hidden by default)
 - [x] Show inventory section on landing page after Free Analysis form submission
 - [x] Design corporation table with relevant details (name, age, state, price, funding capacity, etc.)
-- [ ] Add filtering/sorting functionality for inventory (future enhancement)
+- [x] Add state dropdown filter to inventory pages
+- [ ] Add age range filtering functionality (future enhancement)
+- [ ] Add sorting functionality for inventory (future enhancement)

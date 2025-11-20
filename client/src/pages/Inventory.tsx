@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { corporationInventory, type Corporation } from "@/data/inventory";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,12 +11,20 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { toast } from "sonner";
 
 export default function Inventory() {
   const [showInventory, setShowInventory] = useState(false);
+  const [selectedState, setSelectedState] = useState<string>("all");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -41,6 +49,20 @@ export default function Inventory() {
     setShowInventory(true);
     toast.success("Access granted! Viewing available corporations.");
   };
+
+  // Get unique states from inventory
+  const states = useMemo(() => {
+    const uniqueStates = Array.from(new Set(corporationInventory.map(corp => corp.state)));
+    return uniqueStates.sort();
+  }, []);
+
+  // Filter corporations by selected state
+  const filteredCorporations = useMemo(() => {
+    if (selectedState === "all") {
+      return corporationInventory;
+    }
+    return corporationInventory.filter(corp => corp.state === selectedState);
+  }, [selectedState]);
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('en-US', {
@@ -71,6 +93,29 @@ export default function Inventory() {
 
           {showInventory ? (
             <div className="space-y-8">
+              {/* Filter Controls */}
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white rounded-xl p-6 border-2 border-gray-200 shadow-lg">
+                <div className="flex items-center gap-3">
+                  <label className="font-semibold text-sm text-gray-700">Filter by State:</label>
+                  <Select value={selectedState} onValueChange={setSelectedState}>
+                    <SelectTrigger className="w-[200px] border-2">
+                      <SelectValue placeholder="All States" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All States</SelectItem>
+                      {states.map((state) => (
+                        <SelectItem key={state} value={state}>
+                          {state}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="text-gray-700 text-sm">
+                  Showing <span className="font-bold text-primary">{filteredCorporations.length}</span> corporation(s)
+                </div>
+              </div>
+
               {/* Inventory Table */}
               <div className="bg-white rounded-2xl shadow-xl border-2 border-gray-200 overflow-hidden">
                 <div className="overflow-x-auto">
@@ -88,7 +133,7 @@ export default function Inventory() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-200">
-                      {corporationInventory.map((corp) => (
+                      {filteredCorporations.map((corp) => (
                         <tr key={corp.id} className="hover:bg-gray-50 transition-colors">
                           <td className="px-6 py-4 text-sm font-semibold text-gray-900">{corp.name}</td>
                           <td className="px-6 py-4 text-sm text-gray-700">{corp.state}</td>
