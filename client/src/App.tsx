@@ -32,6 +32,9 @@ import Home from "./pages/Home";
 import Inventory from "./pages/Inventory";
 import Confirmation from "./pages/Confirmation";
 import BookWithRep from "./pages/BookWithRep";
+import Commissions from "@/pages/admin/Commissions";
+import Surveys from "@/pages/admin/Surveys";
+import Survey from "@/pages/Survey";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -61,6 +64,12 @@ function Router() {
       <Route path={"/admin/follow-ups"} component={AdminFollowUps} />
       <Route path={"/admin/messages"} component={AdminMessages} />
       <Route path={"/admin/profile"} component={AdminProfile} />
+            <Route path={"/admin/commissions"} component={Commissions} />
+      <Route path={"/admin/surveys"} component={Surveys} />
+      <Route path={"/survey/:token"} component={Survey} />
+            <Route path={"/admin/commissions"} component={Commissions} />
+      <Route path={"/admin/surveys"} component={Surveys} />
+      <Route path={"/survey/:token"} component={Survey} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

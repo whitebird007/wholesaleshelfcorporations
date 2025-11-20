@@ -202,10 +202,59 @@ export default function AdminDashboard() {
             </BarChart>
           </ResponsiveContainer>
         </Card>
+        {/* Quick Access Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <Link href="/admin/team">
+            <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer bg-gradient-to-br from-blue-50 to-blue-100 border-2 border-blue-200">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-blue-600 font-semibold mb-1">Team & Booking Links</p>
+                  <p className="text-xs text-blue-500">Manage sales reps</p>
+                </div>
+                <ArrowRight className="w-5 h-5 text-blue-600" />
+              </div>
+            </Card>
+          </Link>
 
-        {/* Recent Activity */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Recent Reservations */}
+          <Link href="/admin/commissions">
+            <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer bg-gradient-to-br from-green-50 to-green-100 border-2 border-green-200">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-green-600 font-semibold mb-1">Commission Tracking</p>
+                  <p className="text-xs text-green-500">Manage payments</p>
+                </div>
+                <DollarSign className="w-5 h-5 text-green-600" />
+              </div>
+            </Card>
+          </Link>
+
+          <Link href="/admin/surveys">
+            <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer bg-gradient-to-br from-purple-50 to-purple-100 border-2 border-purple-200">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-purple-600 font-semibold mb-1">Customer Surveys</p>
+                  <p className="text-xs text-purple-500">View feedback</p>
+                </div>
+                <Send className="w-5 h-5 text-purple-600" />
+              </div>
+            </Card>
+          </Link>
+
+          <Link href="/admin/analytics">
+            <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer bg-gradient-to-br from-orange-50 to-orange-100 border-2 border-orange-200">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-orange-600 font-semibold mb-1">Booking Analytics</p>
+                  <p className="text-xs text-orange-500">View metrics</p>
+                </div>
+                <BarChart3 className="w-5 h-5 text-orange-600" />
+              </div>
+            </Card>
+          </Link>
+        </div>
+
+        {/* Recent Activity Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">    {/* Recent Reservations */}
           <Card className="p-6 border-2 border-gray-200 shadow-lg bg-white">
             <div className="flex items-center gap-3 mb-6">
               <div className="p-2 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600">

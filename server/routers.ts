@@ -1291,6 +1291,336 @@ export const appRouter = router({
           responseRate: totalSent > 0 ? (totalResponses / totalSent) * 100 : 0,
         };
       }),
+
+    // Commission Tracking
+    getCommissionSettings: adminProcedure.query(async () => {
+      const db = await getDb();
+      if (!db) throw new Error('Database not available');
+      
+      const { commissionSettings, salesReps } = await import('../drizzle/schema');
+      
+      const settings = await db
+        .select({
+          id: commissionSettings.id,
+          salesRepId: commissionSettings.salesRepId,
+          commissionRate: commissionSettings.commissionRate,
+          commissionType: commissionSettings.commissionType,
+          flatRateAmount: commissionSettings.flatRateAmount,
+          paymentFrequency: commissionSettings.paymentFrequency,
+          minimumPayout: commissionSettings.minimumPayout,
+          isActive: commissionSettings.isActive,
+          repName: salesReps.name,
+          repEmail: salesReps.email,
+        })
+        .from(commissionSettings)
+        .leftJoin(salesReps, eq(commissionSettings.salesRepId, salesReps.id));
+      
+      return settings;
+    }),
+
+    updateCommissionSettings: adminProcedure
+      .input(z.object({
+        salesRepId: z.number(),
+        commissionRate: z.number(),
+        commissionType: z.enum(['percentage', 'flat_rate']),
+        flatRateAmount: z.number().optional(),
+        paymentFrequency: z.enum(['per_appointment', 'weekly', 'monthly']),
+        minimumPayout: z.number(),
+      }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        const { commissionSettings } = await import('../drizzle/schema');
+        
+        const existing = await db
+          .select()
+          .from(commissionSettings)
+          .where(eq(commissionSettings.salesRepId, input.salesRepId))
+          .limit(1);
+        
+        if (existing.length > 0) {
+          await db
+            .update(commissionSettings)
+            .set({
+              commissionRate: input.commissionRate,
+              commissionType: input.commissionType,
+              flatRateAmount: input.flatRateAmount,
+              paymentFrequency: input.paymentFrequency,
+              minimumPayout: input.minimumPayout,
+            })
+            .where(eq(commissionSettings.salesRepId, input.salesRepId));
+        } else {
+          await db.insert(commissionSettings).values({
+            salesRepId: input.salesRepId,
+            commissionRate: input.commissionRate,
+            commissionType: input.commissionType,
+            flatRateAmount: input.flatRateAmount,
+            paymentFrequency: input.paymentFrequency,
+            minimumPayout: input.minimumPayout,
+            isActive: 1,
+          });
+        }
+        
+        return { success: true };
+      }),
+
+    getCommissionRecords: adminProcedure
+      .input(z.object({
+        salesRepId: z.number().optional(),
+        status: z.enum(['pending', 'approved', 'paid', 'cancelled']).optional(),
+      }))
+      .query(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        const { commissionRecords, salesReps, strategyCallAppointments } = 
+          await import('../drizzle/schema');
+        
+        let conditions = [];
+        if (input.salesRepId) {
+          conditions.push(eq(commissionRecords.salesRepId, input.salesRepId));
+        }
+        if (input.status) {
+          conditions.push(eq(commissionRecords.status, input.status));
+        }
+        
+        const records = await db
+          .select({
+            id: commissionRecords.id,
+            appointmentId: commissionRecords.appointmentId,
+            salesRepId: commissionRecords.salesRepId,
+            repName: salesReps.name,
+            baseAmount: commissionRecords.baseAmount,
+            commissionRate: commissionRecords.commissionRate,
+            commissionAmount: commissionRecords.commissionAmount,
+            status: commissionRecords.status,
+            paidDate: commissionRecords.paidDate,
+            paymentMethod: commissionRecords.paymentMethod,
+            paymentReference: commissionRecords.paymentReference,
+            createdAt: commissionRecords.createdAt,
+            customerName: strategyCallAppointments.customerName,
+            appointmentDate: strategyCallAppointments.appointmentDate,
+          })
+          .from(commissionRecords)
+          .leftJoin(salesReps, eq(commissionRecords.salesRepId, salesReps.id))
+          .leftJoin(strategyCallAppointments, 
+            eq(commissionRecords.appointmentId, strategyCallAppointments.id))
+          .where(conditions.length > 0 ? and(...conditions) : undefined)
+          .orderBy(desc(commissionRecords.createdAt));
+        
+        return records;
+      }),
+
+    markCommissionPaid: adminProcedure
+      .input(z.object({
+        commissionId: z.number(),
+        paymentMethod: z.string(),
+        paymentReference: z.string(),
+        notes: z.string().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        const { commissionRecords } = await import('../drizzle/schema');
+        
+        await db
+          .update(commissionRecords)
+          .set({
+            status: 'paid',
+            paidDate: new Date(),
+            paymentMethod: input.paymentMethod,
+            paymentReference: input.paymentReference,
+            notes: input.notes,
+          })
+          .where(eq(commissionRecords.id, input.commissionId));
+        
+        return { success: true };
+      }),
+
+    getCommissionStats: adminProcedure
+      .input(z.object({
+        salesRepId: z.number().optional(),
+      }))
+      .query(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        const { commissionRecords } = await import('../drizzle/schema');
+        
+        const conditions = input.salesRepId 
+          ? [eq(commissionRecords.salesRepId, input.salesRepId)]
+          : [];
+        
+        const records = await db
+          .select()
+          .from(commissionRecords)
+          .where(conditions.length > 0 ? and(...conditions) : undefined);
+        
+        const totalEarned = records
+          .filter(r => r.status === 'paid')
+          .reduce((sum, r) => sum + r.commissionAmount, 0);
+        
+        const pendingAmount = records
+          .filter(r => r.status === 'pending' || r.status === 'approved')
+          .reduce((sum, r) => sum + r.commissionAmount, 0);
+        
+        const totalRecords = records.length;
+        const paidRecords = records.filter(r => r.status === 'paid').length;
+        
+        return {
+          totalEarned,
+          pendingAmount,
+          totalRecords,
+          paidRecords,
+          averageCommission: totalRecords > 0 
+            ? Math.round(records.reduce((sum, r) => sum + r.commissionAmount, 0) / totalRecords)
+            : 0,
+        };
+      }),
+
+    // Satisfaction Surveys
+    getSurveyStats: adminProcedure.query(async () => {
+      const db = await getDb();
+      if (!db) throw new Error('Database not available');
+      
+      const { satisfactionSurveys, surveyResponses } = await import('../drizzle/schema');
+      
+      const surveys = await db.select().from(satisfactionSurveys);
+      const responses = await db.select().from(surveyResponses);
+      
+      const totalSent = surveys.length;
+      const totalCompleted = surveys.filter(s => s.isCompleted === 1).length;
+      const completionRate = totalSent > 0 ? (totalCompleted / totalSent) * 100 : 0;
+      
+      const avgOverallRating = responses.length > 0
+        ? responses.reduce((sum, r) => sum + r.overallRating, 0) / responses.length
+        : 0;
+      
+      const recommendCount = responses.filter(r => r.wouldRecommend === 1).length;
+      const recommendRate = responses.length > 0 
+        ? (recommendCount / responses.length) * 100 
+        : 0;
+      
+      return {
+        totalSent,
+        totalCompleted,
+        completionRate,
+        avgOverallRating,
+        recommendRate,
+      };
+    }),
+
+    getSurveyResponses: adminProcedure.query(async () => {
+      const db = await getDb();
+      if (!db) throw new Error('Database not available');
+      
+      const { surveyResponses, satisfactionSurveys, salesReps } = 
+        await import('../drizzle/schema');
+      
+      const responses = await db
+        .select({
+          id: surveyResponses.id,
+          customerName: satisfactionSurveys.customerName,
+          customerEmail: satisfactionSurveys.customerEmail,
+          repName: salesReps.name,
+          overallRating: surveyResponses.overallRating,
+          repRating: surveyResponses.repRating,
+          repFeedback: surveyResponses.repFeedback,
+          communicationRating: surveyResponses.communicationRating,
+          professionalismRating: surveyResponses.professionalismRating,
+          knowledgeRating: surveyResponses.knowledgeRating,
+          generalFeedback: surveyResponses.generalFeedback,
+          suggestions: surveyResponses.suggestions,
+          wouldRecommend: surveyResponses.wouldRecommend,
+          createdAt: surveyResponses.createdAt,
+        })
+        .from(surveyResponses)
+        .leftJoin(satisfactionSurveys, eq(surveyResponses.surveyId, satisfactionSurveys.id))
+        .leftJoin(salesReps, eq(satisfactionSurveys.salesRepId, salesReps.id))
+        .orderBy(desc(surveyResponses.createdAt));
+      
+      return responses;
+    }),
+  }),
+
+  // Public Survey Routes
+  surveys: router({
+    getSurveyByToken: publicProcedure
+      .input(z.object({ token: z.string() }))
+      .query(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        const { satisfactionSurveys, salesReps } = await import('../drizzle/schema');
+        
+        const [survey] = await db
+          .select({
+            id: satisfactionSurveys.id,
+            customerName: satisfactionSurveys.customerName,
+            repName: salesReps.name,
+            isCompleted: satisfactionSurveys.isCompleted,
+          })
+          .from(satisfactionSurveys)
+          .leftJoin(salesReps, eq(satisfactionSurveys.salesRepId, salesReps.id))
+          .where(eq(satisfactionSurveys.surveyToken, input.token))
+          .limit(1);
+        
+        return survey || null;
+      }),
+    
+    submitSurveyResponse: publicProcedure
+      .input(z.object({
+        token: z.string(),
+        overallRating: z.number().min(1).max(5),
+        repRating: z.number().min(1).max(5),
+        repFeedback: z.string(),
+        communicationRating: z.number().min(1).max(5).optional(),
+        professionalismRating: z.number().min(1).max(5).optional(),
+        knowledgeRating: z.number().min(1).max(5).optional(),
+        generalFeedback: z.string(),
+        suggestions: z.string(),
+        wouldRecommend: z.boolean(),
+      }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        const { satisfactionSurveys, surveyResponses } = await import('../drizzle/schema');
+        
+        const [survey] = await db
+          .select()
+          .from(satisfactionSurveys)
+          .where(eq(satisfactionSurveys.surveyToken, input.token))
+          .limit(1);
+        
+        if (!survey) throw new Error('Survey not found');
+        if (survey.isCompleted) throw new Error('Survey already completed');
+        
+        await db.insert(surveyResponses).values({
+          surveyId: survey.id,
+          overallRating: input.overallRating,
+          repRating: input.repRating,
+          repFeedback: input.repFeedback,
+          communicationRating: input.communicationRating,
+          professionalismRating: input.professionalismRating,
+          knowledgeRating: input.knowledgeRating,
+          generalFeedback: input.generalFeedback,
+          suggestions: input.suggestions,
+          wouldRecommend: input.wouldRecommend ? 1 : 0,
+        });
+        
+        await db
+          .update(satisfactionSurveys)
+          .set({
+            isCompleted: 1,
+            completedAt: new Date(),
+          })
+          .where(eq(satisfactionSurveys.id, survey.id));
+        
+        return { success: true };
+      }),
   }),
 });
 

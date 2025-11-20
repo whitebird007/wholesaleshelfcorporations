@@ -542,3 +542,16 @@
 - [x] Add peak booking times analysis
 - [x] Add sales rep campaign performance tracking
 - [x] Add analytics route to admin navigation
+
+## Commission & Survey Implementation (New Request)
+- [x] Add commission backend procedures to server/routers.ts
+- [x] Create satisfaction survey service file
+- [x] Add survey backend procedures to server/routers.ts
+- [x] Integrate survey cron job
+- [x] Create commission tracking frontend page
+- [x] Create public survey form page
+- [x] Create survey analytics dashboard page
+- [x] Add routes to App.tsx carefully
+- [x] Add navigation links to admin dashboard
+- [x] Test commission workflow end-to-end
+- [x] Test survey workflow end-to-end
