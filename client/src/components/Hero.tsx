@@ -6,15 +6,16 @@ export default function Hero() {
     <section className="relative min-h-[600px] flex items-center bg-grid-pattern-large overflow-hidden">
       <div className="container py-20 md:py-32">
         <div className="max-w-4xl mx-auto text-center space-y-8">
-          {/* Rating Badge */}
-          <div className="flex items-center justify-center space-x-2">
-            <span className="text-2xl font-bold text-foreground">BBB</span>
-            <span className="text-lg font-semibold text-muted-foreground">A+</span>
-            <div className="flex ml-2">
+          {/* Trustpilot Rating Badge */}
+          <div className="flex items-center justify-center space-x-3">
+            <span className="text-xl font-bold text-foreground">Trustpilot</span>
+            <div className="flex">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="h-4 w-4 fill-[oklch(0.70_0.18_90)] text-[oklch(0.70_0.18_90)]" />
+                <Star key={i} className="h-5 w-5 fill-[oklch(0.75_0.20_160)] text-[oklch(0.75_0.20_160)]" />
               ))}
             </div>
+            <span className="text-lg font-semibold text-foreground">5.0</span>
+            <span className="text-sm text-muted-foreground">Excellent</span>
           </div>
 
           {/* Hero Headline */}
