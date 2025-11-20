@@ -241,3 +241,12 @@
 - [ ] Save template settings to database
 - [ ] Update email sending functions to use custom templates
 - [ ] Add preview functionality for email templates
+
+## Landing Page Inventory Preview
+- [x] Add inventory preview section to landing page with View Inventory button
+- [x] Create form modal that opens when View Inventory is clicked
+- [x] Check localStorage for existing 24-hour session before showing form
+- [x] Redirect to /inventory page after form submission
+- [x] Store submission timestamp in localStorage with 24-hour expiry
+- [x] Show different button states (Unlock Access vs View Inventory) based on access status
+- [x] Display access expiry information to users

@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import TrustBadges from "@/components/TrustBadges";
 import FreeAnalysisForm from "@/components/FreeAnalysisForm";
 import InventorySection from "@/components/InventorySection";
+import InventoryPreview from "@/components/InventoryPreview";
 import Benefits from "@/components/Benefits";
 import Services from "@/components/Services";
 import FreeFeatures from "@/components/FreeFeatures";
@@ -62,6 +63,7 @@ export default function Home() {
             <InventorySection />
           </div>
         )}
+        <InventoryPreview />
         <Benefits />
         <Services />
         <FreeFeatures />
