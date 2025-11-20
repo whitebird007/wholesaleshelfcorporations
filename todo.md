@@ -66,3 +66,4 @@
 - [x] Increase logo size without changing header height
 - [x] Generate new logo with correct capitalization (WholesaleShelfCorporations with lowercase 's' in 'sale')
 - [x] Reduce header vertical height without changing logo size
+- [x] Generate logo with transparent background to reduce vertical space
