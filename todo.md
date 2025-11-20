@@ -57,3 +57,4 @@
 
 ## User Requested Changes
 - [x] Replace BBB rating badge with Trustpilot 5-star reviews in Hero section
+- [x] Redesign navigation menu to be more elegant and modern (remove colorful borders)

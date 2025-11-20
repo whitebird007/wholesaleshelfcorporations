@@ -5,12 +5,12 @@ import { useState } from "react";
 import { Link } from "wouter";
 
 const navItems = [
-  { name: "INVENTORY", href: "#inventory", borderColor: "border-t-[3px] border-[oklch(0.65_0.20_45)]" },
-  { name: "FEATURES", href: "#features", borderColor: "border-t-[3px] border-[oklch(0.60_0.25_300)]" },
-  { name: "FUNDING", href: "#funding", borderColor: "border-t-[3px] border-[oklch(0.60_0.15_200)]" },
-  { name: "PRICING", href: "#pricing", borderColor: "border-t-[3px] border-[oklch(0.65_0.22_340)]" },
-  { name: "FAQS", href: "#faqs", borderColor: "border-t-[3px] border-[oklch(0.70_0.18_90)]" },
-  { name: "CONTACT", href: "#contact", borderColor: "border-t-[3px] border-[oklch(0.55_0.22_25)]" },
+  { name: "Inventory", href: "#inventory" },
+  { name: "Features", href: "#features" },
+  { name: "Funding", href: "#funding" },
+  { name: "Pricing", href: "#pricing" },
+  { name: "FAQs", href: "#faqs" },
+  { name: "Contact", href: "#contact" },
 ];
 
 export default function Header() {
@@ -31,9 +31,10 @@ export default function Header() {
               <a
                 key={item.name}
                 href={item.href}
-                className={`px-4 py-2 text-sm font-medium text-foreground hover:text-primary transition-colors ${item.borderColor} rounded-sm`}
+                className="relative px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors group"
               >
                 {item.name}
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
               </a>
             ))}
           </nav>
@@ -70,12 +71,12 @@ export default function Header() {
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <div className="md:hidden py-4 space-y-2">
+          <div className="md:hidden py-4 space-y-1">
             {navItems.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
-                className={`block px-4 py-2 text-sm font-medium text-foreground hover:text-primary transition-colors ${item.borderColor} rounded-sm`}
+                className="block px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {item.name}
