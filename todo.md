@@ -119,3 +119,16 @@
 - [x] Integrate SendGrid email backend for reservation form submissions
 - [x] Connect forms to backend API with tRPC procedures
 - [ ] User needs to provide SendGrid API key in Settings to enable email notifications
+
+## Admin Dashboard Features
+- [x] Create admin route protection middleware (role-based access)
+- [x] Build admin dashboard layout with sidebar navigation
+- [x] Create dashboard overview page with statistics cards
+- [x] Implement reservations management table with status updates
+- [x] Implement analysis requests management table with status updates
+- [x] Create corporation inventory management interface (CRUD operations)
+- [x] Add admin settings page
+- [x] Add admin profile page
+- [x] Create tRPC procedures for admin operations (get all reservations, update statuses, manage inventory)
+- [x] Style admin dashboard to match landing page design (gradients, colors, typography)
+- [x] Implement search and filtering in admin tables

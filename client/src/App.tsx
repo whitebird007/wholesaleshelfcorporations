@@ -2,6 +2,12 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
+import AdminDashboard from "@/pages/admin/Dashboard";
+import AdminReservations from "@/pages/admin/Reservations";
+import AdminAnalysisRequests from "@/pages/admin/AnalysisRequests";
+import AdminInventoryManagement from "@/pages/admin/InventoryManagement";
+import AdminSettings from "@/pages/admin/Settings";
+import AdminProfile from "@/pages/admin/Profile";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
@@ -13,6 +19,12 @@ function Router() {
     <Switch>
       <Route path={"/"} component={Home} />
       <Route path="/inventory" component={Inventory} />
+      <Route path={"/admin"} component={AdminDashboard} />
+      <Route path={"/admin/reservations"} component={AdminReservations} />
+      <Route path={"/admin/analysis-requests"} component={AdminAnalysisRequests} />
+      <Route path={"/admin/inventory"} component={AdminInventoryManagement} />
+      <Route path={"/admin/settings"} component={AdminSettings} />
+      <Route path={"/admin/profile"} component={AdminProfile} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

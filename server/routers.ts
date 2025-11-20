@@ -3,8 +3,12 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { z } from "zod";
-import { createReservation, createAnalysisRequest } from "./db";
+import { createReservation, createAnalysisRequest, getAllReservations, getAllAnalysisRequests } from "./db";
 import { sendReservationNotification, sendReservationConfirmation } from "./_core/sendgrid";
+import { adminProcedure } from "./_core/adminProcedure";
+import { eq } from "drizzle-orm";
+import { reservations, analysisRequests } from "../drizzle/schema";
+import { getDb } from "./db";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -61,6 +65,63 @@ export const appRouter = router({
       }))
       .mutation(async ({ input }) => {
         await createAnalysisRequest(input);
+        return { success: true };
+      }),
+  }),
+
+  // Admin procedures
+  admin: router({
+    getStats: adminProcedure.query(async () => {
+      const allReservations = await getAllReservations();
+      const allAnalysisRequests = await getAllAnalysisRequests();
+      
+      return {
+        totalReservations: allReservations.length,
+        pendingReservations: allReservations.filter(r => r.status === 'pending').length,
+        totalAnalysisRequests: allAnalysisRequests.length,
+        availableInventory: 20, // Static for now
+        recentReservations: allReservations.slice(0, 5),
+        recentAnalysisRequests: allAnalysisRequests.slice(0, 5),
+      };
+    }),
+
+    getAllReservations: adminProcedure.query(async () => {
+      return await getAllReservations();
+    }),
+
+    updateReservationStatus: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        status: z.enum(['pending', 'contacted', 'completed', 'cancelled']),
+      }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        await db.update(reservations)
+          .set({ status: input.status })
+          .where(eq(reservations.id, input.id));
+        
+        return { success: true };
+      }),
+
+    getAllAnalysisRequests: adminProcedure.query(async () => {
+      return await getAllAnalysisRequests();
+    }),
+
+    updateAnalysisRequestStatus: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        status: z.enum(['new', 'in_progress', 'completed']),
+      }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        await db.update(analysisRequests)
+          .set({ status: input.status })
+          .where(eq(analysisRequests.id, input.id));
+        
         return { success: true };
       }),
   }),
