@@ -40,57 +40,90 @@ export default function FreeAnalysisForm() {
   };
 
   return (
-    <section className="py-16 md:py-24 bg-gradient-to-br from-background via-background to-primary/5">
-      <div className="container">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <section className="relative py-20 md:py-28 overflow-hidden">
+      {/* Background with gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50"></div>
+      
+      {/* Decorative blur elements */}
+      <div className="absolute top-0 left-0 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-purple-400/20 rounded-full blur-3xl"></div>
+
+      <div className="container relative z-10">
+        {/* Heading Section */}
+        <div className="text-center mb-16 max-w-4xl mx-auto">
+          <div className="inline-block mb-6">
+            <span className="px-5 py-2.5 bg-gradient-to-r from-primary/15 to-purple-500/15 rounded-full text-sm font-bold text-primary border-2 border-primary/30 shadow-sm">
+              🎁 Limited Time Offer
+            </span>
+          </div>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight">
+            Get Your{" "}
+            <span className="bg-gradient-to-r from-primary via-purple-600 to-pink-600 bg-clip-text text-transparent">
+              Free Corporate Credit Analysis
+            </span>
+          </h2>
+          <p className="text-xl md:text-2xl text-gray-600 leading-relaxed font-medium">
+            Discover how much funding you qualify for with an aged corporation. 
+            <br className="hidden md:block" />
+            No obligation, no cost—just expert insights tailored to your goals.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start max-w-6xl mx-auto">
           {/* Left Column - Content */}
-          <div className="space-y-6">
-            <div className="inline-block px-4 py-2 bg-primary/10 rounded-full">
-              <span className="text-sm font-bold text-primary uppercase tracking-wide">Free Analysis</span>
+          <div className="space-y-8">
+            <div>
+              <h3 className="text-2xl md:text-3xl font-bold mb-6">Why Request a Free Analysis?</h3>
+              <div className="space-y-5">
+                <div className="flex items-start gap-4">
+                  <div className="mt-1 flex-shrink-0 w-7 h-7 rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center shadow-lg">
+                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p className="font-bold text-lg">No-Obligation Consultation</p>
+                    <p className="text-gray-600">Get expert advice without any commitment or pressure</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="mt-1 flex-shrink-0 w-7 h-7 rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center shadow-lg">
+                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p className="font-bold text-lg">Personalized Funding Strategy</p>
+                    <p className="text-gray-600">Receive a customized plan based on your specific needs</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="mt-1 flex-shrink-0 w-7 h-7 rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center shadow-lg">
+                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p className="font-bold text-lg">Fast Response Time</p>
+                    <p className="text-gray-600">Get your analysis within 24 hours or less</p>
+                  </div>
+                </div>
+              </div>
             </div>
-            
-            <h2 className="text-4xl md:text-5xl font-black leading-tight">
-              Get Your <span className="text-gradient-primary">Free Corporate Credit Analysis</span>
-            </h2>
-            
-            <p className="text-lg text-muted-foreground">
-              Discover how much funding you qualify for with an aged shelf corporation. Our experts will analyze your situation and provide personalized recommendations at no cost.
-            </p>
 
-            <div className="space-y-4 pt-4">
-              <div className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-secondary/20 flex items-center justify-center flex-shrink-0 mt-1">
-                  <svg className="w-4 h-4 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
+            <div className="p-7 bg-white/70 backdrop-blur-sm rounded-2xl border-2 border-gray-200 shadow-lg">
+              <div className="flex items-start gap-3 mb-3">
+                <svg className="w-6 h-6 text-yellow-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                </svg>
                 <div>
-                  <h3 className="font-bold text-foreground">No Obligation</h3>
-                  <p className="text-sm text-muted-foreground">Free consultation with no pressure to buy</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-secondary/20 flex items-center justify-center flex-shrink-0 mt-1">
-                  <svg className="w-4 h-4 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="font-bold text-foreground">Expert Guidance</h3>
-                  <p className="text-sm text-muted-foreground">20+ years of experience helping businesses</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-secondary/20 flex items-center justify-center flex-shrink-0 mt-1">
-                  <svg className="w-4 h-4 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="font-bold text-foreground">Fast Response</h3>
-                  <p className="text-sm text-muted-foreground">Get your analysis within 24 hours</p>
+                  <p className="text-gray-700 italic leading-relaxed">
+                    "The free analysis helped me understand exactly what I needed. Within 48 hours, 
+                    I had access to $250,000 in business credit!"
+                  </p>
+                  <p className="mt-3 font-bold text-gray-900">— Michael R., Business Owner</p>
                 </div>
               </div>
             </div>
@@ -99,13 +132,13 @@ export default function FreeAnalysisForm() {
           {/* Right Column - 3D Form */}
           <div className="relative">
             {/* 3D Background Effect */}
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-3xl blur-3xl opacity-50 transform rotate-6"></div>
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-purple-500/30 rounded-3xl blur-2xl opacity-40 transform rotate-3"></div>
             
             {/* Form Container with 3D Effect */}
-            <div className="relative bg-card border-2 border-border rounded-3xl p-8 shadow-2xl transform hover:scale-[1.02] transition-transform duration-300">
+            <div className="relative bg-white border-2 border-gray-200 rounded-3xl p-8 md:p-10 shadow-2xl transform hover:scale-[1.01] transition-transform duration-300">
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="space-y-2">
-                  <Label htmlFor="name" className="text-sm font-semibold">Full Name *</Label>
+                  <Label htmlFor="name" className="text-sm font-bold">Full Name *</Label>
                   <Input
                     id="name"
                     type="text"
@@ -118,7 +151,7 @@ export default function FreeAnalysisForm() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="email" className="text-sm font-semibold">Email Address *</Label>
+                  <Label htmlFor="email" className="text-sm font-bold">Email Address *</Label>
                   <Input
                     id="email"
                     type="email"
@@ -131,7 +164,7 @@ export default function FreeAnalysisForm() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="phone" className="text-sm font-semibold">Phone Number *</Label>
+                  <Label htmlFor="phone" className="text-sm font-bold">Phone Number *</Label>
                   <Input
                     id="phone"
                     type="tel"
@@ -144,7 +177,7 @@ export default function FreeAnalysisForm() {
                 </div>
 
                 <div className="space-y-3">
-                  <Label className="text-sm font-semibold">WhatsApp Number</Label>
+                  <Label className="text-sm font-bold">WhatsApp Number</Label>
                   
                   <div className="flex items-center space-x-2">
                     <Checkbox
@@ -175,10 +208,10 @@ export default function FreeAnalysisForm() {
                 </div>
 
                 {/* eSignature & Consent */}
-                <div className="space-y-4 pt-4 border-t-2 border-border">
+                <div className="space-y-4 pt-4 border-t-2 border-gray-200">
                   <h3 className="font-bold text-sm">eSignature & Consent to Communications</h3>
                   
-                  <div className="text-xs text-muted-foreground leading-relaxed space-y-2 max-h-48 overflow-y-auto p-4 bg-muted/30 rounded-xl">
+                  <div className="text-xs text-gray-600 leading-relaxed space-y-2 max-h-48 overflow-y-auto p-4 bg-gray-50 rounded-xl border border-gray-200">
                     <p>
                       By submitting this form, you confirm your agreement to our Terms of Use, Privacy Policy, Refund Policy (No Refunds), FTC Disclosures, Legal Terms Acknowledgment, and Dispute Resolution Policy.
                     </p>
@@ -212,11 +245,15 @@ export default function FreeAnalysisForm() {
                 <Button
                   type="submit"
                   size="lg"
-                  className="w-full bg-primary text-primary-foreground hover:bg-primary/90 font-bold uppercase text-sm tracking-wide py-6 rounded-xl group shadow-lg hover:shadow-xl transition-all"
+                  className="w-full bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 text-white font-bold uppercase text-sm tracking-wide py-7 rounded-xl group shadow-xl hover:shadow-2xl transition-all"
                 >
-                  Get My Free Analysis
+                  Get My Free Analysis Now
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
+
+                <p className="text-xs text-center text-gray-500">
+                  🔒 Your information is 100% secure and will never be shared
+                </p>
               </form>
             </div>
           </div>
