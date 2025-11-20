@@ -1,10 +1,13 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Star } from "lucide-react";
+import { ArrowRight, Star, Play } from "lucide-react";
+import { useState } from "react";
 
 export default function Hero() {
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+
   return (
     <section className="relative min-h-[600px] flex items-center bg-grid-pattern-large overflow-hidden">
-      <div className="container py-20 md:py-32">
+      <div className="container py-12 md:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Column - Content */}
           <div className="space-y-8">
@@ -74,24 +77,39 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column - Video */}
-          <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border-4 border-primary/20">
-            {/* Placeholder for video - replace src with your actual video URL */}
-            <iframe
-              className="w-full h-full"
-              src="https://www.youtube.com/embed/dQw4w9WgXcQ"
-              title="Wholesale Shelf Corporations Video"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            ></iframe>
-            {/* Alternative: If you want a placeholder until you have a video */}
-            {/* <div className="w-full h-full bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
-              <div className="text-center space-y-4">
-                <div className="text-6xl">🎥</div>
-                <p className="text-lg font-semibold text-muted-foreground">Video Coming Soon</p>
-                <p className="text-sm text-muted-foreground">Learn how aged corporations can help your business</p>
+          {/* Right Column - Video with Thumbnail */}
+          <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-2xl">
+            {!isVideoPlaying ? (
+              // Thumbnail with Play Button
+              <div 
+                className="relative w-full h-full cursor-pointer group"
+                onClick={() => setIsVideoPlaying(true)}
+              >
+                <img 
+                  src="/video-thumbnail.png" 
+                  alt="Corporate Credit & Financing Video" 
+                  className="w-full h-full object-cover"
+                />
+                {/* Play Button Overlay */}
+                <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/30 transition-colors">
+                  <div className="w-20 h-20 rounded-full bg-primary/90 group-hover:bg-primary flex items-center justify-center transform group-hover:scale-110 transition-transform shadow-2xl">
+                    <Play className="w-10 h-10 text-white ml-1" fill="white" />
+                  </div>
+                </div>
               </div>
-            </div> */}
+            ) : (
+              // Wistia Video
+              <div className="relative w-full h-full">
+                <iframe
+                  src="https://fast.wistia.net/embed/iframe/5vitcrql8p?videoFoam=true&autoplay=1"
+                  title="Corporate Credit & Financing"
+                  allow="autoplay; fullscreen"
+                  allowFullScreen
+                  className="absolute top-0 left-0 w-full h-full"
+                  data-testid="video-hero-wistia"
+                />
+              </div>
+            )}
           </div>
         </div>
       </div>

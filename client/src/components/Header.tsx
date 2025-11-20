@@ -31,7 +31,7 @@ export default function Header() {
       </div>
 
       {/* Main Header */}
-      <header className="sticky top-[40px] z-40 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="sticky top-[40px] z-40 w-full bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container">
           <div className="flex items-center justify-between py-0.5 gap-8">
           {/* Logo - Left Side */}

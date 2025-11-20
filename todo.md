@@ -71,3 +71,7 @@
 - [x] Reduce white space in header (above/below) while keeping logo size the same
 - [x] Increase logo size slightly and reduce header vertical padding to eliminate empty space
 - [x] Redesign Hero section with two-column layout (content left, video iframe right)
+- [x] Replace YouTube video with Wistia video iframe
+- [x] Add thumbnail image with play button overlay for video
+- [x] Remove border line separator between header and hero section
+- [x] Move Hero section closer to header by reducing padding
