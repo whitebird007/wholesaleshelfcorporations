@@ -79,3 +79,25 @@ export const analysisRequests = mysqlTable("analysisRequests", {
 
 export type AnalysisRequest = typeof analysisRequests.$inferSelect;
 export type InsertAnalysisRequest = typeof analysisRequests.$inferInsert;
+
+/**
+ * Messages table for customer-admin communication
+ * Stores messages between customers and admin team
+ */
+export const messages = mysqlTable("messages", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // Message details
+  reservationId: int("reservationId"),
+  senderEmail: varchar("senderEmail", { length: 320 }).notNull(),
+  senderName: varchar("senderName", { length: 255 }),
+  senderRole: mysqlEnum("senderRole", ["customer", "admin"]).notNull(),
+  message: text("message").notNull(),
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  readAt: timestamp("readAt"),
+});
+
+export type Message = typeof messages.$inferSelect;
+export type InsertMessage = typeof messages.$inferInsert;

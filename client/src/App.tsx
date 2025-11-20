@@ -1,6 +1,9 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
+import CustomerPortal from "@/pages/customer/Portal";
+import CustomerReservations from "@/pages/customer/Reservations";
+import CustomerProfile from "@/pages/customer/Profile";
 import { Route, Switch } from "wouter";
 import AdminDashboard from "@/pages/admin/Dashboard";
 import AdminReservations from "@/pages/admin/Reservations";
@@ -19,6 +22,9 @@ function Router() {
     <Switch>
       <Route path={"/"} component={Home} />
       <Route path="/inventory" component={Inventory} />
+      <Route path="/portal" component={CustomerPortal} />
+      <Route path="/portal/reservations" component={CustomerReservations} />
+      <Route path="/portal/profile" component={CustomerProfile} />
       <Route path={"/admin"} component={AdminDashboard} />
       <Route path={"/admin/reservations"} component={AdminReservations} />
       <Route path={"/admin/analysis-requests"} component={AdminAnalysisRequests} />

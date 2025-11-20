@@ -77,6 +77,39 @@ export const appRouter = router({
       }),
   }),
 
+  // Customer procedures
+  customer: router({  
+    getMyReservations: publicProcedure.query(async ({ ctx }) => {
+      if (!ctx.user) {
+        throw new Error('Not authenticated');
+      }
+      
+      const userEmail = ctx.user.email;
+      const allReservations = await getAllReservations();
+      // Filter reservations by user email
+      return allReservations.filter((r: any) => r.email === userEmail);
+    }),
+    
+    getMyDocuments: publicProcedure.query(async ({ ctx }) => {
+      if (!ctx.user) {
+        throw new Error('Not authenticated');
+      }
+      
+      const userEmail = ctx.user.email;
+      // Return documents for user's reservations
+      const allReservations = await getAllReservations();
+      const userReservations = allReservations.filter((r: any) => r.email === userEmail && r.status === 'completed');
+      
+      return userReservations.map((r: any) => ({
+        id: r.id,
+        corporationName: r.corporationName,
+        documentType: 'Corporation Certificate',
+        uploadedAt: r.createdAt,
+        downloadUrl: `/api/documents/${r.id}/certificate.pdf`, // Placeholder
+      }));
+    }),
+  }),
+
   // Admin procedures
   admin: router({
     getStats: adminProcedure.query(async () => {

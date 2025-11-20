@@ -176,3 +176,34 @@
 - [ ] Create follow-up email templates (24hr and 48hr)
 - [ ] Add logic to track customer responses and cancel follow-ups
 - [ ] Set up automated scheduling when analysis request/reservation is created
+
+## Customer Portal Implementation
+- [x] Create customer portal layout with navigation (/portal route)
+- [x] Build customer authentication system (OAuth integration)
+- [x] Create customer dashboard showing reservation status
+- [x] Create tRPC procedures for customer operations (get reservations, documents)
+- [x] Add customer profile management page
+- [x] Add customer reservations page with detailed view
+- [x] Style portal to match landing page design
+- [ ] Add document viewing/download section for contracts and corporation documents
+- [ ] Implement messaging system UI for customer-admin communication
+- [ ] Create tRPC procedures for messaging (send/receive messages)
+
+## Automated Follow-Up Email System
+- [ ] Create database table for scheduled follow-ups
+- [ ] Implement follow-up scheduling logic when analysis request is created
+- [ ] Create 24-hour follow-up email template
+- [ ] Create 48-hour follow-up email template
+- [ ] Build cron job/scheduled task to check and send follow-ups
+- [ ] Add logic to cancel follow-ups when customer makes a reservation
+- [ ] Track follow-up status in database (pending, sent, cancelled)
+- [ ] Add admin interface to view/manage scheduled follow-ups
+
+## Real-Time Notifications
+- [ ] Implement Server-Sent Events (SSE) endpoint for real-time updates
+- [ ] Create notification system on admin dashboard
+- [ ] Add real-time notification when new reservation is created
+- [ ] Add real-time notification when new analysis request is submitted
+- [ ] Add notification badge/counter in admin header
+- [ ] Implement notification history/log
+- [ ] Add sound/visual alerts for new notifications

@@ -15,6 +15,13 @@
       "when": 1763633289408,
       "tag": "0001_yielding_the_twelve",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1763636684239,
+      "tag": "0002_freezing_blue_blade",
+      "breakpoints": true
     }
   ]
 }
