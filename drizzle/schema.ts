@@ -1,4 +1,4 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import { int, mysqlEnum, mysqlTable, text, timestamp, varchar, boolean } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -47,6 +47,9 @@ export const reservations = mysqlTable("reservations", {
   
   // Status tracking
   status: mysqlEnum("status", ["pending", "contacted", "completed", "cancelled"]).default("pending").notNull(),
+  
+  // SMS preferences
+  smsNotificationsEnabled: boolean("smsNotificationsEnabled").default(true),
   
   // Timestamps
   createdAt: timestamp("createdAt").defaultNow().notNull(),

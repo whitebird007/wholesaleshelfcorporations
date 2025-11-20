@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
-import { Download, Calendar, TrendingUp, DollarSign, Users, Target } from "lucide-react";
+import { Download, Calendar, TrendingUp, DollarSign, Users, Target, PieChart as PieChartIcon, Activity } from "lucide-react";
 import { useState, useMemo } from "react";
 import { toast } from "sonner";
 import { trpc } from "@/lib/trpc";
@@ -70,6 +70,26 @@ export default function AdminReports() {
     const totalReservations = filteredReservationTrends.reduce((sum: number, item: any) => sum + item.reservations, 0);
     return totalReservations > 0 ? Math.round(totalRevenue / totalReservations) : 0;
   }, [totalRevenue, filteredReservationTrends]);
+
+  // Enhanced metrics calculations
+  const customerAcquisitionCost = useMemo(() => {
+    // Assuming marketing spend is 20% of revenue (can be made configurable)
+    const marketingSpend = totalRevenue * 0.20;
+    const totalCustomers = stats.totalReservations;
+    return totalCustomers > 0 ? Math.round(marketingSpend / totalCustomers) : 0;
+  }, [totalRevenue, stats.totalReservations]);
+
+  const lifetimeValue = useMemo(() => {
+    // LTV = Average Revenue per Customer * Average Customer Lifespan (assuming 3 years)
+    const avgLifespan = 3;
+    return averageRevenuePerReservation * avgLifespan;
+  }, [averageRevenuePerReservation]);
+
+  const roi = useMemo(() => {
+    // ROI = (Revenue - Cost) / Cost * 100
+    const marketingSpend = totalRevenue * 0.20;
+    return marketingSpend > 0 ? Math.round(((totalRevenue - marketingSpend) / marketingSpend) * 100) : 0;
+  }, [totalRevenue]);
 
   const conversionData = useMemo(() => {
     return [
@@ -236,6 +256,81 @@ export default function AdminReports() {
             </div>
           </Card>
         </div>
+
+        {/* Enhanced Business Metrics */}
+        <Card className="p-6 border-2 border-gray-200 shadow-lg bg-white">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="p-2 rounded-lg bg-gradient-to-br from-orange-500 to-orange-600">
+              <Activity className="w-5 h-5 text-white" />
+            </div>
+            <h2 className="text-2xl font-bold">Advanced Business Metrics</h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="p-6 bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg border-2 border-orange-200">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="p-2 rounded-lg bg-orange-500">
+                  <Users className="w-5 h-5 text-white" />
+                </div>
+                <p className="text-sm font-bold text-gray-600">Customer Acquisition Cost (CAC)</p>
+              </div>
+              <p className="text-4xl font-black text-orange-600">
+                ${customerAcquisitionCost.toLocaleString()}
+              </p>
+              <p className="text-xs text-gray-500 mt-2">
+                Cost to acquire each customer (20% of revenue allocated to marketing)
+              </p>
+            </div>
+
+            <div className="p-6 bg-gradient-to-br from-teal-50 to-teal-100 rounded-lg border-2 border-teal-200">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="p-2 rounded-lg bg-teal-500">
+                  <TrendingUp className="w-5 h-5 text-white" />
+                </div>
+                <p className="text-sm font-bold text-gray-600">Lifetime Value (LTV)</p>
+              </div>
+              <p className="text-4xl font-black text-teal-600">
+                ${lifetimeValue.toLocaleString()}
+              </p>
+              <p className="text-xs text-gray-500 mt-2">
+                Average customer value over 3-year lifespan
+              </p>
+            </div>
+
+            <div className="p-6 bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-lg border-2 border-indigo-200">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="p-2 rounded-lg bg-indigo-500">
+                  <PieChartIcon className="w-5 h-5 text-white" />
+                </div>
+                <p className="text-sm font-bold text-gray-600">Return on Investment (ROI)</p>
+              </div>
+              <p className="text-4xl font-black text-indigo-600">
+                {roi}%
+              </p>
+              <p className="text-xs text-gray-500 mt-2">
+                Marketing ROI: Revenue minus costs divided by costs
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
+            <p className="text-sm text-blue-700 font-bold mb-2">Key Insights:</p>
+            <ul className="text-sm text-blue-700 space-y-1 ml-4 list-disc">
+              <li>
+                <strong>LTV:CAC Ratio:</strong> {customerAcquisitionCost > 0 ? (lifetimeValue / customerAcquisitionCost).toFixed(2) : '0'}:1
+                {customerAcquisitionCost > 0 && lifetimeValue / customerAcquisitionCost >= 3 && ' (Excellent! Healthy ratio is 3:1 or higher)'}
+                {customerAcquisitionCost > 0 && lifetimeValue / customerAcquisitionCost < 3 && lifetimeValue / customerAcquisitionCost >= 1 && ' (Good, but room for improvement)'}
+                {customerAcquisitionCost > 0 && lifetimeValue / customerAcquisitionCost < 1 && ' (Warning: Acquiring customers costs more than they generate)'}
+              </li>
+              <li>
+                <strong>Payback Period:</strong> {averageRevenuePerReservation > 0 && customerAcquisitionCost > 0 ? Math.ceil(customerAcquisitionCost / averageRevenuePerReservation) : 0} transaction(s) to recover CAC
+              </li>
+              <li>
+                <strong>Profit Margin:</strong> {totalRevenue > 0 ? ((totalRevenue - (totalRevenue * 0.20)) / totalRevenue * 100).toFixed(1) : 0}% after marketing costs
+              </li>
+            </ul>
+          </div>
+        </Card>
 
         {/* Charts */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

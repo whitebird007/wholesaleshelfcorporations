@@ -17,6 +17,7 @@ import AdminProfile from "@/pages/admin/Profile";
 import AdminEmailSettings from "@/pages/admin/EmailSettings";
 import AdminReports from "@/pages/admin/Reports";
 import AdminSMSSettings from "@/pages/admin/SMSSettings";
+import CustomerSettings from "@/pages/CustomerSettings";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
@@ -26,10 +27,9 @@ function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path="/inventory" component={Inventory} />
-      <Route path="/portal" component={CustomerPortal} />
-      <Route path="/portal/reservations" component={CustomerReservations} />
+      <Route path={"/"} component={Home} />      <Route path={"/inventory"} component={Inventory} />
+      <Route path={"/settings"} component={CustomerSettings} />
+      <Route path={"/admin"} component={AdminDashboard} />     <Route path="/portal/reservations" component={CustomerReservations} />
       <Route path="/portal/profile" component={CustomerProfile} />
       <Route path="/portal/messages" component={CustomerMessages} />
       <Route path="/portal/documents" component={CustomerDocuments} />

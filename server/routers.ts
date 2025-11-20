@@ -9,7 +9,7 @@ import { scheduleFollowUpEmails, cancelFollowUpsByEmail } from "./_core/followUp
 import { notificationService } from "./_core/notifications";
 import { adminProcedure } from "./_core/adminProcedure";
 import { storagePut, storageDelete } from "./_core/storage";
-import { sendReservationConfirmationSMS } from "./_core/twilio";
+import { sendReservationConfirmationSMS, sendReservationStatusSMS, sendDocumentUploadSMS } from "./_core/twilio";
 import { eq } from "drizzle-orm";
 import { reservations, analysisRequests, messages, documents, emailTemplateSettings } from "../drizzle/schema";
 import { getDb } from "./db";
@@ -179,6 +179,36 @@ export const appRouter = router({
         });
         return { success: true };
       }),
+
+    getReservationByEmail: publicProcedure
+      .input(z.object({ email: z.string().email() }))
+      .query(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        const reservation = await db.select()
+          .from(reservations)
+          .where(eq(reservations.customerEmail, input.email))
+          .limit(1);
+        
+        return reservation[0] || null;
+      }),
+
+    updateSMSPreferences: publicProcedure
+      .input(z.object({
+        reservationId: z.number(),
+        smsNotificationsEnabled: z.boolean(),
+      }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        await db.update(reservations)
+          .set({ smsNotificationsEnabled: input.smsNotificationsEnabled })
+          .where(eq(reservations.id, input.reservationId));
+        
+        return { success: true };
+      }),
   }),
 
   // Admin procedures
@@ -286,9 +316,34 @@ export const appRouter = router({
         const db = await getDb();
         if (!db) throw new Error('Database not available');
         
+        // Get reservation details before updating
+        const reservation = await db.select()
+          .from(reservations)
+          .where(eq(reservations.id, input.id))
+          .limit(1);
+        
+        if (reservation.length === 0) {
+          throw new Error('Reservation not found');
+        }
+        
+        const reservationData = reservation[0];
+        
+        // Update status
         await db.update(reservations)
           .set({ status: input.status })
           .where(eq(reservations.id, input.id));
+        
+        // Send SMS notification if enabled
+        if (reservationData.smsNotificationsEnabled) {
+          sendReservationStatusSMS({
+            customerPhone: reservationData.customerPhone,
+            customerName: reservationData.customerName,
+            corporationName: reservationData.corporationName,
+            status: input.status,
+          }).catch(error => {
+            console.error('[SMS] Failed to send status update SMS:', error);
+          });
+        }
         
         return { success: true };
       }),
@@ -374,6 +429,22 @@ export const appRouter = router({
           uploadedBy: ctx.user!.email!,
           description: input.description,
         });
+        
+        // Get reservation details for SMS notification
+        const reservation = await db.select()
+          .from(reservations)
+          .where(eq(reservations.id, input.reservationId))
+          .limit(1);
+        
+        if (reservation.length > 0 && reservation[0].smsNotificationsEnabled) {
+          sendDocumentUploadSMS({
+            customerPhone: reservation[0].customerPhone,
+            customerName: reservation[0].customerName,
+            documentName: input.fileName,
+          }).catch(error => {
+            console.error('[SMS] Failed to send document upload SMS:', error);
+          });
+        }
         
         return { success: true, url: storageResult.url };
       }),

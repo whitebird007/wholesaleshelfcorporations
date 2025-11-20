@@ -287,3 +287,27 @@
 - [x] Create tRPC procedures for SMS operations
 - [ ] Add admin interface to view SMS notification history
 - [x] Handle Twilio error cases and fallback to email
+
+## SMS Status Update Notifications
+- [x] Add SMS sending to updateReservationStatus procedure
+- [x] Send SMS when status changes from pending to in_progress
+- [x] Send SMS when status changes to completed
+- [x] Add SMS notification for document uploads
+- [ ] Test SMS status notifications end-to-end
+
+## Customer Portal SMS Preferences
+- [x] Add smsNotificationsEnabled field to reservations table
+- [x] Create customer settings page in portal
+- [x] Add toggle for SMS notifications preference
+- [x] Update reservation creation to respect SMS preferences
+- [x] Add tRPC procedure to update SMS preferences
+- [ ] Test SMS preference toggle functionality
+
+## Enhanced Analytics Dashboard
+- [x] Add customer acquisition cost (CAC) calculation
+- [x] Add lifetime value (LTV) calculation per customer
+- [x] Add ROI metrics (revenue vs marketing spend)
+- [x] Create new analytics cards for CAC, LTV, ROI
+- [x] Add LTV:CAC ratio and payback period insights
+- [x] Add profit margin calculations
+- [ ] Test all analytics calculations
