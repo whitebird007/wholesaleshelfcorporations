@@ -125,20 +125,20 @@ export default function FreeAnalysisForm() {
 
             {/* Trust Badges Below Review */}
             <div className="flex items-center justify-center gap-4 flex-wrap">
-              <div className="flex items-center gap-2 bg-white/70 backdrop-blur-sm rounded-full px-4 py-2 border border-gray-200 shadow-md">
-                <svg className="h-5 w-5 text-[oklch(0.75_0.20_160)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <div className="flex items-center gap-2 bg-white/70 backdrop-blur-sm rounded-full px-4 py-2 border border-gray-200 shadow-md hover:shadow-lg hover:scale-105 hover:bg-white/90 hover:border-[oklch(0.75_0.20_160)] transition-all duration-300 cursor-pointer">
+                <svg className="h-5 w-5 text-[oklch(0.75_0.20_160)] transition-transform duration-300 group-hover:rotate-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
                 <span className="text-xs font-semibold text-gray-700">Expert Analysis in 24 Hours</span>
               </div>
-              <div className="flex items-center gap-2 bg-white/70 backdrop-blur-sm rounded-full px-4 py-2 border border-gray-200 shadow-md">
-                <svg className="h-5 w-5 text-[oklch(0.75_0.20_160)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <div className="flex items-center gap-2 bg-white/70 backdrop-blur-sm rounded-full px-4 py-2 border border-gray-200 shadow-md hover:shadow-lg hover:scale-105 hover:bg-white/90 hover:border-[oklch(0.75_0.20_160)] transition-all duration-300 cursor-pointer">
+                <svg className="h-5 w-5 text-[oklch(0.75_0.20_160)] transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <span className="text-xs font-semibold text-gray-700">No Obligation</span>
               </div>
-              <div className="flex items-center gap-2 bg-white/70 backdrop-blur-sm rounded-full px-4 py-2 border border-gray-200 shadow-md">
-                <svg className="h-5 w-5 text-[oklch(0.75_0.20_160)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <div className="flex items-center gap-2 bg-white/70 backdrop-blur-sm rounded-full px-4 py-2 border border-gray-200 shadow-md hover:shadow-lg hover:scale-105 hover:bg-white/90 hover:border-[oklch(0.75_0.20_160)] transition-all duration-300 cursor-pointer">
+                <svg className="h-5 w-5 text-[oklch(0.75_0.20_160)] transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                 </svg>
                 <span className="text-xs font-semibold text-gray-700">Confidential & Secure</span>
