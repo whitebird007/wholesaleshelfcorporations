@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
+import { trpc } from "@/lib/trpc";
 import {
   Dialog,
   DialogContent,
@@ -27,6 +28,22 @@ export default function ReservationModal({ corporation, open, onOpenChange }: Re
     consent: false,
   });
 
+  const createReservation = trpc.reservations.create.useMutation({
+    onSuccess: () => {
+      toast.success(`Reservation request submitted for ${corporation?.name}! Check your email for confirmation.`);
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        consent: false,
+      });
+      onOpenChange(false);
+    },
+    onError: (error) => {
+      toast.error(`Failed to submit reservation: ${error.message}`);
+    },
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -40,23 +57,19 @@ export default function ReservationModal({ corporation, open, onOpenChange }: Re
       return;
     }
 
-    // Here you would typically send the reservation data to your backend
-    console.log("Reservation submitted:", {
-      ...formData,
-      corporation: corporation?.name,
-      corporationId: corporation?.id,
-    });
+    if (!corporation) return;
 
-    toast.success(`Reservation request submitted for ${corporation?.name}! We'll contact you shortly.`);
-    
-    // Reset form and close modal
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      consent: false,
+    createReservation.mutate({
+      corporationId: corporation.id,
+      corporationName: corporation.name,
+      state: corporation.state,
+      age: corporation.age,
+      fundingCapacity: corporation.fundingCapacity,
+      price: corporation.price,
+      customerName: formData.name,
+      customerEmail: formData.email,
+      customerPhone: formData.phone,
     });
-    onOpenChange(false);
   };
 
   const formatCurrency = (amount: number) => {

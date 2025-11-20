@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
+import { trpc } from "@/lib/trpc";
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -20,6 +21,30 @@ export default function FreeAnalysisForm({ onSubmitSuccess }: FreeAnalysisFormPr
     consentAccepted: false,
   });
 
+  const submitAnalysis = trpc.analysis.submit.useMutation({
+    onSuccess: () => {
+      toast.success("Thank you! We'll contact you within 24 hours with your free analysis.");
+      
+      // Reset form
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        whatsappSameAsPhone: true,
+        whatsapp: "",
+        consentAccepted: false,
+      });
+      
+      // Call the callback to show inventory
+      if (onSubmitSuccess) {
+        onSubmitSuccess();
+      }
+    },
+    onError: (error) => {
+      toast.error(`Failed to submit request: ${error.message}`);
+    },
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -28,23 +53,11 @@ export default function FreeAnalysisForm({ onSubmitSuccess }: FreeAnalysisFormPr
       return;
     }
 
-    // Here you would typically send the form data to your backend
-    console.log("Form submitted:", formData);
-    toast.success("Thank you! We'll contact you shortly with your free analysis.");
-    
-    // Call the callback to show inventory
-    if (onSubmitSuccess) {
-      onSubmitSuccess();
-    }
-    
-    // Reset form
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      whatsappSameAsPhone: true,
-      whatsapp: "",
-      consentAccepted: false,
+    submitAnalysis.mutate({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      businessType: undefined,
     });
   };
 

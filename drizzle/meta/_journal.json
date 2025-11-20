@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1763633180540,
+      "tag": "0000_wonderful_trish_tilby",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1763633289408,
+      "tag": "0001_yielding_the_twelve",
+      "breakpoints": true
+    }
+  ]
+}

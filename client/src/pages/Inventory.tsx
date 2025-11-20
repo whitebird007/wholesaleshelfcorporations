@@ -1,7 +1,9 @@
 import { useState, useMemo } from "react";
 import { corporationInventory, type Corporation } from "@/data/inventory";
 import { Button } from "@/components/ui/button";
+import { ArrowUpDown, ArrowUp, ArrowDown } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import CompareModal from "@/components/CompareModal";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -24,12 +26,19 @@ import { toast } from "sonner";
 
 import ReservationModal from "@/components/ReservationModal";
 
+type SortField = 'age' | 'fundingCapacity' | 'price' | null;
+type SortDirection = 'asc' | 'desc';
+
 export default function Inventory() {
   const [showInventory, setShowInventory] = useState(false);
   const [selectedState, setSelectedState] = useState<string>("all");
   const [selectedAgeRange, setSelectedAgeRange] = useState<string>("all");
   const [selectedCorporation, setSelectedCorporation] = useState<Corporation | null>(null);
   const [reservationModalOpen, setReservationModalOpen] = useState(false);
+  const [sortField, setSortField] = useState<SortField>(null);
+  const [sortDirection, setSortDirection] = useState<SortDirection>('asc');
+  const [selectedForCompare, setSelectedForCompare] = useState<string[]>([]);
+  const [compareModalOpen, setCompareModalOpen] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -60,13 +69,59 @@ export default function Inventory() {
     setReservationModalOpen(true);
   };
 
+  const handleCompareToggle = (corpId: string) => {
+    setSelectedForCompare(prev => {
+      if (prev.includes(corpId)) {
+        return prev.filter(id => id !== corpId);
+      } else {
+        if (prev.length >= 4) {
+          toast.error("You can compare up to 4 corporations at a time");
+          return prev;
+        }
+        return [...prev, corpId];
+      }
+    });
+  };
+
+  const handleOpenCompare = () => {
+    if (selectedForCompare.length < 2) {
+      toast.error("Please select at least 2 corporations to compare");
+      return;
+    }
+    setCompareModalOpen(true);
+  };
+
+  const handleRemoveFromCompare = (corpId: string) => {
+    setSelectedForCompare(prev => prev.filter(id => id !== corpId));
+  };
+
+  const handleSort = (field: SortField) => {
+    if (sortField === field) {
+      // Toggle direction if same field
+      setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
+    } else {
+      // New field, default to ascending
+      setSortField(field);
+      setSortDirection('asc');
+    }
+  };
+
+  const getSortIcon = (field: SortField) => {
+    if (sortField !== field) {
+      return <ArrowUpDown className="w-4 h-4 ml-1 inline-block opacity-50" />;
+    }
+    return sortDirection === 'asc' 
+      ? <ArrowUp className="w-4 h-4 ml-1 inline-block" />
+      : <ArrowDown className="w-4 h-4 ml-1 inline-block" />;
+  };
+
   // Get unique states from inventory
   const states = useMemo(() => {
     const uniqueStates = Array.from(new Set(corporationInventory.map(corp => corp.state)));
     return uniqueStates.sort();
   }, []);
 
-  // Filter corporations by selected state and age range
+  // Filter and sort corporations
   const filteredCorporations = useMemo(() => {
     let filtered = corporationInventory;
     
@@ -89,8 +144,20 @@ export default function Inventory() {
       });
     }
     
+    // Sort
+    if (sortField) {
+      filtered = [...filtered].sort((a, b) => {
+        const aValue = a[sortField];
+        const bValue = b[sortField];
+        const modifier = sortDirection === 'asc' ? 1 : -1;
+        return (aValue - bValue) * modifier;
+      });
+    }
+    
     return filtered;
-  }, [selectedState, selectedAgeRange]);
+  }, [selectedState, selectedAgeRange, sortField, sortDirection]);
+
+  const compareCorps = filteredCorporations.filter(corp => selectedForCompare.includes(corp.id));
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('en-US', {
@@ -156,8 +223,19 @@ export default function Inventory() {
                       </Select>
                     </div>
                   </div>
-                  <div className="text-gray-700 text-sm">
-                    Showing <span className="font-bold text-primary">{filteredCorporations.length}</span> corporation(s)
+                  <div className="flex items-center gap-4">
+                    <div className="text-gray-700 text-sm">
+                      Showing <span className="font-bold text-primary">{filteredCorporations.length}</span> corporation(s)
+                    </div>
+                    {selectedForCompare.length > 0 && (
+                      <Button
+                        onClick={handleOpenCompare}
+                        className="bg-primary text-white hover:bg-primary/90 font-bold"
+                        size="sm"
+                      >
+                        Compare ({selectedForCompare.length})
+                      </Button>
+                    )}
                   </div>
                 </div>
               </div>
@@ -168,12 +246,28 @@ export default function Inventory() {
                   <table className="w-full">
                     <thead className="bg-gradient-to-r from-primary via-purple-600 to-pink-600 text-white">
                       <tr>
+                        <th className="px-6 py-4 text-left text-sm font-bold w-12">Compare</th>
                         <th className="px-6 py-4 text-left text-sm font-bold">Corporate Name</th>
                         <th className="px-6 py-4 text-left text-sm font-bold">State</th>
                         <th className="px-6 py-4 text-left text-sm font-bold">Date Filed</th>
-                        <th className="px-6 py-4 text-left text-sm font-bold">Age</th>
-                        <th className="px-6 py-4 text-left text-sm font-bold">Funding Capacity</th>
-                        <th className="px-6 py-4 text-left text-sm font-bold">Price</th>
+                        <th 
+                          className="px-6 py-4 text-left text-sm font-bold cursor-pointer hover:bg-white/20 transition-colors"
+                          onClick={() => handleSort('age')}
+                        >
+                          Age{getSortIcon('age')}
+                        </th>
+                        <th 
+                          className="px-6 py-4 text-left text-sm font-bold cursor-pointer hover:bg-white/20 transition-colors"
+                          onClick={() => handleSort('fundingCapacity')}
+                        >
+                          Funding Capacity{getSortIcon('fundingCapacity')}
+                        </th>
+                        <th 
+                          className="px-6 py-4 text-left text-sm font-bold cursor-pointer hover:bg-white/20 transition-colors"
+                          onClick={() => handleSort('price')}
+                        >
+                          Price{getSortIcon('price')}
+                        </th>
                         <th className="px-6 py-4 text-left text-sm font-bold">Status</th>
                         <th className="px-6 py-4 text-left text-sm font-bold">Action</th>
                       </tr>
@@ -181,6 +275,12 @@ export default function Inventory() {
                     <tbody className="divide-y divide-gray-200">
                       {filteredCorporations.map((corp) => (
                         <tr key={corp.id} className="hover:bg-gray-50 transition-colors">
+                          <td className="px-6 py-4">
+                            <Checkbox
+                              checked={selectedForCompare.includes(corp.id)}
+                              onCheckedChange={() => handleCompareToggle(corp.id)}
+                            />
+                          </td>
                           <td className="px-6 py-4 text-sm font-semibold text-gray-900">{corp.name}</td>
                           <td className="px-6 py-4 text-sm text-gray-700">{corp.state}</td>
                           <td className="px-6 py-4 text-sm text-gray-700">{corp.dateFiled}</td>
@@ -327,6 +427,14 @@ export default function Inventory() {
         corporation={selectedCorporation}
         open={reservationModalOpen}
         onOpenChange={setReservationModalOpen}
+      />
+
+      {/* Compare Modal */}
+      <CompareModal
+        corporations={compareCorps}
+        open={compareModalOpen}
+        onOpenChange={setCompareModalOpen}
+        onRemove={handleRemoveFromCompare}
       />
     </div>
   );

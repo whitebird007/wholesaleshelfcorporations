@@ -112,4 +112,10 @@
 - [x] Add age range filter dropdown to inventory pages (3-5 years, 5-8 years, 8+ years)
 - [x] Create reservation modal/form for Reserve Now buttons
 - [x] Connect Reserve buttons to open reservation modal with pre-filled corporation details
-- [ ] Add sorting functionality for inventory (future enhancement)
+- [x] Add table sorting functionality with clickable column headers (price, age, funding capacity)
+- [x] Add compare feature with checkbox selection and side-by-side comparison modal
+- [x] Upgrade project to add backend server and database capabilities
+- [x] Create database schema for reservations and analysis requests
+- [x] Integrate SendGrid email backend for reservation form submissions
+- [x] Connect forms to backend API with tRPC procedures
+- [ ] User needs to provide SendGrid API key in Settings to enable email notifications
