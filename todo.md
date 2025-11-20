@@ -69,3 +69,4 @@
 - [x] Generate logo with transparent background to reduce vertical space
 - [x] Add sleek dark blue top bar above header with contact information
 - [x] Reduce white space in header (above/below) while keeping logo size the same
+- [x] Increase logo size slightly and reduce header vertical padding to eliminate empty space
