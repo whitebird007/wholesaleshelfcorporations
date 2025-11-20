@@ -1,4 +1,4 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar, boolean } from "drizzle-orm/mysql-core";
+import { int, mysqlEnum, mysqlTable, text, timestamp, varchar, boolean, datetime } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -291,3 +291,72 @@ export const campaignMessageVariants = mysqlTable("campaignMessageVariants", {
 
 export type CampaignMessageVariant = typeof campaignMessageVariants.$inferSelect;
 export type InsertCampaignMessageVariant = typeof campaignMessageVariants.$inferInsert;
+
+/**
+ * SMS Templates Library table
+ * Pre-built templates for different industries
+ */
+export const smsTemplates = mysqlTable("smsTemplates", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // Template info
+  templateName: varchar("templateName", { length: 255 }).notNull(),
+  industry: mysqlEnum("industry", ["real_estate", "consulting", "retail", "general"]).notNull(),
+  category: mysqlEnum("category", ["welcome", "followup", "winback", "promotion", "reminder"]).notNull(),
+  
+  // Content
+  messageTemplate: text("messageTemplate").notNull(),
+  description: text("description"),
+  
+  // Metadata
+  isPrebuilt: int("isPrebuilt").default(0).notNull(), // boolean as int
+  usageCount: int("usageCount").default(0).notNull(),
+  performanceScore: int("performanceScore").default(0).notNull(), // 0-100
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type SmsTemplate = typeof smsTemplates.$inferSelect;
+export type InsertSmsTemplate = typeof smsTemplates.$inferInsert;
+
+/**
+ * Strategy Call Appointments table
+ * Stores scheduled strategy call appointments
+ */
+export const strategyCallAppointments = mysqlTable("strategyCallAppointments", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // Customer info
+  customerName: varchar("customerName", { length: 255 }).notNull(),
+  customerEmail: varchar("customerEmail", { length: 320 }).notNull(),
+  customerPhone: varchar("customerPhone", { length: 32 }).notNull(),
+  companyName: varchar("companyName", { length: 255 }),
+  
+  // Appointment details
+  appointmentDate: datetime("appointmentDate").notNull(),
+  duration: int("duration").default(30).notNull(), // minutes
+  timezone: varchar("timezone", { length: 100 }).default("America/New_York").notNull(),
+  
+  // Status
+  status: mysqlEnum("status", ["scheduled", "confirmed", "completed", "cancelled", "no_show"]).default("scheduled").notNull(),
+  
+  // Notes
+  customerNotes: text("customerNotes"),
+  adminNotes: text("adminNotes"),
+  
+  // Reminders
+  reminderSent: int("reminderSent").default(0).notNull(), // boolean as int
+  reminderSentAt: timestamp("reminderSentAt"),
+  
+  // Meeting link (if virtual)
+  meetingLink: varchar("meetingLink", { length: 500 }),
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type StrategyCallAppointment = typeof strategyCallAppointments.$inferSelect;
+export type InsertStrategyCallAppointment = typeof strategyCallAppointments.$inferInsert;

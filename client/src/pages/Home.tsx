@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import TrustBadges from "@/components/TrustBadges";
-import FreeAnalysisForm from "@/components/FreeAnalysisForm";
+import StrategyCallBooking from "@/components/StrategyCallBooking";
 import InventorySection from "@/components/InventorySection";
 import InventoryPreview from "@/components/InventoryPreview";
 import Benefits from "@/components/Benefits";
@@ -57,7 +57,7 @@ export default function Home() {
       <main>
         <Hero />
         <TrustBadges />
-        <FreeAnalysisForm onSubmitSuccess={handleFormSuccess} />
+        <StrategyCallBooking />
         {showInventory && (
           <div id="inventory-section">
             <InventorySection />

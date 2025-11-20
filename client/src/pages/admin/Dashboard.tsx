@@ -64,6 +64,12 @@ export default function AdminDashboard() {
             </p>
           </div>
           <div className="flex gap-3">
+            <Link href="/admin/appointments">
+              <Button variant="outline" className="gap-2 px-6">
+                <Send className="w-4 h-4" />
+                Appointments
+              </Button>
+            </Link>
             <Link href="/admin/campaigns">
               <Button variant="outline" className="gap-2 px-6">
                 <Send className="w-4 h-4" />

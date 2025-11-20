@@ -1,0 +1,9 @@
+{
+  "query": "DELETE FROM strategyCallAppointments WHERE customerEmail IN ('test@example.com', 'query@test.com', 'status@test.com', 'notes@test.com')",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4NPL8YAmQ49aqo9.root --database G6WiGP3KTwTBex2VGT3SQt --execute DELETE FROM strategyCallAppointments WHERE customerEmail IN ('test@example.com', 'query@test.com', 'status@test.com', 'notes@test.com')",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 70
+}

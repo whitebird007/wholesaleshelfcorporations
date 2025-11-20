@@ -358,3 +358,59 @@
 - [x] Create A/B test results dashboard
 - [x] Add winner selection based on response rates
 - [x] Test A/B testing system
+
+## SMS Campaign Templates Library
+- [ ] Create smsTemplates database table for storing templates
+- [ ] Add pre-built templates for real estate industry
+- [ ] Add pre-built templates for consulting industry
+- [ ] Add pre-built templates for retail industry
+- [ ] Create templates management page at /admin/templates
+- [ ] Add clone template functionality
+- [ ] Add customize template interface
+- [ ] Test template library functionality
+
+## Customer Journey Mapping
+- [ ] Create customer journey timeline component
+- [ ] Fetch and display reservation history
+- [ ] Show email sent events on timeline
+- [ ] Show SMS sent events on timeline
+- [ ] Show customer replies on timeline
+- [ ] Show follow-up actions on timeline
+- [ ] Add journey view to customer details page
+- [ ] Test journey mapping visualization
+
+## Automated Win-Back Campaigns
+- [ ] Create dormant customer detection logic
+- [ ] Add 60-day dormancy check
+- [ ] Add 90-day dormancy check
+- [ ] Create win-back campaign scheduler
+- [ ] Add special offer templates for win-back
+- [ ] Create admin dashboard for win-back campaigns
+- [ ] Add opt-out functionality for win-back campaigns
+- [ ] Test automated win-back system
+
+## Strategy Call Scheduling System
+- [ ] Create strategyCallAppointments database table
+- [ ] Update homepage hero CTA to "Schedule Strategy Call"
+- [ ] Replace "Get Free Analysis" forms with strategy call booking
+- [ ] Update all website CTAs to focus on scheduling
+- [ ] Create appointment booking form with calendar picker
+- [ ] Add time slot selection functionality
+- [ ] Implement appointment confirmation emails
+- [ ] Create admin scheduling dashboard at /admin/appointments
+- [ ] Add calendar view for admin to see all appointments
+- [ ] Add appointment management (confirm, reschedule, cancel)
+- [ ] Send SMS reminders for upcoming appointments
+- [ ] Test complete booking workflow
+
+## Strategy Call Scheduling System
+- [x] Create strategyCallAppointments database table
+- [x] Update Hero CTA from "Get Free Analysis" to "Schedule Strategy Call"
+- [x] Create StrategyCallBooking form component
+- [x] Add bookStrategyCall procedure to customer router
+- [x] Send confirmation email and SMS for appointments
+- [x] Create admin appointments dashboard at /admin/appointments
+- [x] Add appointment status management (scheduled, confirmed, completed, cancelled)
+- [x] Add admin notes functionality for appointments
+- [x] Update all website CTAs to focus on strategy calls
+- [x] Test booking and admin management system

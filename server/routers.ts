@@ -9,10 +9,11 @@ import { scheduleFollowUpEmails, cancelFollowUpsByEmail } from "./_core/followUp
 import { notificationService } from "./_core/notifications";
 import { adminProcedure } from "./_core/adminProcedure";
 import { storagePut, storageDelete } from "./_core/storage";
+import { sendEmail } from "./_core/sendgrid";
 import { sendReservationConfirmationSMS, sendReservationStatusSMS, sendDocumentUploadSMS } from "./_core/twilio";
 import { scheduleSmsCampaigns, getCampaignStats, processPendingSmsCampaigns } from "./_core/smsCampaignScheduler";
 import { eq } from "drizzle-orm";
-import { reservations, analysisRequests, messages, documents, emailTemplateSettings, smsFollowUpCampaigns, smsCampaignFeedback, campaignMessageVariants } from "../drizzle/schema";
+import { reservations, analysisRequests, messages, documents, emailTemplateSettings, smsFollowUpCampaigns, smsCampaignFeedback, campaignMessageVariants, strategyCallAppointments } from "../drizzle/schema";
 import { getDb } from "./db";
 
 export const appRouter = router({
@@ -234,7 +235,108 @@ export const appRouter = router({
           .set({ smsNotificationsEnabled: input.smsNotificationsEnabled })
           .where(eq(reservations.id, input.reservationId));
         
-        return { success: true };
+      return { success: true };
+    }),
+
+    // Strategy Call Booking
+    bookStrategyCall: publicProcedure
+      .input(z.object({
+        customerName: z.string(),
+        customerEmail: z.string().email(),
+        customerPhone: z.string(),
+        companyName: z.string().nullable(),
+        appointmentDate: z.string(),
+        customerNotes: z.string().nullable(),
+      }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        // Insert appointment
+        const [appointment] = await db.insert(strategyCallAppointments).values({
+          customerName: input.customerName,
+          customerEmail: input.customerEmail,
+          customerPhone: input.customerPhone,
+          companyName: input.companyName,
+          appointmentDate: new Date(input.appointmentDate),
+          customerNotes: input.customerNotes,
+          status: 'scheduled',
+          duration: 30,
+          timezone: 'America/New_York',
+          reminderSent: 0,
+        });
+        
+        // Send confirmation email
+        const emailSettings = await db.select().from(emailTemplateSettings).limit(1);
+        const settings = emailSettings[0] || {};
+        
+        await sendEmail({
+          to: input.customerEmail,
+          subject: `Strategy Call Scheduled - ${new Date(input.appointmentDate).toLocaleDateString()}`,
+          html: `
+            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+              <div style="background: linear-gradient(135deg, ${settings.primaryColor || '#5B5FFF'} 0%, ${settings.secondaryColor || '#00FF87'} 100%); padding: 40px 20px; text-align: center;">
+                <h1 style="color: white; margin: 0;">Strategy Call Confirmed!</h1>
+              </div>
+              <div style="padding: 40px 20px; background-color: #f9fafb;">
+                <h2 style="color: #1f2937;">Hi ${input.customerName},</h2>
+                <p style="color: #4b5563; font-size: 16px; line-height: 1.6;">
+                  Your strategy call has been successfully scheduled for:
+                </p>
+                <div style="background: white; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid ${settings.primaryColor || '#5B5FFF'};">
+                  <p style="margin: 0; color: #1f2937; font-size: 18px; font-weight: bold;">
+                    📅 ${new Date(input.appointmentDate).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+                  </p>
+                  <p style="margin: 10px 0 0 0; color: #1f2937; font-size: 18px; font-weight: bold;">
+                    🕐 ${new Date(input.appointmentDate).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })} EST
+                  </p>
+                </div>
+                <p style="color: #4b5563; font-size: 16px; line-height: 1.6;">
+                  We'll send you a reminder 24 hours before your appointment. During our call, we'll discuss:
+                </p>
+                <ul style="color: #4b5563; font-size: 16px; line-height: 1.8;">
+                  <li>Your business goals and funding needs</li>
+                  <li>How aged shelf corporations can accelerate your growth</li>
+                  <li>Customized strategies to access up to $750K in funding</li>
+                  <li>Next steps to get started</li>
+                </ul>
+                <p style="color: #4b5563; font-size: 16px; line-height: 1.6;">
+                  If you need to reschedule, please reply to this email or call us at ${settings.supportPhone || '(555) 123-4567'}.
+                </p>
+                <p style="color: #4b5563; font-size: 16px; line-height: 1.6;">
+                  We look forward to speaking with you!
+                </p>
+                <p style="color: #1f2937; font-size: 16px; margin-top: 30px;">
+                  Best regards,<br>
+                  <strong>${settings.companyName || 'Wholesale Shelf Corporations'}</strong>
+                </p>
+              </div>
+            </div>
+          `,
+        });
+        
+        // Send SMS confirmation if Twilio is configured
+        try {
+          const accountSid = process.env.TWILIO_ACCOUNT_SID;
+          const authToken = process.env.TWILIO_AUTH_TOKEN;
+          const fromNumber = process.env.TWILIO_PHONE_NUMBER;
+          
+          if (accountSid && authToken && fromNumber) {
+            const twilio = (await import('twilio')).default;
+            const client = twilio(accountSid, authToken);
+            
+            await client.messages.create({
+              body: `Strategy call confirmed for ${new Date(input.appointmentDate).toLocaleDateString()} at ${new Date(input.appointmentDate).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })} EST. We'll send a reminder 24hrs before. See you then!`,
+              from: fromNumber,
+              to: input.customerPhone,
+            });
+          }
+        } catch (error) {
+          console.error('Failed to send SMS confirmation:', error);
+          // Don't fail the whole operation if SMS fails
+        }
+        
+        return { success: true, appointmentId: appointment.insertId };
       }),
   }),
 
@@ -692,6 +794,50 @@ export const appRouter = router({
         await db.update(campaignMessageVariants)
           .set({ isActive: input.isActive })
           .where(eq(campaignMessageVariants.id, input.variantId));
+        
+      return { success: true };
+    }),
+
+    // Appointment Management
+    getAppointments: adminProcedure.query(async () => {
+      const db = await getDb();
+      if (!db) throw new Error('Database not available');
+      
+      const appointments = await db.select()
+        .from(strategyCallAppointments)
+        .orderBy(strategyCallAppointments.appointmentDate);
+      
+      return appointments;
+    }),
+
+    updateAppointmentStatus: adminProcedure
+      .input(z.object({
+        appointmentId: z.number(),
+        status: z.enum(['scheduled', 'confirmed', 'completed', 'cancelled', 'no_show']),
+      }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        await db.update(strategyCallAppointments)
+          .set({ status: input.status })
+          .where(eq(strategyCallAppointments.id, input.appointmentId));
+        
+        return { success: true };
+      }),
+
+    updateAppointmentNotes: adminProcedure
+      .input(z.object({
+        appointmentId: z.number(),
+        adminNotes: z.string(),
+      }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        await db.update(strategyCallAppointments)
+          .set({ adminNotes: input.adminNotes })
+          .where(eq(strategyCallAppointments.id, input.appointmentId));
         
         return { success: true };
       }),
