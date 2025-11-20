@@ -19,7 +19,7 @@ export default function Header() {
   return (
     <>
       {/* Top Bar */}
-      <div className="bg-[#1e3a8a] text-white py-2 sticky top-0 z-50">
+      <div className="bg-[#1e3a8a] text-white py-2">
         <div className="container">
           <div className="flex items-center justify-center text-sm">
             <span className="flex items-center gap-2">
@@ -31,7 +31,7 @@ export default function Header() {
       </div>
 
       {/* Main Header */}
-      <header className="sticky top-[40px] z-40 w-full bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="w-full bg-background">
         <div className="container">
           <div className="flex items-center justify-between py-0.5 gap-8">
           {/* Logo - Left Side */}

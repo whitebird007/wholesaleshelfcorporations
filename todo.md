@@ -75,3 +75,6 @@
 - [x] Add thumbnail image with play button overlay for video
 - [x] Remove border line separator between header and hero section
 - [x] Move Hero section closer to header by reducing padding
+- [x] Remove blue play button overlay from video (thumbnail already has play button)
+- [x] Move Trustpilot review above video box on right side
+- [x] Make header non-sticky (remove floating behavior)
