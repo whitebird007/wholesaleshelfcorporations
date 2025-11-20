@@ -35,7 +35,7 @@ const benefits = [
 
 export default function Benefits() {
   return (
-    <section className="py-20 md:py-32 bg-background" id="features">
+    <section className="py-12 md:py-20 bg-background" id="features">
       <div className="container">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-4 uppercase tracking-wide">
