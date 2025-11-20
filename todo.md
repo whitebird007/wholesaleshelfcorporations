@@ -63,3 +63,4 @@
 - [x] Increase logo size significantly for better readability of text
 - [x] Separate logo into its own section above header navigation for better visibility
 - [x] Move logo inline with header navigation (logo left, menu right, same horizontal line)
+- [x] Increase logo size without changing header height

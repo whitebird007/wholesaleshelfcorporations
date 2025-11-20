@@ -22,7 +22,7 @@ export default function Header() {
         <div className="flex items-center justify-between py-4 gap-8">
           {/* Logo - Left Side */}
           <Link href="/" className="flex-shrink-0">
-            <img src={APP_LOGO} alt={APP_TITLE} className="h-20 md:h-24 w-auto" />
+            <img src={APP_LOGO} alt={APP_TITLE} className="h-24 md:h-28 w-auto" />
           </Link>
 
           {/* Desktop Navigation - Right Side */}
