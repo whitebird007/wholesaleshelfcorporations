@@ -6,12 +6,14 @@ import { trpc } from "@/lib/trpc";
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import { useLocation } from "wouter";
 
 interface FreeAnalysisFormProps {
   onSubmitSuccess?: () => void;
 }
 
 export default function FreeAnalysisForm({ onSubmitSuccess }: FreeAnalysisFormProps = {}) {
+  const [, setLocation] = useLocation();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -23,7 +25,15 @@ export default function FreeAnalysisForm({ onSubmitSuccess }: FreeAnalysisFormPr
 
   const submitAnalysis = trpc.analysis.submit.useMutation({
     onSuccess: () => {
-      toast.success("Thank you! We'll contact you within 24 hours with your free analysis.");
+      toast.success("Thank you! Redirecting to our inventory...");
+      
+      // Store session in localStorage (24-hour expiry)
+      const expiryTime = new Date().getTime() + (24 * 60 * 60 * 1000); // 24 hours
+      localStorage.setItem('inventory_access', JSON.stringify({
+        granted: true,
+        expiry: expiryTime,
+        email: formData.email,
+      }));
       
       // Reset form
       setFormData({
@@ -35,7 +45,12 @@ export default function FreeAnalysisForm({ onSubmitSuccess }: FreeAnalysisFormPr
         consentAccepted: false,
       });
       
-      // Call the callback to show inventory
+      // Redirect to inventory page after short delay
+      setTimeout(() => {
+        setLocation('/inventory');
+      }, 1500);
+      
+      // Call the callback if provided
       if (onSubmitSuccess) {
         onSubmitSuccess();
       }

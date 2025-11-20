@@ -80,16 +80,76 @@ export const appRouter = router({
   // Admin procedures
   admin: router({
     getStats: adminProcedure.query(async () => {
-      const allReservations = await getAllReservations();
-      const allAnalysisRequests = await getAllAnalysisRequests();
+      const db = await getDb();
+      if (!db) throw new Error('Database not available');
+      
+      const now = new Date();
+      const sixMonthsAgo = new Date(now.getFullYear(), now.getMonth() - 5, 1);
+      
+      // Get all reservations for trend analysis
+      const allReservations = await db.select().from(reservations);
+      const allAnalysisRequests = await db.select().from(analysisRequests);
+      
+      // Generate reservation trends (last 6 months)
+      const reservationTrends = [];
+      for (let i = 5; i >= 0; i--) {
+        const date = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        const monthName = date.toLocaleDateString('en-US', { month: 'short' });
+        const monthStart = new Date(date.getFullYear(), date.getMonth(), 1);
+        const monthEnd = new Date(date.getFullYear(), date.getMonth() + 1, 0);
+        
+        const count = allReservations.filter((r: any) => {
+          const createdAt = new Date(r.createdAt);
+          return createdAt >= monthStart && createdAt <= monthEnd;
+        }).length;
+        
+        reservationTrends.push({ month: monthName, reservations: count });
+      }
+      
+      // Generate revenue data (last 6 months)
+      const revenueData = [];
+      for (let i = 5; i >= 0; i--) {
+        const date = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        const monthName = date.toLocaleDateString('en-US', { month: 'short' });
+        const monthStart = new Date(date.getFullYear(), date.getMonth(), 1);
+        const monthEnd = new Date(date.getFullYear(), date.getMonth() + 1, 0);
+        
+        const revenue = allReservations
+          .filter((r: any) => {
+            const createdAt = new Date(r.createdAt);
+            return createdAt >= monthStart && createdAt <= monthEnd && r.status === 'completed';
+          })
+          .reduce((sum: number, r: any) => sum + r.price, 0);
+        
+        revenueData.push({ month: monthName, revenue });
+      }
+      
+      // Calculate conversion data
+      const totalAnalysisRequests = allAnalysisRequests.length;
+      const totalReservations = allReservations.length;
+      const completedReservations = allReservations.filter((r: any) => r.status === 'completed').length;
+      
+      const conversionData = [
+        { stage: 'Analysis Requests', count: totalAnalysisRequests },
+        { stage: 'Reservations Created', count: totalReservations },
+        { stage: 'Completed Sales', count: completedReservations },
+      ];
+      
+      const conversionRate = totalAnalysisRequests > 0
+        ? Math.round((totalReservations / totalAnalysisRequests) * 100)
+        : 0;
       
       return {
         totalReservations: allReservations.length,
-        pendingReservations: allReservations.filter(r => r.status === 'pending').length,
+        pendingReservations: allReservations.filter((r: any) => r.status === 'pending').length,
         totalAnalysisRequests: allAnalysisRequests.length,
-        availableInventory: 20, // Static for now
+        availableInventory: 20,
         recentReservations: allReservations.slice(0, 5),
         recentAnalysisRequests: allAnalysisRequests.slice(0, 5),
+        reservationTrends,
+        revenueData,
+        conversionData,
+        conversionRate,
       };
     }),
 

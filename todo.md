@@ -148,3 +148,31 @@
 - [x] Implement bulk export functionality (export selected rows only)
 - [x] Add "Select All" checkbox to table headers
 - [x] Add bulk action toolbar when items are selected
+
+## Data Visualization & Analytics
+- [x] Install chart library (recharts)
+- [x] Create chart components for reservation trends over time
+- [x] Add revenue analytics chart showing total revenue by month
+- [x] Implement conversion rate chart (analysis requests to reservations)
+- [x] Add charts to admin dashboard overview page
+
+## Form-Gated Inventory Access
+- [x] Update Free Analysis form to redirect to /inventory after submission
+- [x] Implement localStorage session tracking (24-hour expiry)
+- [x] Skip form if user submitted within last 24 hours
+- [x] Add session check on landing page inventory section
+
+## Customer Portal
+- [ ] Create customer portal layout with navigation
+- [ ] Build customer dashboard showing reservation status
+- [ ] Add document viewing/download section for customers
+- [ ] Implement messaging system between customers and admin
+- [ ] Create customer login/registration flow
+- [ ] Add customer authentication routes
+
+## Automated Follow-Up System
+- [ ] Create database table for scheduled follow-ups
+- [ ] Implement cron job or scheduled task system
+- [ ] Create follow-up email templates (24hr and 48hr)
+- [ ] Add logic to track customer responses and cancel follow-ups
+- [ ] Set up automated scheduling when analysis request/reservation is created

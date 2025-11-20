@@ -1,8 +1,9 @@
 import { useAdminGuard } from "@/hooks/useAdminGuard";
 import AdminLayout from "@/components/admin/AdminLayout";
 import { Card } from "@/components/ui/card";
-import { FileText, MessageSquare, Package, TrendingUp } from "lucide-react";
+import { FileText, MessageSquare, Package, TrendingUp, BarChart3, DollarSign, TrendingUp as TrendingUpIcon } from "lucide-react";
 import { trpc } from "@/lib/trpc";
+import { LineChart, Line, BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
 export default function AdminDashboard() {
   const { isLoading } = useAdminGuard();
@@ -82,6 +83,82 @@ export default function AdminDashboard() {
             );
           })}
         </div>
+
+        {/* Charts Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          {/* Reservation Trends Chart */}
+          <Card className="p-6 border-2 border-gray-200 shadow-lg bg-white">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="p-2 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600">
+                <BarChart3 className="w-5 h-5 text-white" />
+              </div>
+              <h2 className="text-2xl font-bold">Reservation Trends</h2>
+            </div>
+            <ResponsiveContainer width="100%" height={300}>
+              <LineChart data={stats?.reservationTrends || []}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                <XAxis dataKey="month" stroke="#6b7280" />
+                <YAxis stroke="#6b7280" />
+                <Tooltip
+                  contentStyle={{ backgroundColor: '#fff', border: '2px solid #e5e7eb', borderRadius: '8px' }}
+                />
+                <Legend />
+                <Line type="monotone" dataKey="reservations" stroke="#3b82f6" strokeWidth={3} dot={{ fill: '#3b82f6', r: 5 }} />
+              </LineChart>
+            </ResponsiveContainer>
+          </Card>
+
+          {/* Revenue Analytics Chart */}
+          <Card className="p-6 border-2 border-gray-200 shadow-lg bg-white">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="p-2 rounded-lg bg-gradient-to-br from-green-500 to-emerald-600">
+                <DollarSign className="w-5 h-5 text-white" />
+              </div>
+              <h2 className="text-2xl font-bold">Revenue Analytics</h2>
+            </div>
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart data={stats?.revenueData || []}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                <XAxis dataKey="month" stroke="#6b7280" />
+                <YAxis stroke="#6b7280" />
+                <Tooltip
+                  contentStyle={{ backgroundColor: '#fff', border: '2px solid #e5e7eb', borderRadius: '8px' }}
+                  formatter={(value: number) => `$${value.toLocaleString()}`}
+                />
+                <Legend />
+                <Bar dataKey="revenue" fill="#10b981" radius={[8, 8, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </Card>
+        </div>
+
+        {/* Conversion Rate Chart */}
+        <Card className="p-6 border-2 border-gray-200 shadow-lg bg-white mb-8">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="p-2 rounded-lg bg-gradient-to-br from-purple-500 to-pink-600">
+              <TrendingUpIcon className="w-5 h-5 text-white" />
+            </div>
+            <h2 className="text-2xl font-bold">Conversion Funnel</h2>
+            <p className="ml-auto text-sm text-gray-600">
+              Conversion Rate: <span className="font-bold text-primary">{stats?.conversionRate || 0}%</span>
+            </p>
+          </div>
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart data={stats?.conversionData || []} layout="vertical">
+              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+              <XAxis type="number" stroke="#6b7280" />
+              <YAxis dataKey="stage" type="category" stroke="#6b7280" width={150} />
+              <Tooltip
+                contentStyle={{ backgroundColor: '#fff', border: '2px solid #e5e7eb', borderRadius: '8px' }}
+              />
+              <Bar dataKey="count" radius={[0, 8, 8, 0]}>
+                {(stats?.conversionData || []).map((entry: any, index: number) => (
+                  <Cell key={`cell-${index}`} fill={['#3b82f6', '#8b5cf6', '#ec4899'][index % 3]} />
+                ))}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </Card>
 
         {/* Recent Activity */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
