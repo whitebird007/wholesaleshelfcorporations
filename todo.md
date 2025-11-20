@@ -102,3 +102,4 @@
 - [x] Add ParticlesBackground component to Header section (skipped per user preference - keeping header clean)
 - [x] Add trust badges/icons below review platforms to fill empty space
 - [x] Move trust badges from Hero section to Free Analysis Form section below customer review box
+- [x] Replace trust badges in Free Analysis Form with relevant indicators (Expert Analysis in 24 Hours, No Obligation, Confidential & Secure)
