@@ -1,7 +1,7 @@
 import { useAdminGuard } from "@/hooks/useAdminGuard";
 import AdminLayout from "@/components/admin/AdminLayout";
 import { Card } from "@/components/ui/card";
-import { FileText, MessageSquare, Package, TrendingUp, BarChart3, DollarSign, TrendingUp as TrendingUpIcon, ArrowRight, Send, Trophy, Gift } from "lucide-react";
+import { FileText, MessageSquare, Package, TrendingUp, BarChart3, DollarSign, TrendingUp as TrendingUpIcon, ArrowRight, Send, Trophy, Gift, MailWarning } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -272,6 +272,18 @@ export default function AdminDashboard() {
                   <p className="text-xs text-pink-500">Customer rewards</p>
                 </div>
                 <Gift className="w-5 h-5 text-pink-600" />
+              </div>
+            </Card>
+          </Link>
+
+          <Link href="/admin/retention">
+            <Card className="p-6 bg-gradient-to-br from-red-50 to-orange-50 border-2 border-red-200 hover:shadow-xl transition-all hover:scale-105 cursor-pointer">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-red-600 font-semibold mb-1">Retention Campaigns</p>
+                  <p className="text-xs text-red-500">Win back customers</p>
+                </div>
+                <MailWarning className="w-5 h-5 text-red-600" />
               </div>
             </Card>
           </Link>

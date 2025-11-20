@@ -1584,6 +1584,72 @@ export const appRouter = router({
       const { processAnniversaryEmails } = await import('./_core/loyaltyService');
       return await processAnniversaryEmails();
     }),
+
+    // Retention Campaigns
+    getRetentionCampaigns: adminProcedure.query(async () => {
+      const db = await getDb();
+      if (!db) throw new Error('Database not available');
+      const [campaigns] = await db.execute(
+        'SELECT * FROM retention_campaigns ORDER BY created_at DESC'
+      ) as any;
+      return campaigns;
+    }),
+
+    getInactiveCustomers: adminProcedure.query(async () => {
+      const db = await getDb();
+      if (!db) throw new Error('Database not available');
+      const [customers] = await db.execute(`
+        SELECT 
+          customerEmail as email,
+          customerName as name,
+          MAX(appointmentDate) as last_booking_date,
+          DATEDIFF(CURDATE(), MAX(appointmentDate)) as days_inactive
+        FROM strategyCallAppointments
+        WHERE status = 'completed'
+        GROUP BY customerEmail, customerName
+        HAVING days_inactive >= 90
+        ORDER BY days_inactive DESC
+      `) as any;
+      return customers;
+    }),
+
+    getCampaignAnalytics: adminProcedure.query(async () => {
+      const db = await getDb();
+      if (!db) throw new Error('Database not available');
+      
+      const [stats] = await db.execute(`
+        SELECT 
+          COUNT(*) as total_campaigns,
+          SUM(CASE WHEN reactivated = TRUE THEN 1 ELSE 0 END) as reactivations,
+          COUNT(DISTINCT customer_email) as unique_customers
+        FROM retention_campaigns
+      `) as any;
+      
+      const [discountStats] = await db.execute(`
+        SELECT 
+          COUNT(*) as total_codes,
+          SUM(CASE WHEN used = TRUE THEN 1 ELSE 0 END) as codes_used,
+          AVG(discount_percent) as avg_discount
+        FROM discount_codes
+      `) as any;
+      
+      return {
+        ...stats[0],
+        ...discountStats[0]
+      };
+    }),
+
+    processRetentionCampaigns: adminProcedure.mutation(async () => {
+      const { processRetentionCampaigns } = await import('./_core/retentionCampaigns');
+      return await processRetentionCampaigns();
+    }),
+
+    validateDiscountCode: adminProcedure
+      .input(z.object({ code: z.string(), email: z.string() }))
+      .mutation(async ({ input }) => {
+        const { validateDiscountCode } = await import('./_core/retentionCampaigns');
+        return await validateDiscountCode(input.code, input.email);
+      }),
   }),
 
   // Public Survey Routes

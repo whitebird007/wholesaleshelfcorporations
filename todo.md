@@ -578,3 +578,22 @@
 - [x] Implement automated anniversary email service (cron job daily at 9 AM)
 - [ ] Add special pricing/discount codes for loyal customers
 - [ ] Create customer-facing loyalty portal
+
+## Customer Retention Campaigns
+- [x] Create retention_campaigns table (customer_email, last_booking_date, campaign_stage, last_email_sent, status)
+- [x] Create discount_codes table (code, discount_percent, expiry_date, customer_email, campaign_id, used)
+- [x] Create campaign_analytics table (campaign_id, emails_sent, emails_opened, reactivations, revenue_generated)
+- [x] Build win-back email service with 3-stage sequence (90, 120, 180 days)
+- [x] Design win-back email templates with special offers
+- [x] Implement discount code generation system (unique codes per customer)
+- [x] Create backend procedures for campaign management
+- [x] Build retention campaigns admin dashboard at /admin/retention
+- [x] Display inactive customers list with last booking date
+- [x] Show campaign performance metrics (sent, opened, reactivated)
+- [x] Add manual campaign trigger for selected customers
+- [x] Implement automated campaign processing cron job (daily at 10 AM)
+- [x] Add new inventory highlights to win-back emails
+- [x] Track campaign ROI and reactivation rates
+- [x] Add campaign route to App.tsx
+- [x] Add navigation link to admin dashboard
+- [ ] Add discount code validation to reservation form (future enhancement)
