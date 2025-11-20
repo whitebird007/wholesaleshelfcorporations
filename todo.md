@@ -78,3 +78,6 @@
 - [x] Remove blue play button overlay from video (thumbnail already has play button)
 - [x] Move Trustpilot review above video box on right side
 - [x] Make header non-sticky (remove floating behavior)
+- [x] Create new section above Benefits with 2-column layout (content left, 3D form right)
+- [x] Add Free Analysis form with Name, Email, Phone, WhatsApp fields
+- [x] Include eSignature consent checkbox with full disclosure text
