@@ -1,7 +1,7 @@
 import { useAdminGuard } from "@/hooks/useAdminGuard";
 import AdminLayout from "@/components/admin/AdminLayout";
 import { Card } from "@/components/ui/card";
-import { FileText, MessageSquare, Package, TrendingUp, BarChart3, DollarSign, TrendingUp as TrendingUpIcon, ArrowRight, Send } from "lucide-react";
+import { FileText, MessageSquare, Package, TrendingUp, BarChart3, DollarSign, TrendingUp as TrendingUpIcon, ArrowRight, Send, Trophy, Gift } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -203,7 +203,7 @@ export default function AdminDashboard() {
           </ResponsiveContainer>
         </Card>
         {/* Quick Access Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
           <Link href="/admin/team">
             <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer bg-gradient-to-br from-blue-50 to-blue-100 border-2 border-blue-200">
               <div className="flex items-center justify-between">
@@ -248,6 +248,30 @@ export default function AdminDashboard() {
                   <p className="text-xs text-orange-500">View metrics</p>
                 </div>
                 <BarChart3 className="w-5 h-5 text-orange-600" />
+              </div>
+            </Card>
+          </Link>
+
+          <Link href="/admin/leaderboard">
+            <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer bg-gradient-to-br from-yellow-50 to-yellow-100 border-2 border-yellow-200">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-yellow-600 font-semibold mb-1">Sales Leaderboard</p>
+                  <p className="text-xs text-yellow-500">Rep rankings</p>
+                </div>
+                <Trophy className="w-5 h-5 text-yellow-600" />
+              </div>
+            </Card>
+          </Link>
+
+          <Link href="/admin/loyalty">
+            <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer bg-gradient-to-br from-pink-50 to-pink-100 border-2 border-pink-200">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-pink-600 font-semibold mb-1">Loyalty Program</p>
+                  <p className="text-xs text-pink-500">Customer rewards</p>
+                </div>
+                <Gift className="w-5 h-5 text-pink-600" />
               </div>
             </Card>
           </Link>

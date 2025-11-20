@@ -1543,6 +1543,47 @@ export const appRouter = router({
       
       return responses;
     }),
+
+    // Leaderboard
+    calculateLeaderboard: adminProcedure
+      .input(z.object({
+        period: z.enum(['monthly', 'quarterly', 'yearly', 'all_time']),
+        periodStart: z.string(),
+        periodEnd: z.string(),
+      }))
+      .mutation(async ({ input }) => {
+        const { calculateLeaderboardStats } = await import('./_core/leaderboardService');
+        return await calculateLeaderboardStats(input.period, input.periodStart, input.periodEnd);
+      }),
+
+    getLeaderboard: adminProcedure
+      .input(z.object({
+        period: z.enum(['monthly', 'quarterly', 'yearly', 'all_time']),
+      }))
+      .query(async ({ input }) => {
+        const { getLeaderboardStats } = await import('./_core/leaderboardService');
+        return await getLeaderboardStats(input.period);
+      }),
+
+    // Loyalty Program
+    getLoyaltyCustomers: adminProcedure.query(async () => {
+      const db = await getDb();
+      if (!db) throw new Error('Database not available');
+      const { loyaltyCustomers } = await import('../drizzle/schema');
+      return await db.select().from(loyaltyCustomers).orderBy(desc(loyaltyCustomers.points));
+    }),
+
+    getReferrals: adminProcedure.query(async () => {
+      const db = await getDb();
+      if (!db) throw new Error('Database not available');
+      const { referrals } = await import('../drizzle/schema');
+      return await db.select().from(referrals).orderBy(desc(referrals.createdAt));
+    }),
+
+    processAnniversaryEmails: adminProcedure.mutation(async () => {
+      const { processAnniversaryEmails } = await import('./_core/loyaltyService');
+      return await processAnniversaryEmails();
+    }),
   }),
 
   // Public Survey Routes

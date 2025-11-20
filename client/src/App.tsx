@@ -25,6 +25,8 @@ import AdminGoogleIntegration from "@/pages/admin/GoogleIntegration";
 import AdminTeam from "@/pages/admin/Team";
 import AdminAvailability from "@/pages/admin/Availability";
 import AdminFollowUps from "@/pages/admin/FollowUps";
+import AdminLeaderboard from "@/pages/admin/Leaderboard";
+import AdminLoyalty from "@/pages/admin/Loyalty";
 import CustomerSettings from "@/pages/CustomerSettings";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -61,15 +63,14 @@ function Router() {
       <Route path={"/admin/feedback"} component={AdminFeedback} />      <Route path={"/admin/abtesting"} component={AdminABTesting} />      <Route path={"/admin/appointments"} component={AdminAppointments} />
       <Route path={"/admin/settings/google"} component={AdminGoogleIntegration} />
       <Route path={"/admin/team"} component={AdminTeam} />      <Route path={"/admin/availability"} component={AdminAvailability} />
-      <Route path={"/admin/follow-ups"} component={AdminFollowUps} />
-      <Route path={"/admin/messages"} component={AdminMessages} />
-      <Route path={"/admin/profile"} component={AdminProfile} />
-            <Route path={"/admin/commissions"} component={Commissions} />
-      <Route path={"/admin/surveys"} component={Surveys} />
-      <Route path={"/survey/:token"} component={Survey} />
-            <Route path={"/admin/commissions"} component={Commissions} />
-      <Route path={"/admin/surveys"} component={Surveys} />
-      <Route path={"/survey/:token"} component={Survey} />
+        <Route path={"admin/follow-ups"} component={AdminFollowUps} />
+      <Route path={"admin/messages"} component={AdminMessages} />
+      <Route path={"admin/profile"} component={AdminProfile} />
+      <Route path={"admin/commissions"} component={Commissions} />
+      <Route path={"admin/surveys"} component={Surveys} />
+      <Route path={"admin/leaderboard"} component={AdminLeaderboard} />
+      <Route path={"admin/loyalty"} component={AdminLoyalty} />
+      <Route path={"survey/:token"} component={Survey} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

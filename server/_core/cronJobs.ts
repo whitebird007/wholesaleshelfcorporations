@@ -3,6 +3,7 @@ import { processPendingSmsCampaigns } from './smsCampaignScheduler';
 import { processAppointmentReminders } from './appointmentReminders';
 import { processPendingFollowUpWorkflows } from './followUpWorkflows';
 import { processPendingSurveys } from './satisfactionSurveys';
+import { processAnniversaryEmails } from './loyaltyService';
 
 /**
  * Initialize all cron jobs for the application
@@ -55,11 +56,23 @@ export function initializeCronJobs() {
     }
   });
 
+  // Process anniversary emails daily at 9 AM
+  cron.schedule('0 9 * * *', async () => {
+    console.log('[Cron] Running anniversary email processor...');
+    try {
+      await processAnniversaryEmails();
+      console.log('[Cron] Anniversary email processing completed successfully');
+    } catch (error) {
+      console.error('[Cron] Failed to process anniversary emails:', error);
+    }
+  });
+
   console.log('[Cron] Scheduled jobs initialized:');
   console.log('[Cron] - SMS Campaign Processor: Every hour at :00');
   console.log('[Cron] - Appointment Reminder Processor: Every 5 minutes');
   console.log('[Cron] - Follow-up Workflow Processor: Every 10 minutes');
   console.log('[Cron] - Satisfaction Survey Processor: Every 30 minutes');
+  console.log('[Cron] - Anniversary Email Processor: Daily at 9:00 AM');
 }
 
 /**

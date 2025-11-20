@@ -1,4 +1,4 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar, boolean, datetime } from "drizzle-orm/mysql-core";
+import { int, mysqlEnum, mysqlTable, text, timestamp, varchar, boolean, datetime, date } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -536,3 +536,144 @@ export const followUpWorkflows = mysqlTable("followUpWorkflows", {
 
 export type FollowUpWorkflow = typeof followUpWorkflows.$inferSelect;
 export type InsertFollowUpWorkflow = typeof followUpWorkflows.$inferInsert;
+
+/**
+ * Sales Rep Leaderboard Stats table
+ * Stores performance metrics for leaderboard rankings
+ */
+export const leaderboardStats = mysqlTable("leaderboardStats", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // Sales rep reference
+  salesRepId: int("salesRepId").notNull(),
+  salesRepName: varchar("salesRepName", { length: 255 }).notNull(),
+  
+  // Time period
+  period: mysqlEnum("period", ["monthly", "quarterly", "yearly", "all_time"]).notNull(),
+  periodStart: date("periodStart").notNull(),
+  periodEnd: date("periodEnd").notNull(),
+  
+  // Performance metrics
+  bookingsCount: int("bookingsCount").default(0).notNull(),
+  completedBookings: int("completedBookings").default(0).notNull(),
+  totalRevenue: int("totalRevenue").default(0).notNull(), // in cents
+  avgSatisfactionScore: int("avgSatisfactionScore").default(0).notNull(), // 0-500 (0-5.00 stars * 100)
+  totalCommissionEarned: int("totalCommissionEarned").default(0).notNull(), // in cents
+  
+  // Rankings
+  overallRank: int("overallRank"),
+  bookingsRank: int("bookingsRank"),
+  revenueRank: int("revenueRank"),
+  satisfactionRank: int("satisfactionRank"),
+  
+  // Timestamps
+  calculatedAt: timestamp("calculatedAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type LeaderboardStat = typeof leaderboardStats.$inferSelect;
+export type InsertLeaderboardStat = typeof leaderboardStats.$inferInsert;
+
+/**
+ * Loyalty Customers table
+ * Tracks customer loyalty program membership and points
+ */
+export const loyaltyCustomers = mysqlTable("loyaltyCustomers", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // Customer information
+  customerEmail: varchar("customerEmail", { length: 320 }).notNull().unique(),
+  customerName: varchar("customerName", { length: 255 }).notNull(),
+  customerPhone: varchar("customerPhone", { length: 20 }),
+  
+  // Loyalty program details
+  points: int("points").default(0).notNull(),
+  tier: mysqlEnum("tier", ["bronze", "silver", "gold", "platinum"]).default("bronze").notNull(),
+  referralCode: varchar("referralCode", { length: 20 }).notNull().unique(),
+  
+  // Purchase history
+  totalPurchases: int("totalPurchases").default(0).notNull(),
+  totalSpent: int("totalSpent").default(0).notNull(), // in cents
+  firstPurchaseDate: date("firstPurchaseDate"),
+  lastPurchaseDate: date("lastPurchaseDate"),
+  
+  // Anniversary tracking
+  lastAnniversaryEmailSent: date("lastAnniversaryEmailSent"),
+  
+  // Status
+  isActive: int("isActive").default(1).notNull(), // boolean as int
+  
+  // Timestamps
+  joinedAt: timestamp("joinedAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type LoyaltyCustomer = typeof loyaltyCustomers.$inferSelect;
+export type InsertLoyaltyCustomer = typeof loyaltyCustomers.$inferInsert;
+
+/**
+ * Referrals table
+ * Tracks customer referrals and bonuses
+ */
+export const referrals = mysqlTable("referrals", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // Referrer (existing customer)
+  referrerId: int("referrerId").notNull(),
+  referrerEmail: varchar("referrerEmail", { length: 320 }).notNull(),
+  referrerName: varchar("referrerName", { length: 255 }).notNull(),
+  
+  // Referred customer
+  referredCustomerEmail: varchar("referredCustomerEmail", { length: 320 }).notNull(),
+  referredCustomerName: varchar("referredCustomerName", { length: 255 }).notNull(),
+  
+  // Referral details
+  referralCode: varchar("referralCode", { length: 20 }).notNull(),
+  status: mysqlEnum("status", ["pending", "completed", "rewarded"]).default("pending").notNull(),
+  
+  // Bonus tracking
+  bonusPoints: int("bonusPoints").default(0).notNull(),
+  bonusAmount: int("bonusAmount").default(0).notNull(), // in cents
+  rewardedAt: timestamp("rewardedAt"),
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  completedAt: timestamp("completedAt"),
+});
+
+export type Referral = typeof referrals.$inferSelect;
+export type InsertReferral = typeof referrals.$inferInsert;
+
+/**
+ * Loyalty Rewards table
+ * Tracks rewards and discounts issued to loyalty customers
+ */
+export const loyaltyRewards = mysqlTable("loyaltyRewards", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // Customer reference
+  customerId: int("customerId").notNull(),
+  customerEmail: varchar("customerEmail", { length: 320 }).notNull(),
+  
+  // Reward details
+  rewardType: mysqlEnum("rewardType", ["discount", "free_service", "points_bonus", "anniversary_special"]).notNull(),
+  discountCode: varchar("discountCode", { length: 50 }),
+  discountPercentage: int("discountPercentage").default(0).notNull(),
+  discountAmount: int("discountAmount").default(0).notNull(), // in cents
+  pointsAwarded: int("pointsAwarded").default(0).notNull(),
+  
+  // Validity
+  validFrom: date("validFrom").notNull(),
+  validUntil: date("validUntil").notNull(),
+  isUsed: int("isUsed").default(0).notNull(), // boolean as int
+  usedAt: timestamp("usedAt"),
+  
+  // Description
+  description: text("description"),
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type LoyaltyReward = typeof loyaltyRewards.$inferSelect;
+export type InsertLoyaltyReward = typeof loyaltyRewards.$inferInsert;

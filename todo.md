@@ -555,3 +555,26 @@
 - [x] Add navigation links to admin dashboard
 - [x] Test commission workflow end-to-end
 - [x] Test survey workflow end-to-end
+
+## Sales Rep Performance Leaderboard
+- [x] Create leaderboard_stats table (sales_rep_id, period, bookings_count, revenue, satisfaction_score, rank)
+- [x] Add backend procedure to calculate monthly rankings
+- [x] Add backend procedure to calculate quarterly rankings
+- [x] Create leaderboard frontend page at /admin/leaderboard
+- [x] Display top performers with medals/badges
+- [x] Add period selector (monthly/quarterly/all-time)
+- [x] Show detailed metrics per sales rep
+- [x] Add leaderboard link to admin navigation
+
+## Customer Loyalty Program
+- [x] Create loyalty_customers table (customer_id, points, tier, referral_code, join_date)
+- [x] Create referrals table (referrer_id, referred_customer_id, status, bonus_amount)
+- [x] Create loyalty_rewards table for tracking rewards
+- [x] Add backend procedures for loyalty point tracking
+- [x] Add backend procedures for referral bonus management
+- [x] Create loyalty program admin page at /admin/loyalty
+- [x] Display customer tiers and points
+- [x] Add referral tracking dashboard
+- [x] Implement automated anniversary email service (cron job daily at 9 AM)
+- [ ] Add special pricing/discount codes for loyal customers
+- [ ] Create customer-facing loyalty portal
