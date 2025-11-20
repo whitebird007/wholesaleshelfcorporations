@@ -12,7 +12,7 @@ import { storagePut, storageDelete } from "./_core/storage";
 import { sendReservationConfirmationSMS, sendReservationStatusSMS, sendDocumentUploadSMS } from "./_core/twilio";
 import { scheduleSmsCampaigns, getCampaignStats, processPendingSmsCampaigns } from "./_core/smsCampaignScheduler";
 import { eq } from "drizzle-orm";
-import { reservations, analysisRequests, messages, documents, emailTemplateSettings, smsFollowUpCampaigns } from "../drizzle/schema";
+import { reservations, analysisRequests, messages, documents, emailTemplateSettings, smsFollowUpCampaigns, smsCampaignFeedback, campaignMessageVariants } from "../drizzle/schema";
 import { getDb } from "./db";
 
 export const appRouter = router({
@@ -607,6 +607,94 @@ export const appRouter = router({
       await processPendingSmsCampaigns();
       return { success: true };
     }),
+
+    // SMS Feedback Management
+    getSmsFeedback: adminProcedure.query(async () => {
+      const db = await getDb();
+      if (!db) throw new Error('Database not available');
+      
+      const feedback = await db.select()
+        .from(smsCampaignFeedback)
+        .orderBy(smsCampaignFeedback.receivedAt);
+      
+      return feedback;
+    }),
+
+    updateSmsFeedback: adminProcedure
+      .input(z.object({
+        feedbackId: z.number(),
+        adminNotes: z.string(),
+        followedUpAt: z.string(),
+      }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        await db.update(smsCampaignFeedback)
+          .set({
+            adminNotes: input.adminNotes,
+            followedUpAt: new Date(input.followedUpAt),
+          })
+          .where(eq(smsCampaignFeedback.id, input.feedbackId));
+        
+        return { success: true };
+      }),
+
+    // A/B Testing Management
+    getCampaignVariants: adminProcedure.query(async () => {
+      const db = await getDb();
+      if (!db) throw new Error('Database not available');
+      
+      const variants = await db.select()
+        .from(campaignMessageVariants)
+        .orderBy(campaignMessageVariants.createdAt);
+      
+      return variants;
+    }),
+
+    createCampaignVariant: adminProcedure
+      .input(z.object({
+        campaignType: z.enum(['7day_followup', '30day_engagement', 'custom']),
+        variantName: z.string(),
+        messageTemplate: z.string(),
+        notes: z.string().optional(),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        await db.insert(campaignMessageVariants).values({
+          campaignType: input.campaignType,
+          variantName: input.variantName,
+          messageTemplate: input.messageTemplate,
+          notes: input.notes || null,
+          createdBy: ctx.user?.email || null,
+          isActive: 1,
+          timesSent: 0,
+          responsesReceived: 0,
+          positiveResponses: 0,
+          responseRate: 0,
+          conversionRate: 0,
+        });
+        
+        return { success: true };
+      }),
+
+    toggleCampaignVariant: adminProcedure
+      .input(z.object({
+        variantId: z.number(),
+        isActive: z.number(),
+      }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        await db.update(campaignMessageVariants)
+          .set({ isActive: input.isActive })
+          .where(eq(campaignMessageVariants.id, input.variantId));
+        
+        return { success: true };
+      }),
   }),
 });
 

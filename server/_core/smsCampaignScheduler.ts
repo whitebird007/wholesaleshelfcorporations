@@ -1,7 +1,40 @@
 import { getDb } from '../db';
-import { smsFollowUpCampaigns, reservations } from '../../drizzle/schema';
+import { smsFollowUpCampaigns, reservations, campaignMessageVariants } from '../../drizzle/schema';
 import { sendFollowUpSMS } from './twilio';
 import { eq, and, lte } from 'drizzle-orm';
+
+/**
+ * Get a random active variant for a campaign type, or use default message
+ */
+async function getMessageVariant(db: any, campaignType: string, customerData: any): Promise<{ message: string; variantId: number | null }> {
+  try {
+    // Get all active variants for this campaign type
+    const allVariants = await db.select()
+      .from(campaignMessageVariants);
+    
+    // Filter for matching campaign type and active status
+    const variants = allVariants.filter(
+      (v: any) => v.campaignType === campaignType && v.isActive === 1
+    );
+
+    if (variants.length > 0) {
+      // Randomly select a variant (A/B testing)
+      const randomVariant = variants[Math.floor(Math.random() * variants.length)];
+      
+      // Replace placeholders in template
+      let message = randomVariant.messageTemplate;
+      message = message.replace(/\{\{name\}\}/g, customerData.name);
+      message = message.replace(/\{\{corporationName\}\}/g, customerData.corporationName || 'your corporation');
+      
+      return { message, variantId: randomVariant.id };
+    }
+  } catch (error) {
+    console.error('[SMS Campaigns] Failed to get variant:', error);
+  }
+  
+  // Return default message if no variants found
+  return { message: '', variantId: null };
+}
 
 /**
  * Schedule automated SMS follow-up campaigns for a reservation
@@ -23,7 +56,8 @@ export async function scheduleSmsCampaigns(reservationId: number, customerData: 
     
     // Schedule 7-day follow-up
     const sevenDaysLater = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
-    const sevenDayMessage = `Hi ${customerData.name}! It's been a week since your ${customerData.corporationName} reservation. How is everything going? Reply if you need any assistance or have questions about your corporation setup.`;
+    const sevenDayVariant = await getMessageVariant(db, '7day_followup', customerData);
+    const sevenDayMessage = sevenDayVariant.message || `Hi ${customerData.name}! It's been a week since your ${customerData.corporationName} reservation. How is everything going? Reply if you need any assistance or have questions about your corporation setup.`;
     
     await db.insert(smsFollowUpCampaigns).values({
       reservationId,
@@ -38,7 +72,8 @@ export async function scheduleSmsCampaigns(reservationId: number, customerData: 
 
     // Schedule 30-day engagement follow-up
     const thirtyDaysLater = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
-    const thirtyDayMessage = `Hi ${customerData.name}! Your ${customerData.corporationName} has been active for a month. We'd love to hear about your experience! Need additional services or have another business venture? Let us know!`;
+    const thirtyDayVariant = await getMessageVariant(db, '30day_engagement', customerData);
+    const thirtyDayMessage = thirtyDayVariant.message || `Hi ${customerData.name}! Your ${customerData.corporationName} has been active for a month. We'd love to hear about your experience! Need additional services or have another business venture? Let us know!`;
     
     await db.insert(smsFollowUpCampaigns).values({
       reservationId,

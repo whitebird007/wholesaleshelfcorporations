@@ -1,0 +1,9 @@
+{
+  "query": "CREATE TABLE smsCampaignFeedback (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  campaignId INT NULL,\n  customerPhone VARCHAR(32) NOT NULL,\n  customerName VARCHAR(255) NULL,\n  responseText TEXT NOT NULL,\n  sentiment ENUM('positive', 'neutral', 'negative', 'unknown') DEFAULT 'unknown' NOT NULL,\n  requiresFollowUp INT DEFAULT 0 NOT NULL,\n  twilioMessageSid VARCHAR(100) NULL,\n  receivedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,\n  adminNotes TEXT NULL,\n  followedUpAt TIMESTAMP NULL,\n  createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL\n)",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4NPL8YAmQ49aqo9.root --database G6WiGP3KTwTBex2VGT3SQt --execute CREATE TABLE smsCampaignFeedback (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  campaignId INT NULL,\n  customerPhone VARCHAR(32) NOT NULL,\n  customerName VARCHAR(255) NULL,\n  responseText TEXT NOT NULL,\n  sentiment ENUM('positive', 'neutral', 'negative', 'unknown') DEFAULT 'unknown' NOT NULL,\n  requiresFollowUp INT DEFAULT 0 NOT NULL,\n  twilioMessageSid VARCHAR(100) NULL,\n  receivedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,\n  adminNotes TEXT NULL,\n  followedUpAt TIMESTAMP NULL,\n  createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL\n)",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 3874
+}

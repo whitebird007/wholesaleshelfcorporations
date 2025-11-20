@@ -225,3 +225,69 @@ export const smsFollowUpCampaigns = mysqlTable("smsFollowUpCampaigns", {
 
 export type SmsFollowUpCampaign = typeof smsFollowUpCampaigns.$inferSelect;
 export type InsertSmsFollowUpCampaign = typeof smsFollowUpCampaigns.$inferInsert;
+
+/**
+ * SMS Campaign Feedback table
+ * Stores customer responses to SMS campaigns
+ */
+export const smsCampaignFeedback = mysqlTable("smsCampaignFeedback", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // Reference to campaign
+  campaignId: int("campaignId"),
+  customerPhone: varchar("customerPhone", { length: 32 }).notNull(),
+  customerName: varchar("customerName", { length: 255 }),
+  
+  // Response details
+  responseText: text("responseText").notNull(),
+  sentiment: mysqlEnum("sentiment", ["positive", "neutral", "negative", "unknown"]).default("unknown").notNull(),
+  requiresFollowUp: int("requiresFollowUp").default(0).notNull(), // boolean as int
+  
+  // Metadata
+  twilioMessageSid: varchar("twilioMessageSid", { length: 100 }),
+  receivedAt: timestamp("receivedAt").defaultNow().notNull(),
+  
+  // Admin notes
+  adminNotes: text("adminNotes"),
+  followedUpAt: timestamp("followedUpAt"),
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type SmsCampaignFeedback = typeof smsCampaignFeedback.$inferSelect;
+export type InsertSmsCampaignFeedback = typeof smsCampaignFeedback.$inferInsert;
+
+/**
+ * Campaign Message Variants table
+ * Stores A/B test variants for SMS campaigns
+ */
+export const campaignMessageVariants = mysqlTable("campaignMessageVariants", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // Campaign configuration
+  campaignType: mysqlEnum("campaignType", ["7day_followup", "30day_engagement", "custom"]).notNull(),
+  variantName: varchar("variantName", { length: 100 }).notNull(), // e.g., "Variant A", "Variant B"
+  messageTemplate: text("messageTemplate").notNull(),
+  
+  // A/B test tracking
+  isActive: int("isActive").default(1).notNull(), // boolean as int
+  timesSent: int("timesSent").default(0).notNull(),
+  responsesReceived: int("responsesReceived").default(0).notNull(),
+  positiveResponses: int("positiveResponses").default(0).notNull(),
+  
+  // Performance metrics
+  responseRate: int("responseRate").default(0).notNull(), // percentage * 100
+  conversionRate: int("conversionRate").default(0).notNull(), // percentage * 100
+  
+  // Metadata
+  createdBy: varchar("createdBy", { length: 320 }), // admin email
+  notes: text("notes"),
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type CampaignMessageVariant = typeof campaignMessageVariants.$inferSelect;
+export type InsertCampaignMessageVariant = typeof campaignMessageVariants.$inferInsert;

@@ -1,0 +1,39 @@
+import cron from 'node-cron';
+import { processPendingSmsCampaigns } from './smsCampaignScheduler';
+
+/**
+ * Initialize all cron jobs for the application
+ */
+export function initializeCronJobs() {
+  console.log('[Cron] Initializing scheduled jobs...');
+
+  // Process pending SMS campaigns every hour
+  // Runs at the top of every hour (0 minutes)
+  cron.schedule('0 * * * *', async () => {
+    console.log('[Cron] Running hourly SMS campaign processor...');
+    try {
+      await processPendingSmsCampaigns();
+      console.log('[Cron] SMS campaign processing completed successfully');
+    } catch (error) {
+      console.error('[Cron] Failed to process SMS campaigns:', error);
+    }
+  });
+
+  console.log('[Cron] Scheduled jobs initialized:');
+  console.log('[Cron] - SMS Campaign Processor: Every hour at :00');
+}
+
+/**
+ * Manually trigger campaign processing (for testing or admin use)
+ */
+export async function triggerCampaignProcessing() {
+  console.log('[Cron] Manual trigger: Processing pending SMS campaigns...');
+  try {
+    await processPendingSmsCampaigns();
+    console.log('[Cron] Manual processing completed successfully');
+    return { success: true };
+  } catch (error: any) {
+    console.error('[Cron] Manual processing failed:', error);
+    return { success: false, error: error.message };
+  }
+}

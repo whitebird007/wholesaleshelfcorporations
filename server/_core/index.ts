@@ -8,6 +8,8 @@ import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { notificationService } from "./notifications";
 import { serveStatic, setupVite } from "./vite";
+import { initializeCronJobs } from "./cronJobs";
+import { registerTwilioWebhookRoutes } from "./twilioWebhook";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -37,6 +39,9 @@ async function startServer() {
   // OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
   
+  // Twilio webhook for SMS replies
+  registerTwilioWebhookRoutes(app);
+  
   // SSE notifications endpoint
   app.get('/api/notifications/stream', (req, res) => {
     notificationService.addClient(req, res);
@@ -65,6 +70,9 @@ async function startServer() {
 
   server.listen(port, () => {
     console.log(`Server running on http://localhost:${port}/`);
+    
+    // Initialize cron jobs after server starts
+    initializeCronJobs();
   });
 }
 

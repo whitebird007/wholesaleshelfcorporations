@@ -2,7 +2,8 @@ import { useAdminGuard } from "@/hooks/useAdminGuard";
 import AdminLayout from "@/components/admin/AdminLayout";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { MessageSquare, Send, XCircle, CheckCircle, Clock, AlertCircle } from "lucide-react";
+import { MessageSquare, Send, XCircle, CheckCircle, Clock, AlertCircle, MessageCircle, TestTube } from "lucide-react";
+import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 
@@ -45,14 +46,28 @@ export default function AdminSMSCampaigns() {
             </h1>
             <p className="text-gray-600 mt-1">Manage automated follow-up SMS campaigns</p>
           </div>
-          <Button
-            onClick={handleProcessCampaigns}
-            disabled={processCampaignsMutation.isPending}
-            className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 gap-2"
-          >
-            <Send className="w-4 h-4" />
-            {processCampaignsMutation.isPending ? 'Processing...' : 'Process Pending Campaigns'}
-          </Button>
+          <div className="flex gap-3">
+            <Link href="/admin/abtesting">
+              <Button variant="outline" className="gap-2">
+                <TestTube className="w-4 h-4" />
+                A/B Testing
+              </Button>
+            </Link>
+            <Link href="/admin/feedback">
+              <Button variant="outline" className="gap-2">
+                <MessageCircle className="w-4 h-4" />
+                View Feedback
+              </Button>
+            </Link>
+            <Button
+              onClick={handleProcessCampaigns}
+              disabled={processCampaignsMutation.isPending}
+              className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 gap-2"
+            >
+              <Send className="w-4 h-4" />
+              {processCampaignsMutation.isPending ? 'Processing...' : 'Process Pending Campaigns'}
+            </Button>
+          </div>
         </div>
 
         {/* Statistics */}
