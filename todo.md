@@ -104,3 +104,8 @@
 - [x] Move trust badges from Hero section to Free Analysis Form section below customer review box
 - [x] Replace trust badges in Free Analysis Form with relevant indicators (Expert Analysis in 24 Hours, No Obligation, Confidential & Secure)
 - [x] Add hover animations to trust badges in Free Analysis Form section
+- [x] Create dedicated Inventory page route (/inventory) with corporation listings
+- [x] Add inventory section to main landing page (hidden by default)
+- [x] Show inventory section on landing page after Free Analysis form submission
+- [x] Design corporation table with relevant details (name, age, state, price, funding capacity, etc.)
+- [ ] Add filtering/sorting functionality for inventory (future enhancement)

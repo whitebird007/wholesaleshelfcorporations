@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Link } from "wouter";
 
 const navItems = [
-  { name: "Inventory", href: "#inventory" },
+  { name: "Inventory", href: "/inventory" },
   { name: "Features", href: "#features" },
   { name: "Funding", href: "#funding" },
   { name: "Pricing", href: "#pricing" },

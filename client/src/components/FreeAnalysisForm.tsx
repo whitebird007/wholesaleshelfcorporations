@@ -6,7 +6,11 @@ import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
-export default function FreeAnalysisForm() {
+interface FreeAnalysisFormProps {
+  onSubmitSuccess?: () => void;
+}
+
+export default function FreeAnalysisForm({ onSubmitSuccess }: FreeAnalysisFormProps = {}) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -27,6 +31,11 @@ export default function FreeAnalysisForm() {
     // Here you would typically send the form data to your backend
     console.log("Form submitted:", formData);
     toast.success("Thank you! We'll contact you shortly with your free analysis.");
+    
+    // Call the callback to show inventory
+    if (onSubmitSuccess) {
+      onSubmitSuccess();
+    }
     
     // Reset form
     setFormData({

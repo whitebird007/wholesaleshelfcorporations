@@ -1,0 +1,234 @@
+import { useState } from "react";
+import { corporationInventory, type Corporation } from "@/data/inventory";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { toast } from "sonner";
+
+export default function Inventory() {
+  const [showInventory, setShowInventory] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    consent: false,
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!formData.consent) {
+      toast.error("Please accept the terms and consent to continue");
+      return;
+    }
+
+    if (!formData.name || !formData.email || !formData.phone) {
+      toast.error("Please fill in all required fields");
+      return;
+    }
+
+    // Show inventory after form submission
+    setShowInventory(true);
+    toast.success("Access granted! Viewing available corporations.");
+  };
+
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(amount);
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-gradient-to-br from-gray-50 via-white to-gray-50">
+      <Header />
+      
+      <main className="flex-1 py-12 md:py-20">
+        <div className="container">
+          <div className="text-center mb-12">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black mb-6">
+              Aged Corporation{" "}
+              <span className="bg-gradient-to-r from-primary via-purple-600 to-pink-600 bg-clip-text text-transparent">
+                Inventory
+              </span>
+            </h1>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Browse our current selection of credit-ready aged shelf corporations with established business history and funding capacity.
+            </p>
+          </div>
+
+          {showInventory ? (
+            <div className="space-y-8">
+              {/* Inventory Table */}
+              <div className="bg-white rounded-2xl shadow-xl border-2 border-gray-200 overflow-hidden">
+                <div className="overflow-x-auto">
+                  <table className="w-full">
+                    <thead className="bg-gradient-to-r from-primary via-purple-600 to-pink-600 text-white">
+                      <tr>
+                        <th className="px-6 py-4 text-left text-sm font-bold">Corporate Name</th>
+                        <th className="px-6 py-4 text-left text-sm font-bold">State</th>
+                        <th className="px-6 py-4 text-left text-sm font-bold">Date Filed</th>
+                        <th className="px-6 py-4 text-left text-sm font-bold">Age</th>
+                        <th className="px-6 py-4 text-left text-sm font-bold">Funding Capacity</th>
+                        <th className="px-6 py-4 text-left text-sm font-bold">Price</th>
+                        <th className="px-6 py-4 text-left text-sm font-bold">Status</th>
+                        <th className="px-6 py-4 text-left text-sm font-bold">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-200">
+                      {corporationInventory.map((corp) => (
+                        <tr key={corp.id} className="hover:bg-gray-50 transition-colors">
+                          <td className="px-6 py-4 text-sm font-semibold text-gray-900">{corp.name}</td>
+                          <td className="px-6 py-4 text-sm text-gray-700">{corp.state}</td>
+                          <td className="px-6 py-4 text-sm text-gray-700">{corp.dateFiled}</td>
+                          <td className="px-6 py-4 text-sm text-gray-700">{corp.age} year(s)</td>
+                          <td className="px-6 py-4 text-sm font-semibold text-[oklch(0.75_0.20_160)]">
+                            {formatCurrency(corp.fundingCapacity)}
+                          </td>
+                          <td className="px-6 py-4 text-sm font-bold text-gray-900">{formatCurrency(corp.price)}</td>
+                          <td className="px-6 py-4">
+                            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">
+                              {corp.status}
+                            </span>
+                          </td>
+                          <td className="px-6 py-4">
+                            <Button
+                              size="sm"
+                              className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90"
+                            >
+                              Reserve Now
+                            </Button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Disclaimer */}
+              <div className="bg-yellow-50 border-2 border-yellow-200 rounded-xl p-6">
+                <p className="text-sm text-gray-700 leading-relaxed">
+                  <strong>Important Disclaimer:</strong> "Funding Capacity" is a good-faith estimate and not a guaranteed funding amount. 
+                  "Credit-Ready" means the corporation includes Time-in-Business and business credibility features. 
+                  The 80 Paydex Score is not included and is available separately through the optional CorporateCashCredit.com program, 
+                  typically achieved within 45–60 days if all steps are followed.
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div className="max-w-2xl mx-auto">
+              <div className="bg-white rounded-3xl p-8 md:p-12 shadow-2xl border-2 border-gray-200">
+                <div className="text-center mb-8">
+                  <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-primary to-purple-600 rounded-full mb-4">
+                    <svg className="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                  </div>
+                  <h2 className="text-2xl md:text-3xl font-bold mb-3">Access Protected Inventory</h2>
+                  <p className="text-gray-600">
+                    To protect the privacy of our aged corporations and avoid our inventory from being indexed by search engines, 
+                    please provide your contact information.
+                  </p>
+                </div>
+
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="space-y-2">
+                    <Label htmlFor="inv-name" className="text-sm font-bold">Name *</Label>
+                    <Input
+                      id="inv-name"
+                      type="text"
+                      placeholder="Your full name"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      className="h-12 rounded-xl border-2 focus:border-primary transition-colors"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="inv-email" className="text-sm font-bold">Email *</Label>
+                    <Input
+                      id="inv-email"
+                      type="email"
+                      placeholder="your@email.com"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className="h-12 rounded-xl border-2 focus:border-primary transition-colors"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="inv-phone" className="text-sm font-bold">Cell Phone *</Label>
+                    <Input
+                      id="inv-phone"
+                      type="tel"
+                      placeholder="+1 (720) 534-2065"
+                      required
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      className="h-12 rounded-xl border-2 focus:border-primary transition-colors"
+                    />
+                  </div>
+
+                  {/* eSignature & Consent */}
+                  <div className="space-y-4 pt-4 border-t-2 border-gray-200">
+                    <h3 className="font-bold text-sm">eSignature & Consent</h3>
+                    
+                    <div className="text-xs text-gray-600 leading-relaxed space-y-2 max-h-32 overflow-y-auto p-4 bg-gray-50 rounded-xl border border-gray-200">
+                      <p>
+                        By submitting this form, you confirm your agreement to our Terms of Use, Privacy Policy, and consent to be contacted 
+                        regarding this and future offerings via phone, SMS, email, and other methods.
+                      </p>
+                    </div>
+
+                    <div className="flex items-start space-x-3">
+                      <Checkbox
+                        id="inv-consent"
+                        required
+                        checked={formData.consent}
+                        onCheckedChange={(checked) => 
+                          setFormData({ ...formData, consent: checked as boolean })
+                        }
+                        className="mt-1"
+                      />
+                      <label
+                        htmlFor="inv-consent"
+                        className="text-sm font-medium leading-relaxed cursor-pointer"
+                      >
+                        Yes, I agree to the Terms and authorize contact as described above. *
+                      </label>
+                    </div>
+                  </div>
+
+                  <Button
+                    type="submit"
+                    size="lg"
+                    className="w-full bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 text-white font-bold uppercase text-sm tracking-wide py-7 rounded-xl shadow-xl hover:shadow-2xl transition-all"
+                  >
+                    Show Corp Inventory!
+                  </Button>
+                </form>
+              </div>
+            </div>
+          )}
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
