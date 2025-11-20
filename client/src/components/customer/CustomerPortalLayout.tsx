@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { Home, FileText, MessageSquare, User, LogOut } from "lucide-react";
+import { Home, FileText, MessageSquare, User, LogOut, File } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import { APP_TITLE } from "@/const";
@@ -17,6 +17,7 @@ export default function CustomerPortalLayout({ children }: CustomerPortalLayoutP
     { href: "/portal", label: "Dashboard", icon: Home },
     { href: "/portal/reservations", label: "My Reservations", icon: FileText },
     { href: "/portal/messages", label: "Messages", icon: MessageSquare },
+    { href: "/portal/documents", label: "Documents", icon: File },
     { href: "/portal/profile", label: "Profile", icon: User },
   ];
 

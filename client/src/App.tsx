@@ -5,6 +5,7 @@ import CustomerPortal from "@/pages/customer/Portal";
 import CustomerReservations from "@/pages/customer/Reservations";
 import CustomerProfile from "@/pages/customer/Profile";
 import CustomerMessages from "@/pages/customer/Messages";
+import CustomerDocuments from "@/pages/customer/Documents";
 import { Route, Switch } from "wouter";
 import AdminDashboard from "@/pages/admin/Dashboard";
 import AdminReservations from "@/pages/admin/Reservations";
@@ -28,6 +29,7 @@ function Router() {
       <Route path="/portal/reservations" component={CustomerReservations} />
       <Route path="/portal/profile" component={CustomerProfile} />
       <Route path="/portal/messages" component={CustomerMessages} />
+      <Route path="/portal/documents" component={CustomerDocuments} />
       <Route path={"/admin"} component={AdminDashboard} />
       <Route path={"/admin/reservations"} component={AdminReservations} />
       <Route path={"/admin/analysis-requests"} component={AdminAnalysisRequests} />

@@ -8,6 +8,7 @@ import { sendReservationNotification, sendReservationConfirmation, sendAnalysisC
 import { scheduleFollowUpEmails, cancelFollowUpsByEmail } from "./_core/followUpScheduler";
 import { notificationService } from "./_core/notifications";
 import { adminProcedure } from "./_core/adminProcedure";
+import { storagePut } from "./_core/storage";
 import { eq } from "drizzle-orm";
 import { reservations, analysisRequests, messages, documents } from "../drizzle/schema";
 import { getDb } from "./db";
@@ -321,26 +322,37 @@ export const appRouter = router({
       .input(z.object({
         reservationId: z.number(),
         fileName: z.string(),
-        fileUrl: z.string(),
+        fileData: z.string(), // Base64 encoded file data
+        fileType: z.string(),
         fileSize: z.number().optional(),
-        fileType: z.string().optional(),
         description: z.string().optional(),
       }))
       .mutation(async ({ ctx, input }) => {
         const db = await getDb();
         if (!db) throw new Error('Database not available');
         
+        // Convert base64 to buffer
+        const fileBuffer = Buffer.from(input.fileData, 'base64');
+        
+        // Upload to S3
+        const storageResult = await storagePut(
+          `documents/reservation-${input.reservationId}/${input.fileName}`,
+          fileBuffer,
+          input.fileType
+        );
+        
+        // Save to database
         await db.insert(documents).values({
           reservationId: input.reservationId,
           fileName: input.fileName,
-          fileUrl: input.fileUrl,
-          fileSize: input.fileSize,
+          fileUrl: storageResult.url,
+          fileSize: input.fileSize || fileBuffer.length,
           fileType: input.fileType,
           uploadedBy: ctx.user!.email!,
           description: input.description,
         });
         
-        return { success: true };
+        return { success: true, url: storageResult.url };
       }),
     
     getDocumentsByReservation: adminProcedure

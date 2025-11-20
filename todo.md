@@ -213,13 +213,31 @@
 - [x] Add notification dropdown with recent notifications list
 - [x] Fix OAuth login route 404 error for customer portal authentication
 
-## Document Management System
+## S3 File Upload & Document Management
 - [x] Create documents database table (id, reservationId, fileName, fileUrl, fileSize, uploadedAt)
-- [x] Add tRPC procedures for document upload and retrieval
+- [x] Create deployment documentation for S3 storage configuration (STORAGE_DEPLOYMENT.md)
+- [x] Create S3 storage helper module (server/_core/storage.ts)
+- [x] Install AWS SDK packages for S3 operations
+- [x] Add uploadDocument tRPC procedure with S3 integration
 - [x] Add getMyDocuments procedure for customer access (secure, owner-only)
-- [x] Add admin uploadDocument and getDocumentsByReservation procedures
-- [ ] Add document upload UI in admin reservation details modal (requires S3 integration)
-- [ ] Create document viewing/download section in customer portal at /portal/reservations
-- [ ] Implement S3 storage integration for file uploads
-- [ ] Support multiple document types (PDF, DOCX, images) with validation
-- [ ] Implement document deletion functionality for admin
+- [x] Add getDocumentsByReservation procedure for admin
+- [x] Create DocumentUpload component with file type validation (PDF, DOCX, images)
+- [ ] Integrate DocumentUpload component into admin Reservations page
+- [ ] Add delete document functionality
+
+## Customer Document Viewer
+- [x] Create documents page in customer portal (/portal/documents)
+- [x] Add document list display with file metadata (name, size, upload date)
+- [x] Implement PDF preview functionality with dialog modal
+- [x] Add download button for each document
+- [x] Show empty state when no documents available
+- [x] Add Documents link to customer portal navigation
+
+## Email Template Customization
+- [ ] Create email template settings page in admin panel
+- [ ] Add color picker for brand colors (primary, secondary)
+- [ ] Add logo URL input field
+- [ ] Add text customization for email messages
+- [ ] Save template settings to database
+- [ ] Update email sending functions to use custom templates
+- [ ] Add preview functionality for email templates
