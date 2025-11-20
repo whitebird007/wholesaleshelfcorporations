@@ -16,11 +16,13 @@ import { FileText, Search, Download, FileSpreadsheet, Trash2, CheckCircle } from
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { exportToCSV, exportToExcel } from "@/lib/export";
+import ReservationDocuments from "@/components/admin/ReservationDocuments";
 
 export default function AdminReservations() {
   const { isLoading } = useAdminGuard();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
+  const [documentsModal, setDocumentsModal] = useState<{ open: boolean; reservationId: number; corporationName: string }>({ open: false, reservationId: 0, corporationName: "" });
   const { data: reservations, refetch } = trpc.admin.getAllReservations.useQuery();
   const updateStatus = trpc.admin.updateReservationStatus.useMutation({
     onSuccess: () => {
@@ -294,6 +296,7 @@ export default function AdminReservations() {
                   <th className="px-6 py-4 text-left text-sm font-bold text-gray-900">Price</th>
                   <th className="px-6 py-4 text-left text-sm font-bold text-gray-900">Date</th>
                   <th className="px-6 py-4 text-left text-sm font-bold text-gray-900">Status</th>
+                  <th className="px-6 py-4 text-left text-sm font-bold text-gray-900">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
@@ -360,11 +363,22 @@ export default function AdminReservations() {
                           </SelectContent>
                         </Select>
                       </td>
+                      <td className="px-6 py-4">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="gap-2 border-2"
+                          onClick={() => setDocumentsModal({ open: true, reservationId: reservation.id, corporationName: reservation.corporationName })}
+                        >
+                          <FileText className="w-4 h-4" />
+                          Documents
+                        </Button>
+                      </td>
                     </tr>
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={7} className="px-6 py-12 text-center text-gray-500">
+                    <td colSpan={9} className="px-6 py-12 text-center text-gray-500">
                       {searchTerm ? 'No reservations found matching your search' : 'No reservations yet'}
                     </td>
                   </tr>
@@ -374,6 +388,14 @@ export default function AdminReservations() {
           </div>
         </Card>
       </div>
+
+      {/* Documents Modal */}
+      <ReservationDocuments
+        reservationId={documentsModal.reservationId}
+        corporationName={documentsModal.corporationName}
+        open={documentsModal.open}
+        onOpenChange={(open) => setDocumentsModal({ ...documentsModal, open })}
+      />
     </AdminLayout>
   );
 }

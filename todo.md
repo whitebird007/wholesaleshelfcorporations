@@ -222,8 +222,12 @@
 - [x] Add getMyDocuments procedure for customer access (secure, owner-only)
 - [x] Add getDocumentsByReservation procedure for admin
 - [x] Create DocumentUpload component with file type validation (PDF, DOCX, images)
-- [ ] Integrate DocumentUpload component into admin Reservations page
-- [ ] Add delete document functionality
+- [x] Add document upload button/modal to each reservation row in admin table
+- [x] Create ReservationDocuments dialog component for managing documents
+- [x] Create deleteDocument tRPC procedure with database deletion
+- [x] Add document deletion UI with confirmation dialog
+- [x] Add Documents action column to admin Reservations table
+- [ ] Implement automatic S3 file cleanup when documents are deleted (optional enhancement)
 
 ## Customer Document Viewer
 - [x] Create documents page in customer portal (/portal/documents)
@@ -234,13 +238,14 @@
 - [x] Add Documents link to customer portal navigation
 
 ## Email Template Customization
-- [ ] Create email template settings page in admin panel
-- [ ] Add color picker for brand colors (primary, secondary)
-- [ ] Add logo URL input field
-- [ ] Add text customization for email messages
-- [ ] Save template settings to database
-- [ ] Update email sending functions to use custom templates
-- [ ] Add preview functionality for email templates
+- [ ] Create emailTemplateSettings database table for storing customization preferences
+- [ ] Create email template settings page at /admin/settings/emails
+- [ ] Add color picker for brand colors (primary gradient colors)
+- [ ] Add logo URL input field with preview
+- [ ] Add text customization fields for email subject lines and body content
+- [ ] Create tRPC procedures for saving and retrieving template settings
+- [ ] Update email template generator to use database settings
+- [ ] Add live preview functionality showing sample email with current settings
 
 ## Landing Page Inventory Preview
 - [x] Add inventory preview section to landing page with View Inventory button

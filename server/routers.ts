@@ -364,6 +364,29 @@ export const appRouter = router({
         return await db.select().from(documents)
           .where(eq(documents.reservationId, input.reservationId));
       }),
+    
+    deleteDocument: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        // Get document info before deleting (for S3 cleanup)
+        const [doc] = await db.select().from(documents)
+          .where(eq(documents.id, input.id));
+        
+        if (!doc) {
+          throw new Error('Document not found');
+        }
+        
+        // Delete from database
+        await db.delete(documents).where(eq(documents.id, input.id));
+        
+        // Note: S3 cleanup would happen here if needed
+        // For now, we keep files in S3 for backup purposes
+        
+        return { success: true };
+      }),
   }),
 });
 
