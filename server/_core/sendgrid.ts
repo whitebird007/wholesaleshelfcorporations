@@ -1,4 +1,5 @@
 import sgMail from '@sendgrid/mail';
+import { getReservationConfirmationEmail, getReservationNotificationEmail, getAnalysisConfirmationEmail } from './emailTemplates';
 
 // Initialize SendGrid with API key from environment
 const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
@@ -61,33 +62,10 @@ export async function sendReservationNotification(data: {
 }): Promise<boolean> {
   const adminEmail = process.env.ADMIN_EMAIL || process.env.OWNER_EMAIL || 'admin@wholesaleshelfcorporations.com';
 
-  const html = `
-    <h2>New Corporation Reservation Request</h2>
-    <p>A customer has requested to reserve a shelf corporation.</p>
-    
-    <h3>Corporation Details:</h3>
-    <ul>
-      <li><strong>Name:</strong> ${data.corporationName}</li>
-      <li><strong>State:</strong> ${data.state}</li>
-      <li><strong>Age:</strong> ${data.age} years</li>
-      <li><strong>Funding Capacity:</strong> $${data.fundingCapacity.toLocaleString()}</li>
-      <li><strong>Price:</strong> $${data.price.toLocaleString()}</li>
-    </ul>
-    
-    <h3>Customer Information:</h3>
-    <ul>
-      <li><strong>Name:</strong> ${data.customerName}</li>
-      <li><strong>Email:</strong> ${data.customerEmail}</li>
-      <li><strong>Phone:</strong> ${data.customerPhone}</li>
-    </ul>
-    
-    <p>Please follow up with this customer as soon as possible.</p>
-  `;
-
   return sendEmail({
     to: adminEmail,
     subject: `New Reservation: ${data.corporationName}`,
-    html,
+    html: getReservationNotificationEmail(data),
   });
 }
 
@@ -101,32 +79,26 @@ export async function sendReservationConfirmation(data: {
   state: string;
   age: number;
   price: number;
+  fundingCapacity: number;
 }): Promise<boolean> {
-  const html = `
-    <h2>Thank You for Your Reservation Request!</h2>
-    <p>Dear ${data.customerName},</p>
-    
-    <p>We have received your request to reserve the following aged shelf corporation:</p>
-    
-    <h3>Corporation Details:</h3>
-    <ul>
-      <li><strong>Name:</strong> ${data.corporationName}</li>
-      <li><strong>State:</strong> ${data.state}</li>
-      <li><strong>Age:</strong> ${data.age} years</li>
-      <li><strong>Price:</strong> $${data.price.toLocaleString()}</li>
-    </ul>
-    
-    <p>Our team will review your request and contact you within 24 hours to complete the reservation process.</p>
-    
-    <p>If you have any questions, please don't hesitate to reach out to us at <a href="tel:+17205342065">+1 (720) 534-2065</a>.</p>
-    
-    <p>Best regards,<br>
-    Wholesale Shelf Corporations Team</p>
-  `;
-
   return sendEmail({
     to: data.customerEmail,
     subject: `Reservation Confirmed: ${data.corporationName}`,
-    html,
+    html: getReservationConfirmationEmail(data),
+  });
+}
+
+/**
+ * Send analysis request confirmation to customer
+ */
+export async function sendAnalysisConfirmation(data: {
+  name: string;
+  email: string;
+  businessType?: string;
+}): Promise<boolean> {
+  return sendEmail({
+    to: data.email,
+    subject: 'Your Free Corporate Credit Analysis Request',
+    html: getAnalysisConfirmationEmail(data),
   });
 }

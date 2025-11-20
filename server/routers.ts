@@ -4,7 +4,7 @@ import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { z } from "zod";
 import { createReservation, createAnalysisRequest, getAllReservations, getAllAnalysisRequests } from "./db";
-import { sendReservationNotification, sendReservationConfirmation } from "./_core/sendgrid";
+import { sendReservationNotification, sendReservationConfirmation, sendAnalysisConfirmation } from "./_core/sendgrid";
 import { adminProcedure } from "./_core/adminProcedure";
 import { eq } from "drizzle-orm";
 import { reservations, analysisRequests } from "../drizzle/schema";
@@ -65,6 +65,14 @@ export const appRouter = router({
       }))
       .mutation(async ({ input }) => {
         await createAnalysisRequest(input);
+        
+        // Send confirmation email to customer
+        await sendAnalysisConfirmation({
+          name: input.name,
+          email: input.email,
+          businessType: input.businessType,
+        });
+        
         return { success: true };
       }),
   }),

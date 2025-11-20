@@ -132,3 +132,19 @@
 - [x] Create tRPC procedures for admin operations (get all reservations, update statuses, manage inventory)
 - [x] Style admin dashboard to match landing page design (gradients, colors, typography)
 - [x] Implement search and filtering in admin tables
+
+## Admin Dashboard Enhancements
+- [x] Install CSV export library (papaparse or similar)
+- [x] Add CSV export button to reservations table
+- [x] Add CSV export button to analysis requests table
+- [x] Add Excel export functionality using xlsx library
+- [x] Design branded HTML email template for reservation confirmations
+- [x] Design branded HTML email template for reservation notifications to admin
+- [x] Design branded HTML email template for analysis request confirmations
+- [x] Update SendGrid email functions to use branded templates
+- [x] Add checkbox selection to reservations table
+- [x] Add checkbox selection to analysis requests table
+- [x] Implement bulk status update functionality
+- [x] Implement bulk export functionality (export selected rows only)
+- [x] Add "Select All" checkbox to table headers
+- [x] Add bulk action toolbar when items are selected

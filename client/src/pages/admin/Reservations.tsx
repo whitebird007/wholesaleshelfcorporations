@@ -12,12 +12,15 @@ import {
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import { useState } from "react";
-import { FileText, Search } from "lucide-react";
+import { FileText, Search, Download, FileSpreadsheet, Trash2, CheckCircle } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
+import { exportToCSV, exportToExcel } from "@/lib/export";
 
 export default function AdminReservations() {
   const { isLoading } = useAdminGuard();
   const [searchTerm, setSearchTerm] = useState("");
+  const [selectedIds, setSelectedIds] = useState<number[]>([]);
   const { data: reservations, refetch } = trpc.admin.getAllReservations.useQuery();
   const updateStatus = trpc.admin.updateReservationStatus.useMutation({
     onSuccess: () => {
@@ -67,6 +70,69 @@ export default function AdminReservations() {
     }
   };
 
+  const handleSelectAll = (checked: boolean) => {
+    if (checked && filteredReservations) {
+      setSelectedIds(filteredReservations.map(r => r.id));
+    } else {
+      setSelectedIds([]);
+    }
+  };
+
+  const handleSelectOne = (id: number, checked: boolean) => {
+    if (checked) {
+      setSelectedIds([...selectedIds, id]);
+    } else {
+      setSelectedIds(selectedIds.filter(selectedId => selectedId !== id));
+    }
+  };
+
+  const handleBulkStatusUpdate = async (status: string) => {
+    if (selectedIds.length === 0) {
+      toast.error('Please select at least one reservation');
+      return;
+    }
+
+    try {
+      await Promise.all(
+        selectedIds.map(id =>
+          updateStatus.mutateAsync({ id, status: status as any })
+        )
+      );
+      toast.success(`${selectedIds.length} reservation(s) updated to ${status}`);
+      setSelectedIds([]);
+    } catch (error) {
+      toast.error('Failed to update reservations');
+    }
+  };
+
+  const handleBulkExport = () => {
+    if (selectedIds.length === 0) {
+      toast.error('Please select at least one reservation');
+      return;
+    }
+
+    const selectedReservations = filteredReservations?.filter(r => selectedIds.includes(r.id));
+    if (!selectedReservations) return;
+
+    exportToCSV(
+      selectedReservations,
+      `selected_reservations_${new Date().toISOString().split('T')[0]}`,
+      [
+        { key: 'corporationName', label: 'Corporation' },
+        { key: 'state', label: 'State' },
+        { key: 'customerName', label: 'Customer Name' },
+        { key: 'customerEmail', label: 'Email' },
+        { key: 'customerPhone', label: 'Phone' },
+        { key: 'age', label: 'Age (years)' },
+        { key: 'fundingCapacity', label: 'Funding Capacity' },
+        { key: 'price', label: 'Price' },
+        { key: 'status', label: 'Status' },
+        { key: 'createdAt', label: 'Date' },
+      ]
+    );
+    toast.success(`${selectedIds.length} reservation(s) exported`);
+  };
+
   return (
     <AdminLayout>
       <div className="space-y-6">
@@ -91,8 +157,106 @@ export default function AdminReservations() {
                 className="pl-10 w-64 border-2"
               />
             </div>
+            <Button
+              onClick={() => {
+                if (!filteredReservations || filteredReservations.length === 0) {
+                  toast.error('No data to export');
+                  return;
+                }
+                exportToCSV(
+                  filteredReservations,
+                  `reservations_${new Date().toISOString().split('T')[0]}`,
+                  [
+                    { key: 'corporationName', label: 'Corporation' },
+                    { key: 'state', label: 'State' },
+                    { key: 'customerName', label: 'Customer Name' },
+                    { key: 'customerEmail', label: 'Email' },
+                    { key: 'customerPhone', label: 'Phone' },
+                    { key: 'age', label: 'Age (years)' },
+                    { key: 'fundingCapacity', label: 'Funding Capacity' },
+                    { key: 'price', label: 'Price' },
+                    { key: 'status', label: 'Status' },
+                    { key: 'createdAt', label: 'Date' },
+                  ]
+                );
+                toast.success('CSV exported successfully');
+              }}
+              variant="outline"
+              className="border-2 gap-2"
+            >
+              <Download className="w-4 h-4" />
+              CSV
+            </Button>
+            <Button
+              onClick={() => {
+                if (!filteredReservations || filteredReservations.length === 0) {
+                  toast.error('No data to export');
+                  return;
+                }
+                exportToExcel(
+                  filteredReservations,
+                  `reservations_${new Date().toISOString().split('T')[0]}`,
+                  [
+                    { key: 'corporationName', label: 'Corporation' },
+                    { key: 'state', label: 'State' },
+                    { key: 'customerName', label: 'Customer Name' },
+                    { key: 'customerEmail', label: 'Email' },
+                    { key: 'customerPhone', label: 'Phone' },
+                    { key: 'age', label: 'Age (years)' },
+                    { key: 'fundingCapacity', label: 'Funding Capacity' },
+                    { key: 'price', label: 'Price' },
+                    { key: 'status', label: 'Status' },
+                    { key: 'createdAt', label: 'Date' },
+                  ]
+                );
+                toast.success('Excel exported successfully');
+              }}
+              variant="outline"
+              className="border-2 gap-2"
+            >
+              <FileSpreadsheet className="w-4 h-4" />
+              Excel
+            </Button>
           </div>
         </div>
+
+        {/* Bulk Actions Toolbar */}
+        {selectedIds.length > 0 && (
+          <Card className="p-4 border-2 border-primary bg-gradient-to-r from-blue-50 to-purple-50 shadow-lg">
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="font-bold text-gray-900">
+                {selectedIds.length} item{selectedIds.length > 1 ? 's' : ''} selected
+              </p>
+              <div className="flex gap-2 ml-auto">
+                <Button
+                  onClick={() => handleBulkStatusUpdate('completed')}
+                  size="sm"
+                  className="bg-green-600 hover:bg-green-700 gap-2"
+                >
+                  <CheckCircle className="w-4 h-4" />
+                  Mark Completed
+                </Button>
+                <Button
+                  onClick={handleBulkExport}
+                  size="sm"
+                  variant="outline"
+                  className="border-2 gap-2"
+                >
+                  <Download className="w-4 h-4" />
+                  Export Selected
+                </Button>
+                <Button
+                  onClick={() => setSelectedIds([])}
+                  size="sm"
+                  variant="outline"
+                  className="border-2"
+                >
+                  Clear Selection
+                </Button>
+              </div>
+            </div>
+          </Card>
+        )}
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -117,6 +281,12 @@ export default function AdminReservations() {
             <table className="w-full">
               <thead className="bg-gradient-to-r from-blue-50 to-purple-50 border-b-2 border-gray-200">
                 <tr>
+                  <th className="px-4 py-4 text-left">
+                    <Checkbox
+                      checked={selectedIds.length === filteredReservations?.length && filteredReservations.length > 0}
+                      onCheckedChange={handleSelectAll}
+                    />
+                  </th>
                   <th className="px-6 py-4 text-left text-sm font-bold text-gray-900">Corporation</th>
                   <th className="px-6 py-4 text-left text-sm font-bold text-gray-900">Customer</th>
                   <th className="px-6 py-4 text-left text-sm font-bold text-gray-900">Contact</th>
@@ -130,6 +300,12 @@ export default function AdminReservations() {
                 {filteredReservations && filteredReservations.length > 0 ? (
                   filteredReservations.map((reservation) => (
                     <tr key={reservation.id} className="hover:bg-gray-50 transition-colors">
+                      <td className="px-4 py-4">
+                        <Checkbox
+                          checked={selectedIds.includes(reservation.id)}
+                          onCheckedChange={(checked) => handleSelectOne(reservation.id, checked as boolean)}
+                        />
+                      </td>
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-2">
                           <div className="p-2 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600">

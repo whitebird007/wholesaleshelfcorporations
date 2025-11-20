@@ -1,6 +1,7 @@
 import { useAdminGuard } from "@/hooks/useAdminGuard";
 import AdminLayout from "@/components/admin/AdminLayout";
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
@@ -11,12 +12,15 @@ import {
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import { useState } from "react";
-import { MessageSquare, Search } from "lucide-react";
+import { MessageSquare, Search, Download, FileSpreadsheet, CheckCircle } from "lucide-react";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
+import { exportToCSV, exportToExcel } from "@/lib/export";
 
 export default function AdminAnalysisRequests() {
   const { isLoading } = useAdminGuard();
   const [searchTerm, setSearchTerm] = useState("");
+  const [selectedIds, setSelectedIds] = useState<number[]>([]);
   const { data: requests, refetch } = trpc.admin.getAllAnalysisRequests.useQuery();
   const updateStatus = trpc.admin.updateAnalysisRequestStatus.useMutation({
     onSuccess: () => {
@@ -55,6 +59,65 @@ export default function AdminAnalysisRequests() {
     }
   };
 
+  const handleSelectAll = (checked: boolean) => {
+    if (checked && filteredRequests) {
+      setSelectedIds(filteredRequests.map(r => r.id));
+    } else {
+      setSelectedIds([]);
+    }
+  };
+
+  const handleSelectOne = (id: number, checked: boolean) => {
+    if (checked) {
+      setSelectedIds([...selectedIds, id]);
+    } else {
+      setSelectedIds(selectedIds.filter(selectedId => selectedId !== id));
+    }
+  };
+
+  const handleBulkStatusUpdate = async (status: string) => {
+    if (selectedIds.length === 0) {
+      toast.error('Please select at least one request');
+      return;
+    }
+
+    try {
+      await Promise.all(
+        selectedIds.map(id =>
+          updateStatus.mutateAsync({ id, status: status as any })
+        )
+      );
+      toast.success(`${selectedIds.length} request(s) updated to ${status}`);
+      setSelectedIds([]);
+    } catch (error) {
+      toast.error('Failed to update requests');
+    }
+  };
+
+  const handleBulkExport = () => {
+    if (selectedIds.length === 0) {
+      toast.error('Please select at least one request');
+      return;
+    }
+
+    const selectedRequests = filteredRequests?.filter(r => selectedIds.includes(r.id));
+    if (!selectedRequests) return;
+
+    exportToCSV(
+      selectedRequests,
+      `selected_analysis_requests_${new Date().toISOString().split('T')[0]}`,
+      [
+        { key: 'name', label: 'Name' },
+        { key: 'email', label: 'Email' },
+        { key: 'phone', label: 'Phone' },
+        { key: 'businessType', label: 'Business Type' },
+        { key: 'status', label: 'Status' },
+        { key: 'createdAt', label: 'Submitted Date' },
+      ]
+    );
+    toast.success(`${selectedIds.length} request(s) exported`);
+  };
+
   return (
     <AdminLayout>
       <div className="space-y-6">
@@ -79,8 +142,98 @@ export default function AdminAnalysisRequests() {
                 className="pl-10 w-64 border-2"
               />
             </div>
+            <Button
+              onClick={() => {
+                if (!filteredRequests || filteredRequests.length === 0) {
+                  toast.error('No data to export');
+                  return;
+                }
+                exportToCSV(
+                  filteredRequests,
+                  `analysis_requests_${new Date().toISOString().split('T')[0]}`,
+                  [
+                    { key: 'name', label: 'Name' },
+                    { key: 'email', label: 'Email' },
+                    { key: 'phone', label: 'Phone' },
+                    { key: 'businessType', label: 'Business Type' },
+                    { key: 'status', label: 'Status' },
+                    { key: 'createdAt', label: 'Submitted Date' },
+                  ]
+                );
+                toast.success('CSV exported successfully');
+              }}
+              variant="outline"
+              className="border-2 gap-2"
+            >
+              <Download className="w-4 h-4" />
+              CSV
+            </Button>
+            <Button
+              onClick={() => {
+                if (!filteredRequests || filteredRequests.length === 0) {
+                  toast.error('No data to export');
+                  return;
+                }
+                exportToExcel(
+                  filteredRequests,
+                  `analysis_requests_${new Date().toISOString().split('T')[0]}`,
+                  [
+                    { key: 'name', label: 'Name' },
+                    { key: 'email', label: 'Email' },
+                    { key: 'phone', label: 'Phone' },
+                    { key: 'businessType', label: 'Business Type' },
+                    { key: 'status', label: 'Status' },
+                    { key: 'createdAt', label: 'Submitted Date' },
+                  ]
+                );
+                toast.success('Excel exported successfully');
+              }}
+              variant="outline"
+              className="border-2 gap-2"
+            >
+              <FileSpreadsheet className="w-4 h-4" />
+              Excel
+            </Button>
           </div>
         </div>
+
+        {/* Bulk Actions Toolbar */}
+        {selectedIds.length > 0 && (
+          <Card className="p-4 border-2 border-primary bg-gradient-to-r from-pink-50 to-purple-50 shadow-lg">
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="font-bold text-gray-900">
+                {selectedIds.length} item{selectedIds.length > 1 ? 's' : ''} selected
+              </p>
+              <div className="flex gap-2 ml-auto">
+                <Button
+                  onClick={() => handleBulkStatusUpdate('completed')}
+                  size="sm"
+                  className="bg-green-600 hover:bg-green-700 gap-2"
+                >
+                  <CheckCircle className="w-4 h-4" />
+                  Mark Completed
+                </Button>
+                <Button
+                  onClick={handleBulkExport}
+                  size="sm"
+                  variant="outline"
+                  className="border-2 gap-2"
+                >
+                  <Download className="w-4 h-4" />
+                  Export Selected
+                </Button>
+                <Button
+                  onClick={() => setSelectedIds([])}
+                  size="sm"
+                  variant="outline"
+                  className="border-2"
+                >
+                  Clear Selection
+                </Button>
+              </div>
+            </div>
+          </Card>
+        )}
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -104,6 +257,12 @@ export default function AdminAnalysisRequests() {
             <table className="w-full">
               <thead className="bg-gradient-to-r from-pink-50 to-purple-50 border-b-2 border-gray-200">
                 <tr>
+                  <th className="px-4 py-4 text-left">
+                    <Checkbox
+                      checked={selectedIds.length === filteredRequests?.length && filteredRequests.length > 0}
+                      onCheckedChange={handleSelectAll}
+                    />
+                  </th>
                   <th className="px-6 py-4 text-left text-sm font-bold text-gray-900">Customer</th>
                   <th className="px-6 py-4 text-left text-sm font-bold text-gray-900">Email</th>
                   <th className="px-6 py-4 text-left text-sm font-bold text-gray-900">Phone</th>
@@ -116,6 +275,12 @@ export default function AdminAnalysisRequests() {
                 {filteredRequests && filteredRequests.length > 0 ? (
                   filteredRequests.map((request) => (
                     <tr key={request.id} className="hover:bg-gray-50 transition-colors">
+                      <td className="px-4 py-4">
+                        <Checkbox
+                          checked={selectedIds.includes(request.id)}
+                          onCheckedChange={(checked) => handleSelectOne(request.id, checked as boolean)}
+                        />
+                      </td>
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-2">
                           <div className="p-2 rounded-lg bg-gradient-to-br from-pink-500 to-purple-600">
