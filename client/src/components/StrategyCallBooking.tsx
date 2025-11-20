@@ -10,7 +10,12 @@ import { Calendar, Clock, CheckCircle, ArrowRight, User } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 
-export default function StrategyCallBooking() {
+interface StrategyCallBookingProps {
+  preSelectedRepId?: number;
+  bookingSource?: string;
+}
+
+export default function StrategyCallBooking({ preSelectedRepId, bookingSource }: StrategyCallBookingProps = {}) {
   const [, setLocation] = useLocation();
   const [formData, setFormData] = useState({
     customerName: "",
@@ -20,7 +25,7 @@ export default function StrategyCallBooking() {
     appointmentDate: "",
     appointmentTime: "",
     customerNotes: "",
-    preferredSalesRepId: "",
+    preferredSalesRepId: preSelectedRepId ? preSelectedRepId.toString() : "",
   });
 
   // Fetch active sales reps for dropdown
@@ -65,6 +70,7 @@ export default function StrategyCallBooking() {
       appointmentDate: appointmentDateTime,
       customerNotes: formData.customerNotes || null,
       preferredSalesRepId: formData.preferredSalesRepId ? parseInt(formData.preferredSalesRepId) : null,
+      bookingSource: bookingSource || undefined,
     });
   };
 

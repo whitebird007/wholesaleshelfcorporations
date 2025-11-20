@@ -31,13 +31,15 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import Inventory from "./pages/Inventory";
 import Confirmation from "./pages/Confirmation";
+import BookWithRep from "./pages/BookWithRep";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       <Route path={"/"} component={Home} />
-      <Route path={"/confirmation/:id"} component={Confirmation} />
+       <Route path={"confirmation/:id"} component={Confirmation} />
+      <Route path={"book/:repSlug"} component={BookWithRep} />
       <Route path={"/inventory"} component={Inventory} />
       <Route path={"/settings"} component={CustomerSettings} />
       <Route path={"/admin"} component={AdminDashboard} />     <Route path="/portal/reservations" component={CustomerReservations} />

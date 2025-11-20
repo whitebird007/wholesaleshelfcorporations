@@ -251,6 +251,7 @@ export const appRouter = router({
         appointmentDate: z.string(),
         customerNotes: z.string().nullable(),
         preferredSalesRepId: z.number().nullable(),
+        bookingSource: z.string().optional(),
       }))
       .mutation(async ({ input }) => {
         const db = await getDb();
@@ -292,6 +293,7 @@ export const appRouter = router({
           duration: 30,
           timezone: 'America/New_York',
           reminderSent: 0,
+          bookingSource: input.bookingSource || null,
         });
         
         // Send confirmation email
@@ -433,6 +435,92 @@ export const appRouter = router({
           salesRepName,
           googleMeetLink: meetingLink,
         };
+      }),
+
+    rescheduleAppointment: publicProcedure
+      .input(z.object({
+        appointmentId: z.number(),
+        newDate: z.string(),
+      }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        // Update appointment date
+        await db.update(strategyCallAppointments)
+          .set({ 
+            appointmentDate: input.newDate,
+            updatedAt: new Date(),
+          })
+          .where(eq(strategyCallAppointments.id, input.appointmentId));
+        
+        // Get appointment details for notifications
+        const [appointment] = await db.select()
+          .from(strategyCallAppointments)
+          .where(eq(strategyCallAppointments.id, input.appointmentId));
+        
+        if (!appointment) {
+          throw new Error('Appointment not found');
+        }
+        
+        // Cancel old reminders
+        await db.update(appointmentReminders)
+          .set({ status: 'failed' })
+          .where(eq(appointmentReminders.appointmentId, input.appointmentId));
+        
+        // Schedule new reminders
+        try {
+          await scheduleAppointmentReminders(
+            input.appointmentId,
+            new Date(input.newDate),
+            appointment.customerEmail,
+            appointment.customerPhone,
+            appointment.customerName
+          );
+        } catch (error) {
+          console.error('Failed to reschedule reminders:', error);
+        }
+        
+        // Send confirmation email
+        const settings = await db.select().from(emailTemplateSettings).limit(1);
+        const emailSettings = settings[0] || {};
+        
+        try {
+          await sendEmail({
+            to: appointment.customerEmail,
+            subject: 'Appointment Rescheduled - Wholesale Shelf Corporations',
+            html: `
+              <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                <div style="padding: 20px;">
+                  <h1 style="color: #1f2937;">Appointment Rescheduled</h1>
+                  <p style="color: #4b5563; font-size: 16px; line-height: 1.6;">
+                    Your strategy call has been rescheduled to:
+                  </p>
+                  <div style="background: #f3f4f6; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                    <p style="margin: 0; color: #1f2937; font-size: 18px;"><strong>New Date & Time:</strong></p>
+                    <p style="margin: 10px 0; color: #1f2937; font-size: 20px; font-weight: bold;">
+                      ${new Date(input.newDate).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+                    </p>
+                    <p style="margin: 0; color: #1f2937; font-size: 20px; font-weight: bold;">
+                      ${new Date(input.newDate).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })} EST
+                    </p>
+                  </div>
+                  <p style="color: #4b5563; font-size: 16px; line-height: 1.6;">
+                    We'll send you reminder notifications 24 hours and 1 hour before your call.
+                  </p>
+                  <p style="color: #1f2937; font-size: 16px; margin-top: 30px;">
+                    Best regards,<br>
+                    <strong>${emailSettings.companyName || 'Wholesale Shelf Corporations'}</strong>
+                  </p>
+                </div>
+              </div>
+            `,
+          });
+        } catch (error) {
+          console.error('Failed to send reschedule confirmation email:', error);
+        }
+        
+        return { success: true };
       }),
   }),
 

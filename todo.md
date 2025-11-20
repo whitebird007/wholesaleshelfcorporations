@@ -503,3 +503,33 @@
 - [ ] Add ability to manually trigger follow-ups
 - [ ] Create workflow performance analytics
 - [ ] Test dashboard and engagement tracking
+
+## Appointment Rescheduling Feature
+- [x] Add reschedule button to confirmation page
+- [x] Create reschedule modal/page with date/time picker
+- [ ] Add reschedule link to reminder emails
+- [x] Create tRPC procedure for rescheduling appointments
+- [x] Send confirmation email/SMS when appointment is rescheduled
+- [x] Update appointment reminders after rescheduling
+- [ ] Add reschedule history tracking
+- [ ] Test self-service rescheduling flow
+
+## Sales Rep Performance Leaderboard
+- [x] Add performance metrics calculation to sales rep queries
+- [x] Create leaderboard component at /admin/team
+- [x] Display conversion rate per sales rep
+- [x] Display total appointments handled per rep
+- [ ] Add customer satisfaction score tracking
+- [x] Create visual ranking display with badges/icons
+- [ ] Add time period filter (this week, this month, all time)
+- [ ] Test leaderboard calculations and display
+
+## Custom Booking Page Links
+- [ ] Generate unique slug for each sales rep
+- [ ] Create dynamic booking route /book/:salesRepSlug
+- [ ] Pre-select sales rep based on URL slug
+- [ ] Track booking source/campaign in appointments
+- [ ] Add UTM parameter support for campaign tracking
+- [ ] Create shareable link generator in admin team page
+- [ ] Display booking link for each sales rep
+- [ ] Test custom booking links and tracking

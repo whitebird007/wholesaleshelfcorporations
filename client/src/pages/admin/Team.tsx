@@ -22,7 +22,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 import { trpc } from '@/lib/trpc';
-import { Loader2, UserPlus, Edit, Trash2, TrendingUp, CheckCircle2 } from 'lucide-react';
+import { Loader2, UserPlus, Edit, Trash2, TrendingUp, CheckCircle2, Trophy, Medal, Award } from 'lucide-react';
 import { useAdminGuard } from '@/hooks/useAdminGuard';
 
 export default function Team() {
@@ -192,6 +192,73 @@ export default function Team() {
             </CardContent>
           </Card>
         </div>
+
+        {/* Performance Leaderboard */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Trophy className="w-5 h-5 text-yellow-500" />
+              Performance Leaderboard
+            </CardTitle>
+            <CardDescription>Top performing sales representatives</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-4">
+              {salesReps && salesReps.length > 0 ? (
+                [...salesReps]
+                  .sort((a: any, b: any) => (b.conversionRate || 0) - (a.conversionRate || 0))
+                  .slice(0, 5)
+                  .map((rep: any, index: number) => {
+                    const rank = index + 1;
+                    const icon = rank === 1 ? <Trophy className="w-6 h-6 text-yellow-500" /> :
+                                 rank === 2 ? <Medal className="w-6 h-6 text-gray-400" /> :
+                                 rank === 3 ? <Medal className="w-6 h-6 text-amber-600" /> :
+                                 <Award className="w-6 h-6 text-blue-500" />;
+                    
+                    return (
+                      <div
+                        key={rep.id}
+                        className="flex items-center justify-between p-4 rounded-lg border bg-white hover:shadow-md transition-shadow"
+                      >
+                        <div className="flex items-center gap-4">
+                          <div className="flex items-center justify-center w-10 h-10 rounded-full bg-slate-100 font-bold text-lg">
+                            {rank}
+                          </div>
+                          {icon}
+                          <div>
+                            <p className="font-semibold text-lg">{rep.name}</p>
+                            <p className="text-sm text-slate-600">{rep.email}</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-8">
+                          <div className="text-center">
+                            <p className="text-2xl font-bold text-blue-600">
+                              {Math.round((rep.conversionRate || 0) / 100)}%
+                            </p>
+                            <p className="text-xs text-slate-600">Conversion</p>
+                          </div>
+                          <div className="text-center">
+                            <p className="text-2xl font-bold text-green-600">
+                              {rep.appointmentsCompleted || 0}
+                            </p>
+                            <p className="text-xs text-slate-600">Completed</p>
+                          </div>
+                          <div className="text-center">
+                            <p className="text-2xl font-bold text-purple-600">
+                              {rep.appointmentsHandled || 0}
+                            </p>
+                            <p className="text-xs text-slate-600">Total</p>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })
+              ) : (
+                <p className="text-center text-slate-600 py-8">No sales reps yet</p>
+              )}
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Sales Reps Table */}
         <Card>

@@ -364,6 +364,7 @@ export const strategyCallAppointments = mysqlTable("strategyCallAppointments", {
   customerEmail: varchar("customerEmail", { length: 320 }).notNull(),
   customerPhone: varchar("customerPhone", { length: 32 }).notNull(),
   companyName: varchar("companyName", { length: 255 }),
+  bookingSource: varchar("bookingSource", { length: 255 }), // Track campaign/source
   
   // Appointment details
   appointmentDate: datetime("appointmentDate").notNull(),
@@ -435,6 +436,7 @@ export const salesReps = mysqlTable("salesReps", {
   name: varchar("name", { length: 255 }).notNull(),
   email: varchar("email", { length: 320 }).notNull().unique(),
   phone: varchar("phone", { length: 32 }),
+  slug: varchar("slug", { length: 100 }).unique(), // URL-friendly identifier
   
   // Status
   status: mysqlEnum("status", ["active", "inactive"]).default("active").notNull(),

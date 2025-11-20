@@ -2,12 +2,43 @@ import { useEffect, useState } from "react";
 import { useLocation, useRoute } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { CheckCircle, Calendar, Clock, User, Video, Mail, Phone, Download, ArrowLeft } from "lucide-react";
+import { CheckCircle, Calendar, Clock, User, Video, Mail, Phone, Download, ArrowLeft, RefreshCw } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { trpc } from "@/lib/trpc";
+import { toast } from "sonner";
 
 export default function Confirmation() {
   const [, setLocation] = useLocation();
   const [, params] = useRoute("/confirmation/:id");
   const [appointmentData, setAppointmentData] = useState<any>(null);
+  const [rescheduleOpen, setRescheduleOpen] = useState(false);
+  const [newDate, setNewDate] = useState("");
+  const [newTime, setNewTime] = useState("");
+  
+  const rescheduleMutation = trpc.customer.rescheduleAppointment.useMutation({
+    onSuccess: () => {
+      toast.success("Appointment rescheduled successfully!");
+      setRescheduleOpen(false);
+      // Update stored data
+      const updated = { ...appointmentData, appointmentDate: `${newDate}T${newTime}:00` };
+      setAppointmentData(updated);
+      sessionStorage.setItem("appointmentConfirmation", JSON.stringify(updated));
+    },
+    onError: (error) => {
+      toast.error(error.message || "Failed to reschedule appointment");
+    },
+  });
+  
+  const handleReschedule = () => {
+    if (!newDate || !newTime) {
+      toast.error("Please select both date and time");
+      return;
+    }
+    rescheduleMutation.mutate({
+      appointmentId: appointmentData.id,
+      newDate: `${newDate}T${newTime}:00`,
+    });
+  };
 
   useEffect(() => {
     // Get appointment data from sessionStorage
@@ -262,6 +293,48 @@ END:VCALENDAR`;
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to Home
           </Button>
+          
+          <Dialog open={rescheduleOpen} onOpenChange={setRescheduleOpen}>
+            <DialogTrigger asChild>
+              <Button variant="outline" size="lg">
+                <RefreshCw className="w-4 h-4 mr-2" />
+                Reschedule
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Reschedule Your Appointment</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-4 py-4">
+                <div>
+                  <label className="block text-sm font-medium mb-2">New Date</label>
+                  <input
+                    type="date"
+                    value={newDate}
+                    onChange={(e) => setNewDate(e.target.value)}
+                    className="w-full px-3 py-2 border rounded-md"
+                    min={new Date().toISOString().split('T')[0]}
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-2">New Time</label>
+                  <input
+                    type="time"
+                    value={newTime}
+                    onChange={(e) => setNewTime(e.target.value)}
+                    className="w-full px-3 py-2 border rounded-md"
+                  />
+                </div>
+                <Button
+                  onClick={handleReschedule}
+                  disabled={rescheduleMutation.isPending}
+                  className="w-full"
+                >
+                  {rescheduleMutation.isPending ? "Rescheduling..." : "Confirm Reschedule"}
+                </Button>
+              </div>
+            </DialogContent>
+          </Dialog>
           
           <Button
             onClick={() => window.print()}
