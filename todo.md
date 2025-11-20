@@ -484,12 +484,12 @@
 - [ ] Test sales rep selection and auto-assignment
 
 ## Appointment Confirmation Page
-- [ ] Create confirmation page at /confirmation route
-- [ ] Display appointment details (date, time, sales rep)
-- [ ] Show Google Meet link if available
-- [ ] Add calendar integration buttons (Google, Outlook, Apple)
-- [ ] Generate .ics file for calendar downloads
-- [ ] Display clear next steps and preparation tips
+- [x] Create confirmation page at /confirmation route
+- [x] Display appointment details (date, time, sales rep)
+- [x] Show Google Meet link if available
+- [x] Add calendar integration buttons (Google, Outlook, Apple)
+- [x] Generate .ics file for calendar downloads
+- [x] Display clear next steps and preparation tips
 - [ ] Add ability to reschedule or cancel from confirmation page
 - [ ] Test confirmation page flow end-to-end
 

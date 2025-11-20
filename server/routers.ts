@@ -417,7 +417,22 @@ export const appRouter = router({
           // Don't fail the whole operation if reminder scheduling fails
         }
         
-        return { success: true, appointmentId: appointment.insertId };
+        // Get sales rep name if assigned
+        let salesRepName = null;
+        if (assignedSalesRepId) {
+          const [assignedRep] = await db
+            .select()
+            .from(salesReps)
+            .where(eq(salesReps.id, assignedSalesRepId));
+          salesRepName = assignedRep?.name || null;
+        }
+        
+        return { 
+          success: true, 
+          appointmentId: appointment.insertId,
+          salesRepName,
+          googleMeetLink: meetingLink,
+        };
       }),
   }),
 
@@ -1131,6 +1146,62 @@ export const appRouter = router({
         
         await db.delete(blockedTimeSlots).where(eq(blockedTimeSlots.id, input.id));
         return { success: true };
+      }),
+      
+      // Follow-up Workflow Management
+      getFollowUpWorkflows: adminProcedure.query(async () => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        const { followUpWorkflows, strategyCallAppointments } = await import('../drizzle/schema');
+        
+        const workflows = await db
+          .select({
+            id: followUpWorkflows.id,
+            appointmentId: followUpWorkflows.appointmentId,
+            workflowType: followUpWorkflows.workflowType,
+            scheduledFor: followUpWorkflows.scheduledFor,
+            sentAt: followUpWorkflows.sentAt,
+            status: followUpWorkflows.status,
+            emailOpened: followUpWorkflows.emailOpened,
+            emailOpenedAt: followUpWorkflows.emailOpenedAt,
+            responseReceived: followUpWorkflows.responseReceived,
+            responseReceivedAt: followUpWorkflows.responseReceivedAt,
+            errorMessage: followUpWorkflows.errorMessage,
+            customerName: strategyCallAppointments.customerName,
+            customerEmail: strategyCallAppointments.customerEmail,
+          })
+          .from(followUpWorkflows)
+          .leftJoin(
+            strategyCallAppointments,
+            eq(followUpWorkflows.appointmentId, strategyCallAppointments.id)
+          )
+          .orderBy(desc(followUpWorkflows.scheduledFor));
+        
+        return workflows;
+      }),
+      
+      getFollowUpStats: adminProcedure.query(async () => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        const { followUpWorkflows } = await import('../drizzle/schema');
+        
+        const allWorkflows = await db.select().from(followUpWorkflows);
+        
+        const totalSent = allWorkflows.filter(w => w.status === 'sent').length;
+        const totalOpened = allWorkflows.filter(w => w.emailOpened === 1).length;
+        const totalResponses = allWorkflows.filter(w => w.responseReceived === 1).length;
+        const pending = allWorkflows.filter(w => w.status === 'pending').length;
+        
+        return {
+          totalSent,
+          totalOpened,
+          totalResponses,
+          pending,
+          openRate: totalSent > 0 ? (totalOpened / totalSent) * 100 : 0,
+          responseRate: totalSent > 0 ? (totalResponses / totalSent) * 100 : 0,
+        };
       }),
   }),
 });

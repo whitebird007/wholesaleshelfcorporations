@@ -24,17 +24,21 @@ import AdminAppointments from "@/pages/admin/Appointments";
 import AdminGoogleIntegration from "@/pages/admin/GoogleIntegration";
 import AdminTeam from "@/pages/admin/Team";
 import AdminAvailability from "@/pages/admin/Availability";
+import AdminFollowUps from "@/pages/admin/FollowUps";
 import CustomerSettings from "@/pages/CustomerSettings";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import Inventory from "./pages/Inventory";
+import Confirmation from "./pages/Confirmation";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
-      <Route path={"/"} component={Home} />      <Route path={"/inventory"} component={Inventory} />
+      <Route path={"/"} component={Home} />
+      <Route path={"/confirmation/:id"} component={Confirmation} />
+      <Route path={"/inventory"} component={Inventory} />
       <Route path={"/settings"} component={CustomerSettings} />
       <Route path={"/admin"} component={AdminDashboard} />     <Route path="/portal/reservations" component={CustomerReservations} />
       <Route path="/portal/profile" component={CustomerProfile} />
@@ -51,8 +55,8 @@ function Router() {
       <Route path={"/admin/campaigns"} component={AdminSMSCampaigns} />
       <Route path={"/admin/feedback"} component={AdminFeedback} />      <Route path={"/admin/abtesting"} component={AdminABTesting} />      <Route path={"/admin/appointments"} component={AdminAppointments} />
       <Route path={"/admin/settings/google"} component={AdminGoogleIntegration} />
-      <Route path={"/admin/team"} component={AdminTeam} />
-      <Route path={"/admin/availability"} component={AdminAvailability} />
+      <Route path={"/admin/team"} component={AdminTeam} />      <Route path={"/admin/availability"} component={AdminAvailability} />
+      <Route path={"/admin/follow-ups"} component={AdminFollowUps} />
       <Route path={"/admin/messages"} component={AdminMessages} />
       <Route path={"/admin/profile"} component={AdminProfile} />
       <Route path={"/404"} component={NotFound} />

@@ -82,6 +82,12 @@ export default function AdminDashboard() {
                 Appointments
               </Button>
             </Link>
+            <Link href="/admin/follow-ups">
+              <Button variant="outline" className="gap-2 px-6">
+                <Send className="w-4 h-4" />
+                Follow-ups
+              </Button>
+            </Link>
             <Link href="/admin/campaigns">
               <Button variant="outline" className="gap-2 px-6">
                 <Send className="w-4 h-4" />

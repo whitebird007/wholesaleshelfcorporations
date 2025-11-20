@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -10,6 +11,7 @@ import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 
 export default function StrategyCallBooking() {
+  const [, setLocation] = useLocation();
   const [formData, setFormData] = useState({
     customerName: "",
     customerEmail: "",
@@ -26,8 +28,17 @@ export default function StrategyCallBooking() {
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const bookAppointmentMutation = trpc.customer.bookStrategyCall.useMutation({
-    onSuccess: () => {
-      setIsSubmitted(true);
+    onSuccess: (data) => {
+      // Store confirmation data in sessionStorage
+      sessionStorage.setItem("appointmentConfirmation", JSON.stringify({
+        ...formData,
+        appointmentDate: `${formData.appointmentDate}T${formData.appointmentTime}:00`,
+        salesRepName: data.salesRepName,
+        googleMeetLink: data.googleMeetLink,
+      }));
+      
+      // Redirect to confirmation page
+      setLocation(`/confirmation/${data.appointmentId}`);
       toast.success("Strategy call scheduled successfully!");
     },
     onError: (error: any) => {
