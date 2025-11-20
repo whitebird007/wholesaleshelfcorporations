@@ -8,13 +8,24 @@ import {
   Settings, 
   User,
   LogOut,
-  Menu
+  Menu,
+  Bell
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { APP_TITLE } from "@/const";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import { useState } from "react";
+import { useNotifications } from "@/hooks/useNotifications";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Badge } from "@/components/ui/badge";
 
 interface AdminLayoutProps {
   children: ReactNode;
@@ -24,6 +35,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
   const [location, setLocation] = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const { data: user } = trpc.auth.me.useQuery();
+  const { notifications, unreadCount, markAllAsRead, clearNotifications } = useNotifications();
   const logoutMutation = trpc.auth.logout.useMutation({
     onSuccess: () => {
       toast.success("Logged out successfully");
@@ -117,19 +129,95 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         </div>
       </aside>
 
-      {/* Mobile sidebar toggle */}
-      <div className="lg:hidden fixed top-4 left-4 z-50">
-        <Button
-          onClick={() => setSidebarOpen(!sidebarOpen)}
-          size="icon"
-          className="bg-white shadow-lg border-2 border-gray-200"
-        >
-          <Menu className="w-5 h-5" />
-        </Button>
+      {/* Top Header Bar */}
+      <div className="lg:ml-64 fixed top-0 right-0 left-0 lg:left-64 z-30 bg-white border-b-2 border-gray-200 shadow-sm">
+        <div className="flex items-center justify-between px-6 py-3">
+          <div className="lg:hidden">
+            <Button
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              size="icon"
+              variant="outline"
+              className="border-2"
+            >
+              <Menu className="w-5 h-5" />
+            </Button>
+          </div>
+          
+          <div className="flex-1" />
+          
+          {/* Notification Bell */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="icon" className="relative border-2">
+                <Bell className="w-5 h-5" />
+                {unreadCount > 0 && (
+                  <Badge 
+                    className="absolute -top-2 -right-2 h-5 w-5 flex items-center justify-center p-0 bg-red-500 text-white text-xs"
+                  >
+                    {unreadCount > 9 ? '9+' : unreadCount}
+                  </Badge>
+                )}
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-80">
+              <DropdownMenuLabel className="flex items-center justify-between">
+                <span>Notifications</span>
+                {unreadCount > 0 && (
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    onClick={markAllAsRead}
+                    className="h-6 text-xs"
+                  >
+                    Mark all read
+                  </Button>
+                )}
+              </DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              
+              <div className="max-h-96 overflow-y-auto">
+                {notifications.length === 0 ? (
+                  <div className="p-4 text-center text-sm text-gray-500">
+                    No notifications yet
+                  </div>
+                ) : (
+                  notifications.map((notification, index) => (
+                    <DropdownMenuItem key={index} className="flex flex-col items-start p-3 cursor-pointer">
+                      <div className="flex items-center gap-2 w-full">
+                        <div className="flex-1">
+                          <p className="font-semibold text-sm">{notification.title}</p>
+                          <p className="text-xs text-gray-600">{notification.message}</p>
+                        </div>
+                        <Badge variant="outline" className="text-xs">
+                          {notification.type === 'reservation' ? '💰' : notification.type === 'analysis_request' ? '📋' : '💬'}
+                        </Badge>
+                      </div>
+                      <p className="text-xs text-gray-400 mt-1">
+                        {new Date(notification.timestamp).toLocaleTimeString()}
+                      </p>
+                    </DropdownMenuItem>
+                  ))
+                )}
+              </div>
+              
+              {notifications.length > 0 && (
+                <>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem 
+                    onClick={clearNotifications}
+                    className="text-center justify-center text-sm text-red-600 cursor-pointer"
+                  >
+                    Clear all notifications
+                  </DropdownMenuItem>
+                </>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
       </div>
 
       {/* Main Content */}
-      <main className="lg:ml-64 min-h-screen">
+      <main className="lg:ml-64 min-h-screen pt-16">
         <div className="p-6 lg:p-8">
           {children}
         </div>

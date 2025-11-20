@@ -1,5 +1,5 @@
 import sgMail from '@sendgrid/mail';
-import { getReservationConfirmationEmail, getReservationNotificationEmail, getAnalysisConfirmationEmail } from './emailTemplates';
+import { getReservationConfirmationEmail, getReservationNotificationEmail, getAnalysisConfirmationEmail, getFollowUpEmail24h, getFollowUpEmail48h } from './emailTemplates';
 
 // Initialize SendGrid with API key from environment
 const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
@@ -100,5 +100,33 @@ export async function sendAnalysisConfirmation(data: {
     to: data.email,
     subject: 'Your Free Corporate Credit Analysis Request',
     html: getAnalysisConfirmationEmail(data),
+  });
+}
+
+/**
+ * Send 24-hour follow-up email to customer
+ */
+export async function sendFollowUpEmail24h(data: {
+  name: string;
+  email: string;
+}): Promise<boolean> {
+  return sendEmail({
+    to: data.email,
+    subject: 'Still Interested in Your Shelf Corporation?',
+    html: getFollowUpEmail24h(data),
+  });
+}
+
+/**
+ * Send 48-hour follow-up email to customer
+ */
+export async function sendFollowUpEmail48h(data: {
+  name: string;
+  email: string;
+}): Promise<boolean> {
+  return sendEmail({
+    to: data.email,
+    subject: 'Last Chance - Special Offer Inside!',
+    html: getFollowUpEmail48h(data),
   });
 }

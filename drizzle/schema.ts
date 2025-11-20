@@ -101,3 +101,55 @@ export const messages = mysqlTable("messages", {
 
 export type Message = typeof messages.$inferSelect;
 export type InsertMessage = typeof messages.$inferInsert;
+
+/**
+ * Follow-up emails table for automated email reminders
+ * Tracks scheduled follow-up emails for analysis requests
+ */
+export const followUpEmails = mysqlTable("followUpEmails", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // Reference to analysis request
+  analysisRequestId: int("analysisRequestId").notNull(),
+  customerEmail: varchar("customerEmail", { length: 320 }).notNull(),
+  customerName: varchar("customerName", { length: 255 }).notNull(),
+  
+  // Follow-up details
+  followUpType: mysqlEnum("followUpType", ["24h", "48h"]).notNull(),
+  scheduledFor: timestamp("scheduledFor").notNull(),
+  status: mysqlEnum("status", ["pending", "sent", "cancelled"]).default("pending").notNull(),
+  sentAt: timestamp("sentAt"),
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type FollowUpEmail = typeof followUpEmails.$inferSelect;
+export type InsertFollowUpEmail = typeof followUpEmails.$inferInsert;
+
+/**
+ * Documents table for reservation-related files
+ * Stores uploaded documents (contracts, certificates, etc.)
+ */
+export const documents = mysqlTable("documents", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // Reference to reservation
+  reservationId: int("reservationId").notNull(),
+  
+  // File details
+  fileName: varchar("fileName", { length: 255 }).notNull(),
+  fileUrl: text("fileUrl").notNull(),
+  fileSize: int("fileSize"), // in bytes
+  fileType: varchar("fileType", { length: 100 }), // MIME type
+  
+  // Metadata
+  uploadedBy: varchar("uploadedBy", { length: 320 }), // admin email
+  description: text("description"),
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type Document = typeof documents.$inferSelect;
+export type InsertDocument = typeof documents.$inferInsert;

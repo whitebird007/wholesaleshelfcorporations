@@ -193,21 +193,33 @@
 - [x] Implement real-time message polling (5-second intervals)
 
 ## Automated Follow-Up Email System
-- [ ] Create database table for scheduled follow-ups
-- [ ] Implement follow-up scheduling logic when analysis request is created
-- [ ] Create 24-hour follow-up email template
-- [ ] Create 48-hour follow-up email template
-- [ ] Build cron job/scheduled task to check and send follow-ups
-- [ ] Add logic to cancel follow-ups when customer makes a reservation
-- [ ] Track follow-up status in database (pending, sent, cancelled)
-- [ ] Add admin interface to view/manage scheduled follow-ups
+- [x] Create database table for scheduled follow-ups
+- [x] Implement follow-up scheduling logic when analysis request is created
+- [x] Create 24-hour follow-up email template
+- [x] Create 48-hour follow-up email template
+- [x] Build cron job/scheduled task to check and send follow-ups (runs every 5 minutes)
+- [x] Add logic to cancel follow-ups when customer makes a reservation
+- [x] Track follow-up status in database (pending, sent, cancelled)
+- [ ] Add admin interface to view/manage scheduled follow-ups (future enhancement)
 
 ## Real-Time Notifications
-- [ ] Implement Server-Sent Events (SSE) endpoint for real-time updates
-- [ ] Create notification system on admin dashboard
-- [ ] Add real-time notification when new reservation is created
-- [ ] Add real-time notification when new analysis request is submitted
-- [ ] Add notification badge/counter in admin header
-- [ ] Implement notification history/log
-- [ ] Add sound/visual alerts for new notifications
+- [x] Implement Server-Sent Events (SSE) endpoint for real-time updates
+- [x] Create notification system on admin dashboard
+- [x] Add real-time notification when new reservation is created
+- [x] Add real-time notification when new analysis request is submitted
+- [x] Add notification bell with badge counter in admin header
+- [x] Implement notification history/log in dropdown
+- [x] Add sound/visual alerts (toast notifications) for new notifications
+- [x] Add notification dropdown with recent notifications list
 - [x] Fix OAuth login route 404 error for customer portal authentication
+
+## Document Management System
+- [x] Create documents database table (id, reservationId, fileName, fileUrl, fileSize, uploadedAt)
+- [x] Add tRPC procedures for document upload and retrieval
+- [x] Add getMyDocuments procedure for customer access (secure, owner-only)
+- [x] Add admin uploadDocument and getDocumentsByReservation procedures
+- [ ] Add document upload UI in admin reservation details modal (requires S3 integration)
+- [ ] Create document viewing/download section in customer portal at /portal/reservations
+- [ ] Implement S3 storage integration for file uploads
+- [ ] Support multiple document types (PDF, DOCX, images) with validation
+- [ ] Implement document deletion functionality for admin

@@ -288,3 +288,114 @@ export function getAnalysisConfirmationEmail(data: {
   
   return getEmailTemplate(content);
 }
+
+/**
+ * 24-hour follow-up email for analysis requests
+ */
+export function getFollowUpEmail24h(data: { name: string }): string {
+  const content = `
+    <h2 style="margin: 0 0 20px; color: #111827; font-size: 28px; font-weight: 800;">
+      Still Interested in Your Shelf Corporation? 🏢
+    </h2>
+    
+    <p style="margin: 0 0 20px; color: #374151; font-size: 16px; line-height: 1.6;">
+      Hi <strong>${data.name}</strong>,
+    </p>
+    
+    <p style="margin: 0 0 30px; color: #374151; font-size: 16px; line-height: 1.6;">
+      We noticed you requested a free corporate credit analysis yesterday. Have you had a chance to review our available shelf corporations?
+    </p>
+    
+    <div style="background: linear-gradient(135deg, #D1FAE5 0%, #BFDBFE 100%); border-radius: 12px; padding: 25px; margin: 0 0 30px; border: 2px solid #10B981;">
+      <h3 style="margin: 0 0 15px; color: #111827; font-size: 20px; font-weight: 700;">
+        Our Aged Corporations Can Help You:
+      </h3>
+      
+      <ul style="margin: 0; padding-left: 20px; color: #374151; font-size: 15px; line-height: 1.8;">
+        <li><strong>Establish Instant Credibility</strong> - Start with years of corporate history</li>
+        <li><strong>Access Up to $750K</strong> - Unlock significant funding capacity</li>
+        <li><strong>Qualify for Government Contracts</strong> - Meet age requirements immediately</li>
+        <li><strong>Build Corporate Credit Faster</strong> - Leverage existing corporate age</li>
+      </ul>
+    </div>
+    
+    <div style="text-align: center; margin: 30px 0;">
+      <a href="https://wholesaleshelfcorporations.com/inventory" style="display: inline-block; background: linear-gradient(135deg, #00FF87 0%, #9333EA 100%); color: white; text-decoration: none; padding: 16px 40px; border-radius: 8px; font-weight: 700; font-size: 16px; box-shadow: 0 4px 12px rgba(0,255,135,0.3);">
+        View Available Corporations →
+      </a>
+    </div>
+    
+    <p style="margin: 30px 0 20px; color: #374151; font-size: 16px; line-height: 1.6;">
+      Have questions? Our team is here to help! Call us at <strong style="color: #00FF87;">+1 (720) 534-2065</strong> or reply to this email.
+    </p>
+  `;
+  
+  return getEmailTemplate(content);
+}
+
+/**
+ * 48-hour follow-up email with special offer
+ */
+export function getFollowUpEmail48h(data: { name: string }): string {
+  const content = `
+    <div style="background: linear-gradient(135deg, #FEF3C7 0%, #FED7AA 100%); border-radius: 12px; padding: 20px; margin: 0 0 30px; text-align: center; border: 2px solid #F59E0B;">
+      <p style="margin: 0; color: #78350F; font-size: 18px; font-weight: 700;">
+        ⏰ Limited Time Offer - Don't Miss Out!
+      </p>
+    </div>
+    
+    <h2 style="margin: 0 0 20px; color: #111827; font-size: 28px; font-weight: 800;">
+      Last Chance - Special Offer Inside! 🎁
+    </h2>
+    
+    <p style="margin: 0 0 20px; color: #374151; font-size: 16px; line-height: 1.6;">
+      Hi <strong>${data.name}</strong>,
+    </p>
+    
+    <p style="margin: 0 0 30px; color: #374151; font-size: 16px; line-height: 1.6;">
+      This is your last reminder about our available aged shelf corporations. We don't want you to miss this opportunity!
+    </p>
+    
+    <div style="background: linear-gradient(135deg, #D1FAE5 0%, #FEF3C7 100%); border-radius: 12px; padding: 25px; margin: 0 0 30px; border-left: 4px solid #00FF87;">
+      <h3 style="margin: 0 0 15px; color: #111827; font-size: 22px; font-weight: 800;">
+        🎁 Special Offer for You:
+      </h3>
+      <p style="margin: 0; color: #374151; font-size: 16px; line-height: 1.6;">
+        Reserve a corporation today and get a <strong style="color: #00FF87; font-size: 18px;">FREE consultation</strong> on building your corporate credit profile (valued at $500).
+      </p>
+    </div>
+    
+    <div style="background: linear-gradient(135deg, #EFF6FF 0%, #F3E8FF 100%); border-radius: 12px; padding: 25px; margin: 0 0 30px; border: 2px solid #E5E7EB;">
+      <h4 style="margin: 0 0 15px; color: #111827; font-size: 18px; font-weight: 700;">
+        What You Get:
+      </h4>
+      
+      <ul style="margin: 0; padding-left: 20px; color: #374151; font-size: 15px; line-height: 1.8;">
+        <li>✓ Corporations aged 3-8+ years</li>
+        <li>✓ Clean credit history</li>
+        <li>✓ Up to $750K funding capacity</li>
+        <li>✓ Complete transfer support</li>
+        <li>✓ All documents included</li>
+        <li>✓ <strong style="color: #00FF87;">FREE credit building consultation ($500 value)</strong></li>
+      </ul>
+    </div>
+    
+    <div style="text-align: center; margin: 30px 0;">
+      <a href="https://wholesaleshelfcorporations.com/inventory" style="display: inline-block; background: linear-gradient(135deg, #00FF87 0%, #9333EA 100%); color: white; text-decoration: none; padding: 18px 45px; border-radius: 8px; font-weight: 700; font-size: 18px; box-shadow: 0 4px 12px rgba(0,255,135,0.3);">
+        Reserve Your Corporation Now →
+      </a>
+    </div>
+    
+    <p style="margin: 30px 0 20px; color: #374151; font-size: 16px; line-height: 1.6;">
+      Questions? Call us at <strong style="color: #00FF87;">+1 (720) 534-2065</strong> or reply to this email. Our team is standing by to help you get started!
+    </p>
+    
+    <div style="background: linear-gradient(135deg, #DBEAFE 0%, #E9D5FF 100%); border-radius: 12px; padding: 20px; margin: 30px 0 0; border-left: 4px solid #9333EA;">
+      <p style="margin: 0; color: #374151; font-size: 14px; line-height: 1.6; text-align: center;">
+        <strong>Our clients are securing corporations fast.</strong> Don't let this opportunity pass you by!
+      </p>
+    </div>
+  `;
+  
+  return getEmailTemplate(content);
+}

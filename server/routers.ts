@@ -5,9 +5,11 @@ import { publicProcedure, router } from "./_core/trpc";
 import { z } from "zod";
 import { createReservation, createAnalysisRequest, getAllReservations, getAllAnalysisRequests } from "./db";
 import { sendReservationNotification, sendReservationConfirmation, sendAnalysisConfirmation } from "./_core/sendgrid";
+import { scheduleFollowUpEmails, cancelFollowUpsByEmail } from "./_core/followUpScheduler";
+import { notificationService } from "./_core/notifications";
 import { adminProcedure } from "./_core/adminProcedure";
 import { eq } from "drizzle-orm";
-import { reservations, analysisRequests, messages } from "../drizzle/schema";
+import { reservations, analysisRequests, messages, documents } from "../drizzle/schema";
 import { getDb } from "./db";
 
 export const appRouter = router({
@@ -42,6 +44,16 @@ export const appRouter = router({
         // Save to database
         await createReservation(input);
 
+        // Cancel any pending follow-up emails for this customer
+        await cancelFollowUpsByEmail(input.customerEmail);
+
+        // Send real-time notification to admin
+        notificationService.notifyNewReservation({
+          customerName: input.customerName,
+          corporationName: input.corporationName,
+          price: input.price,
+        });
+
         // Send emails (non-blocking, don't fail if email fails)
         Promise.all([
           sendReservationNotification(input),
@@ -64,13 +76,22 @@ export const appRouter = router({
         businessType: z.string().optional(),
       }))
       .mutation(async ({ input }) => {
-        await createAnalysisRequest(input);
+        const analysisRequestId = await createAnalysisRequest(input);
         
         // Send confirmation email to customer
         await sendAnalysisConfirmation({
           name: input.name,
           email: input.email,
           businessType: input.businessType,
+        });
+        
+        // Schedule follow-up emails (24h and 48h)
+        await scheduleFollowUpEmails(analysisRequestId, input.email, input.name);
+        
+        // Send real-time notification to admin
+        notificationService.notifyNewAnalysisRequest({
+          name: input.name,
+          email: input.email,
         });
         
         return { success: true };
@@ -96,17 +117,25 @@ export const appRouter = router({
       }
       
       const userEmail = ctx.user.email;
-      // Return documents for user's reservations
-      const allReservations = await getAllReservations();
-      const userReservations = allReservations.filter((r: any) => r.email === userEmail && r.status === 'completed');
+      const db = await getDb();
+      if (!db) {
+        return [];
+      }
       
-      return userReservations.map((r: any) => ({
-        id: r.id,
-        corporationName: r.corporationName,
-        documentType: 'Corporation Certificate',
-        uploadedAt: r.createdAt,
-        downloadUrl: `/api/documents/${r.id}/certificate.pdf`, // Placeholder
-      }));
+      // Get user's reservations
+      const allReservations = await getAllReservations();
+      const userReservations = allReservations.filter((r: any) => r.email === userEmail);
+      
+      if (userReservations.length === 0) {
+        return [];
+      }
+      
+      // Get documents for user's reservations
+      const reservationIds = userReservations.map((r: any) => r.id);
+      const userDocuments = await db.select().from(documents);
+      
+      // Filter documents that belong to user's reservations
+      return userDocuments.filter((doc: any) => reservationIds.includes(doc.reservationId));
     }),
 
     getMyMessages: publicProcedure.query(async ({ ctx }) => {
@@ -285,6 +314,43 @@ export const appRouter = router({
           reservationId: null,
         });
         return { success: true };
+      }),
+    
+    // Document management
+    uploadDocument: adminProcedure
+      .input(z.object({
+        reservationId: z.number(),
+        fileName: z.string(),
+        fileUrl: z.string(),
+        fileSize: z.number().optional(),
+        fileType: z.string().optional(),
+        description: z.string().optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        await db.insert(documents).values({
+          reservationId: input.reservationId,
+          fileName: input.fileName,
+          fileUrl: input.fileUrl,
+          fileSize: input.fileSize,
+          fileType: input.fileType,
+          uploadedBy: ctx.user!.email!,
+          description: input.description,
+        });
+        
+        return { success: true };
+      }),
+    
+    getDocumentsByReservation: adminProcedure
+      .input(z.object({ reservationId: z.number() }))
+      .query(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        return await db.select().from(documents)
+          .where(eq(documents.reservationId, input.reservationId));
       }),
   }),
 });

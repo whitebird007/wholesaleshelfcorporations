@@ -117,14 +117,15 @@ export async function getAllReservations() {
 /**
  * Create a new analysis request
  */
-export async function createAnalysisRequest(request: InsertAnalysisRequest) {
+export async function createAnalysisRequest(request: InsertAnalysisRequest): Promise<number> {
   const db = await getDb();
   if (!db) {
     throw new Error("Database not available");
   }
 
   const result = await db.insert(analysisRequests).values(request);
-  return result;
+  // Return the inserted ID
+  return Number((result as any).insertId);
 }
 
 /**
