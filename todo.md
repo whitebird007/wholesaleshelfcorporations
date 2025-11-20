@@ -98,3 +98,5 @@
 - [x] Reduce empty space in Testimonials section by decreasing top padding
 - [x] Reduce empty space in FAQ section by decreasing top padding
 - [x] Reduce empty space in Contact section by decreasing top padding
+- [x] Add ParticlesBackground component to Hero section
+- [x] Add ParticlesBackground component to Header section (skipped per user preference - keeping header clean)

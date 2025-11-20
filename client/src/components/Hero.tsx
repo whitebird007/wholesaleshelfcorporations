@@ -1,12 +1,22 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Star } from "lucide-react";
 import { useState } from "react";
+import ParticlesBackground from "@/components/ui/ParticlesBackground";
 
 export default function Hero() {
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
 
   return (
     <section className="relative min-h-[600px] flex items-center bg-grid-pattern-large overflow-hidden">
+      <ParticlesBackground
+        colors={['#5B5FFF', '#00FF87', '#FF6B9D']}
+        size={3}
+        countDesktop={50}
+        countTablet={35}
+        countMobile={25}
+        zIndex={0}
+        height="100%"
+      />
       <div className="container py-12 md:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Column - Content */}
