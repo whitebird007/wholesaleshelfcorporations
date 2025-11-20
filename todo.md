@@ -186,8 +186,11 @@
 - [x] Add customer reservations page with detailed view
 - [x] Style portal to match landing page design
 - [ ] Add document viewing/download section for contracts and corporation documents
-- [ ] Implement messaging system UI for customer-admin communication
-- [ ] Create tRPC procedures for messaging (send/receive messages)
+- [x] Implement messaging system UI for customer-admin communication
+- [x] Create tRPC procedures for messaging (send/receive messages)
+- [x] Add Messages page to customer portal (/portal/messages)
+- [x] Add Messages page to admin panel (/admin/messages)
+- [x] Implement real-time message polling (5-second intervals)
 
 ## Automated Follow-Up Email System
 - [ ] Create database table for scheduled follow-ups

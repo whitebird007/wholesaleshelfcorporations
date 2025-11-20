@@ -36,6 +36,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
     { name: "Reservations", href: "/admin/reservations", icon: FileText },
     { name: "Analysis Requests", href: "/admin/analysis-requests", icon: MessageSquare },
     { name: "Inventory", href: "/admin/inventory", icon: Package },
+    { name: "Messages", href: "/admin/messages", icon: MessageSquare },
     { name: "Settings", href: "/admin/settings", icon: Settings },
     { name: "Profile", href: "/admin/profile", icon: User },
   ];

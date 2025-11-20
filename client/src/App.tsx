@@ -4,12 +4,14 @@ import NotFound from "@/pages/NotFound";
 import CustomerPortal from "@/pages/customer/Portal";
 import CustomerReservations from "@/pages/customer/Reservations";
 import CustomerProfile from "@/pages/customer/Profile";
+import CustomerMessages from "@/pages/customer/Messages";
 import { Route, Switch } from "wouter";
 import AdminDashboard from "@/pages/admin/Dashboard";
 import AdminReservations from "@/pages/admin/Reservations";
 import AdminAnalysisRequests from "@/pages/admin/AnalysisRequests";
 import AdminInventoryManagement from "@/pages/admin/InventoryManagement";
 import AdminSettings from "@/pages/admin/Settings";
+import AdminMessages from "@/pages/admin/Messages";
 import AdminProfile from "@/pages/admin/Profile";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -25,11 +27,13 @@ function Router() {
       <Route path="/portal" component={CustomerPortal} />
       <Route path="/portal/reservations" component={CustomerReservations} />
       <Route path="/portal/profile" component={CustomerProfile} />
+      <Route path="/portal/messages" component={CustomerMessages} />
       <Route path={"/admin"} component={AdminDashboard} />
       <Route path={"/admin/reservations"} component={AdminReservations} />
       <Route path={"/admin/analysis-requests"} component={AdminAnalysisRequests} />
       <Route path={"/admin/inventory"} component={AdminInventoryManagement} />
       <Route path={"/admin/settings"} component={AdminSettings} />
+      <Route path={"/admin/messages"} component={AdminMessages} />
       <Route path={"/admin/profile"} component={AdminProfile} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}

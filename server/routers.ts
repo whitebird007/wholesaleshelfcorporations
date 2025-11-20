@@ -7,7 +7,7 @@ import { createReservation, createAnalysisRequest, getAllReservations, getAllAna
 import { sendReservationNotification, sendReservationConfirmation, sendAnalysisConfirmation } from "./_core/sendgrid";
 import { adminProcedure } from "./_core/adminProcedure";
 import { eq } from "drizzle-orm";
-import { reservations, analysisRequests } from "../drizzle/schema";
+import { reservations, analysisRequests, messages } from "../drizzle/schema";
 import { getDb } from "./db";
 
 export const appRouter = router({
@@ -108,6 +108,40 @@ export const appRouter = router({
         downloadUrl: `/api/documents/${r.id}/certificate.pdf`, // Placeholder
       }));
     }),
+
+    getMyMessages: publicProcedure.query(async ({ ctx }) => {
+      if (!ctx.user) {
+        throw new Error('Not authenticated');
+      }
+      const db = await getDb();
+      if (!db) throw new Error('Database not available');
+      
+      const allMessages = await db.select().from(messages)
+        .where(eq(messages.senderEmail, ctx.user.email!));
+      return allMessages;
+    }),
+
+    sendMessage: publicProcedure
+      .input(z.object({
+        message: z.string().min(1),
+        reservationId: z.number().optional(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        if (!ctx.user) {
+          throw new Error('Not authenticated');
+        }
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        await db.insert(messages).values({
+          senderEmail: ctx.user.email!,
+          senderName: ctx.user.name || "Customer",
+          senderRole: "customer",
+          message: input.message,
+          reservationId: input.reservationId || null,
+        });
+        return { success: true };
+      }),
   }),
 
   // Admin procedures
@@ -223,6 +257,33 @@ export const appRouter = router({
           .set({ status: input.status })
           .where(eq(analysisRequests.id, input.id));
         
+        return { success: true };
+      }),
+
+    getAllMessages: adminProcedure.query(async () => {
+      const db = await getDb();
+      if (!db) throw new Error('Database not available');
+      
+      const allMessages = await db.select().from(messages);
+      return allMessages;
+    }),
+
+    sendMessage: adminProcedure
+      .input(z.object({
+        customerEmail: z.string().email(),
+        message: z.string().min(1),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        await db.insert(messages).values({
+          senderEmail: ctx.user!.email!,
+          senderName: ctx.user!.name || "Admin",
+          senderRole: "admin",
+          message: input.message,
+          reservationId: null,
+        });
         return { success: true };
       }),
   }),
