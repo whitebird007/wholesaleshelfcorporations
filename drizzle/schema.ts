@@ -194,3 +194,34 @@ export const emailTemplateSettings = mysqlTable("emailTemplateSettings", {
 
 export type EmailTemplateSetting = typeof emailTemplateSettings.$inferSelect;
 export type InsertEmailTemplateSetting = typeof emailTemplateSettings.$inferInsert;
+
+/**
+ * SMS Follow-up Campaigns table
+ * Stores automated SMS campaigns for customer engagement
+ */
+export const smsFollowUpCampaigns = mysqlTable("smsFollowUpCampaigns", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // Reference to reservation
+  reservationId: int("reservationId").notNull(),
+  customerPhone: varchar("customerPhone", { length: 32 }).notNull(),
+  customerName: varchar("customerName", { length: 255 }).notNull(),
+  customerEmail: varchar("customerEmail", { length: 320 }).notNull(),
+  
+  // Campaign details
+  campaignType: mysqlEnum("campaignType", ["7day_followup", "30day_engagement", "custom"]).notNull(),
+  messageTemplate: text("messageTemplate").notNull(),
+  scheduledFor: timestamp("scheduledFor").notNull(),
+  
+  // Status tracking
+  status: mysqlEnum("status", ["pending", "sent", "failed", "cancelled"]).default("pending").notNull(),
+  sentAt: timestamp("sentAt"),
+  errorMessage: text("errorMessage"),
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type SmsFollowUpCampaign = typeof smsFollowUpCampaigns.$inferSelect;
+export type InsertSmsFollowUpCampaign = typeof smsFollowUpCampaigns.$inferInsert;

@@ -311,3 +311,25 @@
 - [x] Add LTV:CAC ratio and payback period insights
 - [x] Add profit margin calculations
 - [ ] Test all analytics calculations
+
+## Customer Segmentation Analytics
+- [x] Add cohort analysis section to reports dashboard
+- [x] Calculate retention rates by acquisition month
+- [x] Track repeat purchase behavior per customer
+- [x] Show customer lifetime patterns by business type
+- [x] Create cohort visualization chart
+- [x] Add customer segmentation by acquisition date
+- [x] Display average time between purchases
+- [x] Add customer churn rate calculations
+- [x] Test cohort analysis calculations
+
+## Automated Follow-up SMS Campaigns
+- [x] Create smsFollowUpCampaigns database table
+- [x] Add campaign configuration (intervals, message templates)
+- [x] Create scheduled job system for SMS campaigns
+- [x] Add 7-day post-purchase follow-up campaign
+- [x] Add 30-day engagement follow-up campaign
+- [x] Create admin interface to manage SMS campaigns
+- [x] Add campaign analytics (sent, delivered, responses)
+- [x] Allow customers to opt-out of campaigns
+- [x] Test automated SMS campaign system

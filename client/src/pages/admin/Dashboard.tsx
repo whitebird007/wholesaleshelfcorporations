@@ -1,7 +1,7 @@
 import { useAdminGuard } from "@/hooks/useAdminGuard";
 import AdminLayout from "@/components/admin/AdminLayout";
 import { Card } from "@/components/ui/card";
-import { FileText, MessageSquare, Package, TrendingUp, BarChart3, DollarSign, TrendingUp as TrendingUpIcon, ArrowRight } from "lucide-react";
+import { FileText, MessageSquare, Package, TrendingUp, BarChart3, DollarSign, TrendingUp as TrendingUpIcon, ArrowRight, Send } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -63,13 +63,21 @@ export default function AdminDashboard() {
               Welcome back! Here's what's happening with your business today.
             </p>
           </div>
-          <Link href="/admin/reports">
-            <Button className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 gap-2 px-6">
-              <BarChart3 className="w-4 h-4" />
-              View Reports
-              <ArrowRight className="w-4 h-4" />
-            </Button>
-          </Link>
+          <div className="flex gap-3">
+            <Link href="/admin/campaigns">
+              <Button variant="outline" className="gap-2 px-6">
+                <Send className="w-4 h-4" />
+                SMS Campaigns
+              </Button>
+            </Link>
+            <Link href="/admin/reports">
+              <Button className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 gap-2 px-6">
+                <BarChart3 className="w-4 h-4" />
+                View Reports
+                <ArrowRight className="w-4 h-4" />
+              </Button>
+            </Link>
+          </div>
         </div>
 
         {/* Stats Grid */}

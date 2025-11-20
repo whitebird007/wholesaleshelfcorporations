@@ -10,8 +10,9 @@ import { notificationService } from "./_core/notifications";
 import { adminProcedure } from "./_core/adminProcedure";
 import { storagePut, storageDelete } from "./_core/storage";
 import { sendReservationConfirmationSMS, sendReservationStatusSMS, sendDocumentUploadSMS } from "./_core/twilio";
+import { scheduleSmsCampaigns, getCampaignStats, processPendingSmsCampaigns } from "./_core/smsCampaignScheduler";
 import { eq } from "drizzle-orm";
-import { reservations, analysisRequests, messages, documents, emailTemplateSettings } from "../drizzle/schema";
+import { reservations, analysisRequests, messages, documents, emailTemplateSettings, smsFollowUpCampaigns } from "../drizzle/schema";
 import { getDb } from "./db";
 
 export const appRouter = router({
@@ -56,6 +57,20 @@ export const appRouter = router({
           price: input.price,
         });
 
+        // Get the created reservation ID
+        const db = await getDb();
+        let reservationId: number | undefined;
+        
+        if (db) {
+          const createdReservations = await db.select()
+            .from(reservations)
+            .where(eq(reservations.customerEmail, input.customerEmail))
+            .orderBy(reservations.createdAt)
+            .limit(1);
+          
+          reservationId = createdReservations[0]?.id;
+        }
+
         // Send emails and SMS (non-blocking, don't fail if email/SMS fails)
         Promise.all([
           sendReservationNotification(input),
@@ -69,6 +84,18 @@ export const appRouter = router({
         ]).catch(error => {
           console.error('[Reservation] Failed to send notifications:', error);
         });
+
+        // Schedule automated SMS follow-up campaigns
+        if (reservationId) {
+          scheduleSmsCampaigns(reservationId, {
+            phone: input.customerPhone,
+            name: input.customerName,
+            email: input.customerEmail,
+            corporationName: input.corporationName,
+          }).catch(error => {
+            console.error('[Reservation] Failed to schedule SMS campaigns:', error);
+          });
+        }
 
         return { success: true };
       }),
@@ -559,6 +586,27 @@ export const appRouter = router({
         
         return { success: true };
       }),
+
+    // SMS Campaign Management
+    getSmsCampaigns: adminProcedure.query(async () => {
+      const db = await getDb();
+      if (!db) throw new Error('Database not available');
+      
+      const campaigns = await db.select()
+        .from(smsFollowUpCampaigns)
+        .orderBy(smsFollowUpCampaigns.createdAt);
+      
+      return campaigns;
+    }),
+
+    getSmsCampaignStats: adminProcedure.query(async () => {
+      return await getCampaignStats();
+    }),
+
+    processPendingSmsCampaigns: adminProcedure.mutation(async () => {
+      await processPendingSmsCampaigns();
+      return { success: true };
+    }),
   }),
 });
 

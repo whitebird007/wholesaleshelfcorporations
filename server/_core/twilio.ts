@@ -116,14 +116,18 @@ export async function sendAnalysisRequestConfirmationSMS(data: {
 export async function sendFollowUpSMS(data: {
   customerPhone: string;
   customerName: string;
-  followUpType: 'first' | 'second';
+  message?: string;
+  followUpType?: 'first' | 'second';
 }): Promise<boolean> {
-  let message = '';
+  let message = data.message || '';
   
-  if (data.followUpType === 'first') {
-    message = `Hi ${data.customerName}! Just checking in on your free corporation analysis. Our team is ready to help you get started. Reply CALL to schedule a consultation. - Wholesale Shelf Corporations`;
-  } else {
-    message = `Hi ${data.customerName}! This is your final reminder about your free analysis. Limited inventory available! Call us today to secure your aged corporation. - Wholesale Shelf Corporations`;
+  // If no custom message provided, use template based on type
+  if (!message && data.followUpType) {
+    if (data.followUpType === 'first') {
+      message = `Hi ${data.customerName}! Just checking in on your free corporation analysis. Our team is ready to help you get started. Reply CALL to schedule a consultation. - Wholesale Shelf Corporations`;
+    } else {
+      message = `Hi ${data.customerName}! This is your final reminder about your free analysis. Limited inventory available! Call us today to secure your aged corporation. - Wholesale Shelf Corporations`;
+    }
   }
   
   return sendSMS(data.customerPhone, message);

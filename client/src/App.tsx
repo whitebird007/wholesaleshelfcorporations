@@ -17,6 +17,7 @@ import AdminProfile from "@/pages/admin/Profile";
 import AdminEmailSettings from "@/pages/admin/EmailSettings";
 import AdminReports from "@/pages/admin/Reports";
 import AdminSMSSettings from "@/pages/admin/SMSSettings";
+import AdminSMSCampaigns from "@/pages/admin/SMSCampaigns";
 import CustomerSettings from "@/pages/CustomerSettings";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -41,6 +42,7 @@ function Router() {
       <Route path={"/admin/settings/emails"} component={AdminEmailSettings} />
       <Route path={"/admin/reports"} component={AdminReports} />
       <Route path={"/admin/settings/sms"} component={AdminSMSSettings} />
+      <Route path={"/admin/campaigns"} component={AdminSMSCampaigns} />
       <Route path={"/admin/messages"} component={AdminMessages} />
       <Route path={"/admin/profile"} component={AdminProfile} />
       <Route path={"/404"} component={NotFound} />
