@@ -16,7 +16,7 @@ import { scheduleAppointmentReminders } from './_core/appointmentReminders';
 import { scheduleFollowUpWorkflows } from './_core/followUpWorkflows';
 import { createGoogleCalendarEvent, generateGoogleMeetLink, getGoogleAuthUrl, exchangeGoogleAuthCode } from "./_core/googleIntegration";
 import { eq } from "drizzle-orm";
-import { reservations, analysisRequests, messages, documents, emailTemplateSettings, smsFollowUpCampaigns, smsCampaignFeedback, campaignMessageVariants, strategyCallAppointments, googleIntegrationSettings } from "../drizzle/schema";
+import { reservations, analysisRequests, messages, documents, emailTemplateSettings, smsFollowUpCampaigns, smsCampaignFeedback, campaignMessageVariants, strategyCallAppointments, googleIntegrationSettings, salesReps } from "../drizzle/schema";
 import { getDb } from "./db";
 
 export const appRouter = router({
@@ -250,10 +250,34 @@ export const appRouter = router({
         companyName: z.string().nullable(),
         appointmentDate: z.string(),
         customerNotes: z.string().nullable(),
+        preferredSalesRepId: z.number().nullable(),
       }))
       .mutation(async ({ input }) => {
         const db = await getDb();
         if (!db) throw new Error('Database not available');
+        
+        // Determine sales rep assignment
+        let assignedSalesRepId = input.preferredSalesRepId;
+        
+        // If no preferred rep, use round-robin assignment
+        if (!assignedSalesRepId) {
+          const activeReps = await db
+            .select()
+            .from(salesReps)
+            .where(eq(salesReps.status, 'active'));
+          
+          if (activeReps.length > 0) {
+            // Sort by appointmentsHandled (ascending) to get rep with fewest appointments
+            activeReps.sort((a, b) => a.appointmentsHandled - b.appointmentsHandled);
+            assignedSalesRepId = activeReps[0].id;
+            
+            // Update rep's appointment count
+            await db
+              .update(salesReps)
+              .set({ appointmentsHandled: activeReps[0].appointmentsHandled + 1 })
+              .where(eq(salesReps.id, assignedSalesRepId));
+          }
+        }
         
         // Insert appointment
         const [appointment] = await db.insert(strategyCallAppointments).values({
@@ -263,6 +287,7 @@ export const appRouter = router({
           companyName: input.companyName,
           appointmentDate: new Date(input.appointmentDate),
           customerNotes: input.customerNotes,
+          assignedSalesRepId: assignedSalesRepId,
           status: 'scheduled',
           duration: 30,
           timezone: 'America/New_York',

@@ -4,7 +4,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
-import { Calendar, Clock, CheckCircle, ArrowRight } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Calendar, Clock, CheckCircle, ArrowRight, User } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 
@@ -17,7 +18,11 @@ export default function StrategyCallBooking() {
     appointmentDate: "",
     appointmentTime: "",
     customerNotes: "",
+    preferredSalesRepId: "",
   });
+
+  // Fetch active sales reps for dropdown
+  const { data: salesReps } = trpc.admin.getSalesReps.useQuery();
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const bookAppointmentMutation = trpc.customer.bookStrategyCall.useMutation({
@@ -48,6 +53,7 @@ export default function StrategyCallBooking() {
       companyName: formData.companyName || null,
       appointmentDate: appointmentDateTime,
       customerNotes: formData.customerNotes || null,
+      preferredSalesRepId: formData.preferredSalesRepId ? parseInt(formData.preferredSalesRepId) : null,
     });
   };
 
@@ -212,6 +218,36 @@ export default function StrategyCallBooking() {
                 </select>
               </div>
             </div>
+
+            {salesReps && salesReps.length > 0 && (
+              <div className="space-y-2">
+                <Label htmlFor="preferredSalesRep" className="flex items-center gap-2">
+                  <User className="w-4 h-4" />
+                  Preferred Sales Representative (Optional)
+                </Label>
+                <Select
+                  value={formData.preferredSalesRepId}
+                  onValueChange={(value) => setFormData({ ...formData, preferredSalesRepId: value })}
+                >
+                  <SelectTrigger>
+                    <SelectValue placeholder="Auto-assign (recommended)" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="">Auto-assign (recommended)</SelectItem>
+                    {salesReps
+                      .filter((rep: any) => rep.status === 'active')
+                      .map((rep: any) => (
+                        <SelectItem key={rep.id} value={rep.id.toString()}>
+                          {rep.name}
+                        </SelectItem>
+                      ))}
+                  </SelectContent>
+                </Select>
+                <p className="text-xs text-muted-foreground">
+                  Leave as auto-assign for the next available representative
+                </p>
+              </div>
+            )}
 
             <div className="space-y-2">
               <Label htmlFor="customerNotes">What would you like to discuss? (Optional)</Label>

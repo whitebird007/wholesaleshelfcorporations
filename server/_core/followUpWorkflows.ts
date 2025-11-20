@@ -29,8 +29,10 @@ export async function scheduleFollowUpWorkflows(appointmentId: number) {
     // Schedule thank-you email (immediate)
     await db.insert(followUpWorkflows).values({
       appointmentId,
+      customerEmail: appointment.email,
+      customerName: appointment.name,
       workflowType: 'thank_you',
-      scheduledFor: now.toISOString(),
+      scheduledFor: now,
       status: 'pending',
       emailSubject: 'Thank You for Your Strategy Call',
       emailBody: 'Thank you email content',
@@ -40,8 +42,10 @@ export async function scheduleFollowUpWorkflows(appointmentId: number) {
     const feedbackTime = new Date(now.getTime() + 24 * 60 * 60 * 1000);
     await db.insert(followUpWorkflows).values({
       appointmentId,
+      customerEmail: appointment.email,
+      customerName: appointment.name,
       workflowType: 'feedback_survey',
-      scheduledFor: feedbackTime.toISOString(),
+      scheduledFor: feedbackTime,
       status: 'pending',
       emailSubject: 'We\'d Love Your Feedback',
       emailBody: 'Feedback survey content',
@@ -51,8 +55,10 @@ export async function scheduleFollowUpWorkflows(appointmentId: number) {
     const nextStepsTime = new Date(now.getTime() + 48 * 60 * 60 * 1000);
     await db.insert(followUpWorkflows).values({
       appointmentId,
+      customerEmail: appointment.email,
+      customerName: appointment.name,
       workflowType: 'next_steps_proposal',
-      scheduledFor: nextStepsTime.toISOString(),
+      scheduledFor: nextStepsTime,
       status: 'pending',
       emailSubject: 'Next Steps for Your Business',
       emailBody: 'Next steps proposal content',
@@ -75,7 +81,7 @@ export async function processPendingFollowUpWorkflows() {
   }
 
   try {
-    const now = new Date().toISOString();
+    const now = new Date();
     
     // Get pending workflows that are due
     const pendingWorkflows = await db
@@ -117,11 +123,12 @@ export async function processPendingFollowUpWorkflows() {
         );
 
         // Update workflow status
+        const sentTime = new Date();
         await db
           .update(followUpWorkflows)
           .set({
             status: 'sent',
-            sentAt: new Date().toISOString(),
+            sentAt: sentTime,
           })
           .where(eq(followUpWorkflows.id, workflow.id));
 

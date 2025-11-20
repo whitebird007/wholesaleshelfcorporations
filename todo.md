@@ -475,3 +475,31 @@
 - [x] Track email engagement (opens, responses)
 - [ ] Add admin interface to view follow-up workflow status
 - [x] Test automated follow-up system end-to-end
+## Sales Rep Selection in Booking Form
+- [x] Add sales rep dropdown to StrategyCallBooking form
+- [x] Fetch active sales reps from database for dropdown
+- [x] Implement round-robin auto-assignment if no rep selected
+- [x] Update bookStrategyCall procedure to handle rep assignment
+- [ ] Route confirmation notifications to assigned sales rep
+- [ ] Test sales rep selection and auto-assignment
+
+## Appointment Confirmation Page
+- [ ] Create confirmation page at /confirmation route
+- [ ] Display appointment details (date, time, sales rep)
+- [ ] Show Google Meet link if available
+- [ ] Add calendar integration buttons (Google, Outlook, Apple)
+- [ ] Generate .ics file for calendar downloads
+- [ ] Display clear next steps and preparation tips
+- [ ] Add ability to reschedule or cancel from confirmation page
+- [ ] Test confirmation page flow end-to-end
+
+## Follow-up Workflow Dashboard
+- [ ] Create follow-up dashboard at /admin/follow-ups
+- [ ] Display all scheduled follow-up workflows
+- [ ] Show sent workflows with engagement metrics
+- [ ] Add filters by workflow type and status
+- [ ] Display email open rates and response rates
+- [ ] Highlight customers needing personal outreach
+- [ ] Add ability to manually trigger follow-ups
+- [ ] Create workflow performance analytics
+- [ ] Test dashboard and engagement tracking
