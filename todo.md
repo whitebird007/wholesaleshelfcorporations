@@ -60,3 +60,4 @@
 - [x] Redesign navigation menu to be more elegant and modern (remove colorful borders)
 - [x] Add custom Wholesale Shelf Corporations logo to website
 - [x] Generate new professional logo and increase size for better visibility
+- [x] Increase logo size significantly for better readability of text
