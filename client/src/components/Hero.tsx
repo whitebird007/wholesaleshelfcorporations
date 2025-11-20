@@ -65,18 +65,42 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column - Trustpilot + Video */}
+          {/* Right Column - Reviews + Video */}
           <div className="space-y-6">
-            {/* Trustpilot Rating Badge */}
-            <div className="flex items-center space-x-3">
-              <span className="text-xl font-bold text-foreground">Trustpilot</span>
-              <div className="flex">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="h-5 w-5 fill-[oklch(0.75_0.20_160)] text-[oklch(0.75_0.20_160)]" />
-                ))}
+            {/* Review Badges - Trustpilot, Google, Facebook */}
+            <div className="grid grid-cols-3 gap-3">
+              {/* Trustpilot */}
+              <div className="flex flex-col items-center space-y-1 bg-card/50 backdrop-blur-sm rounded-lg p-3 border border-border">
+                <span className="text-sm font-bold text-foreground">Trustpilot</span>
+                <div className="flex">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-[oklch(0.75_0.20_160)] text-[oklch(0.75_0.20_160)]" />
+                  ))}
+                </div>
+                <span className="text-xs font-semibold text-foreground">5.0</span>
               </div>
-              <span className="text-lg font-semibold text-foreground">5.0</span>
-              <span className="text-sm text-muted-foreground">Excellent</span>
+
+              {/* Google */}
+              <div className="flex flex-col items-center space-y-1 bg-card/50 backdrop-blur-sm rounded-lg p-3 border border-border">
+                <span className="text-sm font-bold text-foreground">Google</span>
+                <div className="flex">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-[#FBBC04] text-[#FBBC04]" />
+                  ))}
+                </div>
+                <span className="text-xs font-semibold text-foreground">5.0</span>
+              </div>
+
+              {/* Facebook */}
+              <div className="flex flex-col items-center space-y-1 bg-card/50 backdrop-blur-sm rounded-lg p-3 border border-border">
+                <span className="text-sm font-bold text-foreground">Facebook</span>
+                <div className="flex">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-[#1877F2] text-[#1877F2]" />
+                  ))}
+                </div>
+                <span className="text-xs font-semibold text-foreground">5.0</span>
+              </div>
             </div>
 
             {/* Video with Thumbnail */}

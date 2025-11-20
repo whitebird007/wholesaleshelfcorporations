@@ -81,3 +81,6 @@
 - [x] Create new section above Benefits with 2-column layout (content left, 3D form right)
 - [x] Add Free Analysis form with Name, Email, Phone, WhatsApp fields
 - [x] Include eSignature consent checkbox with full disclosure text
+- [x] Remove Free Analysis form section from below Hero
+- [x] Create trust badges section with payment methods and security verification badges
+- [x] Add Google 5-star and Facebook 5-star reviews above video box alongside Trustpilot
