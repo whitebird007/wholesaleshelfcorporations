@@ -444,3 +444,34 @@
 - [x] Add Google Meet link display in admin appointments dashboard
 - [x] Test Google Calendar sync functionality
 - [x] Test Google Meet link generation
+
+## Sales Rep Assignment System
+- [x] Create salesReps database table (name, email, phone, status, performanceMetrics)
+- [x] Add assignedSalesRepId field to strategyCallAppointments table
+- [x] Create admin team management page at /admin/team
+- [x] Add sales rep CRUD operations (create, read, update, delete)
+- [ ] Implement sales rep assignment dropdown in appointment booking
+- [ ] Route notifications to assigned sales rep instead of all admins
+- [x] Track performance metrics per sales rep (appointments handled, conversion rate)
+- [x] Create sales rep performance dashboard
+- [ ] Add sales rep filter to appointments list
+- [x] Test sales rep assignment and notification routingnt Availability Calendar
+- [x] Create availabilitySlots database table (dayOfWeek, startTime, endTime, isAvailable)
+- [x] Create blockedTimeSlots database table (date, startTime, endTime, reason)
+- [x] Create admin availability management page at /admin/availability
+- [x] Add visual weekly schedule editor
+- [x] Allow admins to set working hours per day
+- [x] Add functionality to block specific date/time ranges
+- [ ] Integrate with booking form to show only available slots
+- [ ] Prevent double-booking by checking existing appointments
+- [x] Add tRPC procedures for availability management
+- [x] Test availability calendar and booking integration Post-Call Follow-up Automation
+- [x] Create followUpWorkflows database table (appointmentId, workflowType, scheduledFor, status)
+- [x] Create follow-up email templates (thank you, feedback survey, next steps)
+- [x] Add cron job to process follow-up workflows
+- [x] Trigger thank-you email when appointment marked "completed"
+- [x] Schedule feedback survey email (24 hours after completion)
+- [x] Schedule next steps proposal email (48 hours after completion)
+- [x] Track email engagement (opens, responses)
+- [ ] Add admin interface to view follow-up workflow status
+- [x] Test automated follow-up system end-to-end

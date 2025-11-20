@@ -22,6 +22,8 @@ import AdminFeedback from "@/pages/admin/Feedback";
 import AdminABTesting from "@/pages/admin/ABTesting";
 import AdminAppointments from "@/pages/admin/Appointments";
 import AdminGoogleIntegration from "@/pages/admin/GoogleIntegration";
+import AdminTeam from "@/pages/admin/Team";
+import AdminAvailability from "@/pages/admin/Availability";
 import CustomerSettings from "@/pages/CustomerSettings";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -49,6 +51,8 @@ function Router() {
       <Route path={"/admin/campaigns"} component={AdminSMSCampaigns} />
       <Route path={"/admin/feedback"} component={AdminFeedback} />      <Route path={"/admin/abtesting"} component={AdminABTesting} />      <Route path={"/admin/appointments"} component={AdminAppointments} />
       <Route path={"/admin/settings/google"} component={AdminGoogleIntegration} />
+      <Route path={"/admin/team"} component={AdminTeam} />
+      <Route path={"/admin/availability"} component={AdminAvailability} />
       <Route path={"/admin/messages"} component={AdminMessages} />
       <Route path={"/admin/profile"} component={AdminProfile} />
       <Route path={"/404"} component={NotFound} />

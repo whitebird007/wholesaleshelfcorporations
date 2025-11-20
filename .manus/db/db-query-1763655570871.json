@@ -1,0 +1,9 @@
+{
+  "query": "CREATE TABLE IF NOT EXISTS followUpWorkflows (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  appointmentId INT NOT NULL,\n  customerEmail VARCHAR(320) NOT NULL,\n  customerName VARCHAR(255) NOT NULL,\n  workflowType ENUM('thank_you', 'feedback_survey', 'next_steps_proposal') NOT NULL,\n  scheduledFor DATETIME NOT NULL,\n  status ENUM('pending', 'sent', 'failed', 'cancelled') NOT NULL DEFAULT 'pending',\n  sentAt DATETIME,\n  errorMessage TEXT,\n  emailOpened INT NOT NULL DEFAULT 0,\n  emailOpenedAt TIMESTAMP,\n  responseReceived INT NOT NULL DEFAULT 0,\n  responseReceivedAt TIMESTAMP,\n  createdAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  updatedAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP\n)",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4NPL8YAmQ49aqo9.root --database G6WiGP3KTwTBex2VGT3SQt --execute CREATE TABLE IF NOT EXISTS followUpWorkflows (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  appointmentId INT NOT NULL,\n  customerEmail VARCHAR(320) NOT NULL,\n  customerName VARCHAR(255) NOT NULL,\n  workflowType ENUM('thank_you', 'feedback_survey', 'next_steps_proposal') NOT NULL,\n  scheduledFor DATETIME NOT NULL,\n  status ENUM('pending', 'sent', 'failed', 'cancelled') NOT NULL DEFAULT 'pending',\n  sentAt DATETIME,\n  errorMessage TEXT,\n  emailOpened INT NOT NULL DEFAULT 0,\n  emailOpenedAt TIMESTAMP,\n  responseReceived INT NOT NULL DEFAULT 0,\n  responseReceivedAt TIMESTAMP,\n  createdAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  updatedAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP\n)",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 215
+}

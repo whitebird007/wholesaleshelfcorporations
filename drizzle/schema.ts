@@ -384,6 +384,9 @@ export const strategyCallAppointments = mysqlTable("strategyCallAppointments", {
   // Meeting link (if virtual)
   meetingLink: varchar("meetingLink", { length: 500 }),
   
+  // Assigned sales rep
+  assignedSalesRepId: int("assignedSalesRepId"),
+  
   // Timestamps
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
@@ -420,3 +423,114 @@ export const googleIntegrationSettings = mysqlTable("googleIntegrationSettings",
 
 export type GoogleIntegrationSetting = typeof googleIntegrationSettings.$inferSelect;
 export type InsertGoogleIntegrationSetting = typeof googleIntegrationSettings.$inferInsert;
+
+/**
+ * Sales Reps table
+ * Stores sales team members who handle appointments
+ */
+export const salesReps = mysqlTable("salesReps", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // Rep information
+  name: varchar("name", { length: 255 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull().unique(),
+  phone: varchar("phone", { length: 32 }),
+  
+  // Status
+  status: mysqlEnum("status", ["active", "inactive"]).default("active").notNull(),
+  
+  // Performance metrics
+  appointmentsHandled: int("appointmentsHandled").default(0).notNull(),
+  appointmentsCompleted: int("appointmentsCompleted").default(0).notNull(),
+  conversionRate: int("conversionRate").default(0).notNull(), // percentage * 100
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type SalesRep = typeof salesReps.$inferSelect;
+export type InsertSalesRep = typeof salesReps.$inferInsert;
+
+/**
+ * Availability Slots table
+ * Defines weekly working hours for appointment scheduling
+ */
+export const availabilitySlots = mysqlTable("availabilitySlots", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // Day and time configuration
+  dayOfWeek: int("dayOfWeek").notNull(), // 0=Sunday, 1=Monday, ..., 6=Saturday
+  startTime: varchar("startTime", { length: 5 }).notNull(), // HH:MM format (e.g., "09:00")
+  endTime: varchar("endTime", { length: 5 }).notNull(), // HH:MM format (e.g., "17:00")
+  
+  // Status
+  isAvailable: int("isAvailable").default(1).notNull(), // boolean as int
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type AvailabilitySlot = typeof availabilitySlots.$inferSelect;
+export type InsertAvailabilitySlot = typeof availabilitySlots.$inferInsert;
+
+/**
+ * Blocked Time Slots table
+ * Stores specific dates/times that are blocked for appointments
+ */
+export const blockedTimeSlots = mysqlTable("blockedTimeSlots", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // Blocked time details
+  blockedDate: datetime("blockedDate").notNull(), // Specific date
+  startTime: varchar("startTime", { length: 5 }).notNull(), // HH:MM format
+  endTime: varchar("endTime", { length: 5 }).notNull(), // HH:MM format
+  
+  // Reason for blocking
+  reason: text("reason"),
+  
+  // Created by
+  createdBy: varchar("createdBy", { length: 320 }), // admin email
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type BlockedTimeSlot = typeof blockedTimeSlots.$inferSelect;
+export type InsertBlockedTimeSlot = typeof blockedTimeSlots.$inferInsert;
+
+/**
+ * Follow-up Workflows table
+ * Stores automated post-appointment follow-up tasks
+ */
+export const followUpWorkflows = mysqlTable("followUpWorkflows", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // Reference to appointment
+  appointmentId: int("appointmentId").notNull(),
+  customerEmail: varchar("customerEmail", { length: 320 }).notNull(),
+  customerName: varchar("customerName", { length: 255 }).notNull(),
+  
+  // Workflow configuration
+  workflowType: mysqlEnum("workflowType", ["thank_you", "feedback_survey", "next_steps_proposal"]).notNull(),
+  scheduledFor: datetime("scheduledFor").notNull(),
+  
+  // Status
+  status: mysqlEnum("status", ["pending", "sent", "failed", "cancelled"]).default("pending").notNull(),
+  sentAt: datetime("sentAt"),
+  errorMessage: text("errorMessage"),
+  
+  // Tracking
+  emailOpened: int("emailOpened").default(0).notNull(), // boolean as int
+  emailOpenedAt: timestamp("emailOpenedAt"),
+  responseReceived: int("responseReceived").default(0).notNull(), // boolean as int
+  responseReceivedAt: timestamp("responseReceivedAt"),
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type FollowUpWorkflow = typeof followUpWorkflows.$inferSelect;
+export type InsertFollowUpWorkflow = typeof followUpWorkflows.$inferInsert;

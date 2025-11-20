@@ -1,6 +1,7 @@
 import cron from 'node-cron';
 import { processPendingSmsCampaigns } from './smsCampaignScheduler';
 import { processPendingReminders } from './appointmentReminders';
+import { processPendingFollowUpWorkflows } from './followUpWorkflows';
 
 /**
  * Initialize all cron jobs for the application
@@ -31,9 +32,21 @@ export function initializeCronJobs() {
     }
   });
 
+  // Process pending follow-up workflows every 10 minutes
+  cron.schedule('*/10 * * * *', async () => {
+    console.log('[Cron] Running follow-up workflow processor...');
+    try {
+      await processPendingFollowUpWorkflows();
+      console.log('[Cron] Follow-up workflow processing completed successfully');
+    } catch (error) {
+      console.error('[Cron] Failed to process follow-up workflows:', error);
+    }
+  });
+
   console.log('[Cron] Scheduled jobs initialized:');
   console.log('[Cron] - SMS Campaign Processor: Every hour at :00');
   console.log('[Cron] - Appointment Reminder Processor: Every 5 minutes');
+  console.log('[Cron] - Follow-up Workflow Processor: Every 10 minutes');
 }
 
 /**

@@ -12,7 +12,8 @@ import { storagePut, storageDelete } from "./_core/storage";
 import { sendEmail } from "./_core/sendgrid";
 import { sendReservationConfirmationSMS, sendReservationStatusSMS, sendDocumentUploadSMS } from "./_core/twilio";
 import { scheduleSmsCampaigns, getCampaignStats, processPendingSmsCampaigns } from "./_core/smsCampaignScheduler";
-import { scheduleAppointmentReminders } from "./_core/appointmentReminders";
+import { scheduleAppointmentReminders } from './_core/appointmentReminders';
+import { scheduleFollowUpWorkflows } from './_core/followUpWorkflows';
 import { createGoogleCalendarEvent, generateGoogleMeetLink, getGoogleAuthUrl, exchangeGoogleAuthCode } from "./_core/googleIntegration";
 import { eq } from "drizzle-orm";
 import { reservations, analysisRequests, messages, documents, emailTemplateSettings, smsFollowUpCampaigns, smsCampaignFeedback, campaignMessageVariants, strategyCallAppointments, googleIntegrationSettings } from "../drizzle/schema";
@@ -878,6 +879,11 @@ export const appRouter = router({
           .set({ status: input.status })
           .where(eq(strategyCallAppointments.id, input.appointmentId));
         
+        // Trigger follow-up workflows when appointment is marked as completed
+        if (input.status === 'completed') {
+          await scheduleFollowUpWorkflows(input.appointmentId);
+        }
+        
         return { success: true };
       }),
 
@@ -944,6 +950,163 @@ export const appRouter = router({
         throw new Error(error.message || 'Failed to generate auth URL');
       }
     }),
+
+    // Sales Rep Management
+    getSalesReps: adminProcedure.query(async () => {
+      const db = await getDb();
+      if (!db) throw new Error('Database not available');
+      
+      const { salesReps } = await import('../drizzle/schema');
+      const reps = await db.select().from(salesReps);
+      return reps;
+    }),
+
+    addSalesRep: adminProcedure
+      .input(z.object({
+        name: z.string(),
+        email: z.string().email(),
+        phone: z.string().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        const { salesReps } = await import('../drizzle/schema');
+        
+        // Check if email already exists
+        const existing = await db.select().from(salesReps).where(eq(salesReps.email, input.email));
+        if (existing.length > 0) {
+          throw new Error('A sales rep with this email already exists');
+        }
+        
+        await db.insert(salesReps).values(input);
+        return { success: true };
+      }),
+
+    updateSalesRep: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        name: z.string(),
+        email: z.string().email(),
+        phone: z.string().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        const { salesReps } = await import('../drizzle/schema');
+        const { id, ...updateData } = input;
+        
+        await db.update(salesReps)
+          .set(updateData)
+          .where(eq(salesReps.id, id));
+        
+        return { success: true };
+      }),
+
+    deleteSalesRep: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        const { salesReps } = await import('../drizzle/schema');
+        
+        await db.delete(salesReps).where(eq(salesReps.id, input.id));
+        return { success: true };
+      }),
+
+    toggleSalesRepStatus: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        const { salesReps } = await import('../drizzle/schema');
+        
+        const [rep] = await db.select().from(salesReps).where(eq(salesReps.id, input.id));
+        if (!rep) throw new Error('Sales rep not found');
+        
+        const newStatus = rep.status === 'active' ? 'inactive' : 'active';
+        await db.update(salesReps)
+          .set({ status: newStatus })
+          .where(eq(salesReps.id, input.id));
+        
+        return { success: true };
+      }),
+
+    // Availability Calendar Management
+    getAvailabilitySlots: adminProcedure.query(async () => {
+      const db = await getDb();
+      if (!db) throw new Error('Database not available');
+      
+      const { availabilitySlots } = await import('../drizzle/schema');
+      const slots = await db.select().from(availabilitySlots);
+      return slots;
+    }),
+
+    updateAvailabilitySlot: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        startTime: z.string().optional(),
+        endTime: z.string().optional(),
+        isAvailable: z.number().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        const { availabilitySlots } = await import('../drizzle/schema');
+        const { id, ...updateData } = input;
+        
+        await db.update(availabilitySlots)
+          .set(updateData)
+          .where(eq(availabilitySlots.id, id));
+        
+        return { success: true };
+      }),
+
+    getBlockedTimeSlots: adminProcedure.query(async () => {
+      const db = await getDb();
+      if (!db) throw new Error('Database not available');
+      
+      const { blockedTimeSlots } = await import('../drizzle/schema');
+      const slots = await db.select().from(blockedTimeSlots);
+      return slots;
+    }),
+
+    addBlockedTimeSlot: adminProcedure
+      .input(z.object({
+        blockedDate: z.string(),
+        startTime: z.string(),
+        endTime: z.string(),
+        reason: z.string().optional(),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        const { blockedTimeSlots } = await import('../drizzle/schema');
+        
+        await db.insert(blockedTimeSlots).values({
+          ...input,
+          createdBy: ctx.user?.email || 'admin',
+        });
+        
+        return { success: true };
+      }),
+
+    deleteBlockedTimeSlot: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        const { blockedTimeSlots } = await import('../drizzle/schema');
+        
+        await db.delete(blockedTimeSlots).where(eq(blockedTimeSlots.id, input.id));
+        return { success: true };
+      }),
   }),
 });
 
