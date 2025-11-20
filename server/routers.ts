@@ -12,8 +12,10 @@ import { storagePut, storageDelete } from "./_core/storage";
 import { sendEmail } from "./_core/sendgrid";
 import { sendReservationConfirmationSMS, sendReservationStatusSMS, sendDocumentUploadSMS } from "./_core/twilio";
 import { scheduleSmsCampaigns, getCampaignStats, processPendingSmsCampaigns } from "./_core/smsCampaignScheduler";
+import { scheduleAppointmentReminders } from "./_core/appointmentReminders";
+import { createGoogleCalendarEvent, generateGoogleMeetLink, getGoogleAuthUrl, exchangeGoogleAuthCode } from "./_core/googleIntegration";
 import { eq } from "drizzle-orm";
-import { reservations, analysisRequests, messages, documents, emailTemplateSettings, smsFollowUpCampaigns, smsCampaignFeedback, campaignMessageVariants, strategyCallAppointments } from "../drizzle/schema";
+import { reservations, analysisRequests, messages, documents, emailTemplateSettings, smsFollowUpCampaigns, smsCampaignFeedback, campaignMessageVariants, strategyCallAppointments, googleIntegrationSettings } from "../drizzle/schema";
 import { getDb } from "./db";
 
 export const appRouter = router({
@@ -334,6 +336,59 @@ export const appRouter = router({
         } catch (error) {
           console.error('Failed to send SMS confirmation:', error);
           // Don't fail the whole operation if SMS fails
+        }
+        
+        // Generate Google Meet link if enabled
+        let meetingLink = null;
+        try {
+          meetingLink = await generateGoogleMeetLink(
+            appointment.insertId,
+            input.customerName,
+            input.customerEmail,
+            new Date(input.appointmentDate),
+            30
+          );
+          
+          // Update appointment with meeting link
+          if (meetingLink) {
+            await db.update(strategyCallAppointments)
+              .set({ meetingLink })
+              .where(eq(strategyCallAppointments.id, appointment.insertId));
+            console.log(`Generated Google Meet link for appointment ${appointment.insertId}`);
+          }
+        } catch (error) {
+          console.error('Failed to generate Google Meet link:', error);
+        }
+        
+        // Create Google Calendar event if enabled (and Meet wasn't already created)
+        if (!meetingLink) {
+          try {
+            await createGoogleCalendarEvent(
+              appointment.insertId,
+              input.customerName,
+              input.customerEmail,
+              new Date(input.appointmentDate),
+              30,
+              input.customerNotes
+            );
+          } catch (error) {
+            console.error('Failed to create Google Calendar event:', error);
+          }
+        }
+        
+        // Schedule automated reminders (24h, 1h, instant notifications)
+        try {
+          await scheduleAppointmentReminders(
+            appointment.insertId,
+            new Date(input.appointmentDate),
+            input.customerEmail,
+            input.customerPhone,
+            input.customerName
+          );
+          console.log(`Scheduled reminders for appointment ${appointment.insertId}`);
+        } catch (error) {
+          console.error('Failed to schedule reminders:', error);
+          // Don't fail the whole operation if reminder scheduling fails
         }
         
         return { success: true, appointmentId: appointment.insertId };
@@ -841,6 +896,54 @@ export const appRouter = router({
         
         return { success: true };
       }),
+
+    // Google Integration Settings
+    getGoogleSettings: adminProcedure.query(async () => {
+      const db = await getDb();
+      if (!db) throw new Error('Database not available');
+      
+      const [settings] = await db.select().from(googleIntegrationSettings).limit(1);
+      return settings || {
+        googleCalendarEnabled: 0,
+        googleMeetEnabled: 0,
+        googleClientId: null,
+        googleClientSecret: null,
+        googleRefreshToken: null,
+      };
+    }),
+
+    updateGoogleSettings: adminProcedure
+      .input(z.object({
+        googleClientId: z.string().optional(),
+        googleClientSecret: z.string().optional(),
+        googleCalendarEnabled: z.number().optional(),
+        googleMeetEnabled: z.number().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        const [existing] = await db.select().from(googleIntegrationSettings).limit(1);
+        
+        if (existing) {
+          await db.update(googleIntegrationSettings)
+            .set(input)
+            .where(eq(googleIntegrationSettings.id, existing.id));
+        } else {
+          await db.insert(googleIntegrationSettings).values(input);
+        }
+        
+        return { success: true };
+      }),
+
+    getGoogleAuthUrl: adminProcedure.mutation(async () => {
+      try {
+        const authUrl = await getGoogleAuthUrl();
+        return { authUrl };
+      } catch (error: any) {
+        throw new Error(error.message || 'Failed to generate auth URL');
+      }
+    }),
   }),
 });
 

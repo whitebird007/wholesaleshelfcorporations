@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Settings as SettingsIcon, Save, Mail, ArrowRight, MessageSquare } from "lucide-react";
+import { Settings as SettingsIcon, Save, Mail, ArrowRight, MessageSquare, Calendar } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Link } from "wouter";
@@ -126,6 +126,27 @@ export default function AdminSettings() {
             <Link href="/admin/settings/sms">
               <Button className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 gap-2">
                 Configure SMS
+                <ArrowRight className="w-4 h-4" />
+              </Button>
+            </Link>
+          </div>
+        </Card>
+
+        {/* Google Integration Link */}
+        <Card className="p-6 border-2 border-gray-200 shadow-lg bg-white hover:shadow-xl transition-shadow">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-lg bg-gradient-to-br from-orange-500 to-red-600">
+                <Calendar className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <h2 className="text-2xl font-bold">Google Integration</h2>
+                <p className="text-gray-600 mt-1">Connect Google Calendar and Meet for appointments</p>
+              </div>
+            </div>
+            <Link href="/admin/settings/google">
+              <Button className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 gap-2">
+                Configure Google
                 <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>

@@ -414,3 +414,33 @@
 - [x] Add admin notes functionality for appointments
 - [x] Update all website CTAs to focus on strategy calls
 - [x] Test booking and admin management system
+
+## Custom Appointment Reminder System
+- [x] Create appointmentReminders database table (appointmentId, reminderType, recipientType, scheduledFor, sentAt, status)
+- [x] Build automated reminder cron job (runs every 5 minutes to check pending reminders)
+- [x] Create 24-hour reminder email template for customers
+- [x] Create 1-hour reminder email template for customers
+- [x] Create 24-hour reminder SMS template for customers
+- [x] Create 1-hour reminder SMS template for customers
+- [x] Create appointment notification email template for sales reps
+- [x] Create appointment notification SMS template for sales reps
+- [x] Create appointment notification email template for admins/managers
+- [x] Create appointment notification SMS template for admins/managers
+- [x] Schedule reminders automatically when appointment is booked
+- [x] Add reminder status tracking (pending, sent, failed)
+- [x] Add tRPC procedures for managing reminders
+- [x] Test automated reminder system end-to-end
+
+## Google Calendar & Meet Integration
+- [x] Install Google APIs client library (googleapis npm package)
+- [x] Create Google integration settings table (googleCalendarEnabled, googleMeetEnabled, googleClientId, googleClientSecret, googleRefreshToken)
+- [x] Create admin settings page at /admin/settings/google for Google configuration
+- [x] Add OAuth2 flow for Google Calendar authorization
+- [x] Implement createCalendarEvent function to sync appointments to Google Calendar
+- [x] Implement generateGoogleMeetLink function for video meeting links
+- [x] Auto-create Google Meet link when appointment is booked (if enabled)
+- [x] Auto-sync appointment to Google Calendar (if enabled)
+- [x] Update appointment confirmation emails to include Google Meet link
+- [x] Add Google Meet link display in admin appointments dashboard
+- [x] Test Google Calendar sync functionality
+- [x] Test Google Meet link generation

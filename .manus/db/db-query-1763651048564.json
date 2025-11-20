@@ -1,0 +1,9 @@
+{
+  "query": "CREATE TABLE IF NOT EXISTS appointmentReminders (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  appointmentId INT NOT NULL,\n  reminderType ENUM('24_hour', '1_hour', 'instant_notification') NOT NULL,\n  recipientType ENUM('customer', 'sales_rep', 'admin') NOT NULL,\n  recipientEmail VARCHAR(320),\n  recipientPhone VARCHAR(32),\n  scheduledFor DATETIME NOT NULL,\n  sentAt DATETIME,\n  status ENUM('pending', 'sent', 'failed') NOT NULL DEFAULT 'pending',\n  errorMessage TEXT,\n  createdAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP\n)",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4NPL8YAmQ49aqo9.root --database G6WiGP3KTwTBex2VGT3SQt --execute CREATE TABLE IF NOT EXISTS appointmentReminders (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  appointmentId INT NOT NULL,\n  reminderType ENUM('24_hour', '1_hour', 'instant_notification') NOT NULL,\n  recipientType ENUM('customer', 'sales_rep', 'admin') NOT NULL,\n  recipientEmail VARCHAR(320),\n  recipientPhone VARCHAR(32),\n  scheduledFor DATETIME NOT NULL,\n  sentAt DATETIME,\n  status ENUM('pending', 'sent', 'failed') NOT NULL DEFAULT 'pending',\n  errorMessage TEXT,\n  createdAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP\n)",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 2480
+}

@@ -322,6 +322,37 @@ export type SmsTemplate = typeof smsTemplates.$inferSelect;
 export type InsertSmsTemplate = typeof smsTemplates.$inferInsert;
 
 /**
+ * Appointment Reminders table
+ * Stores scheduled reminders for strategy call appointments
+ */
+export const appointmentReminders = mysqlTable("appointmentReminders", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // Reference to appointment
+  appointmentId: int("appointmentId").notNull(),
+  
+  // Reminder configuration
+  reminderType: mysqlEnum("reminderType", ["24_hour", "1_hour", "instant_notification"]).notNull(),
+  recipientType: mysqlEnum("recipientType", ["customer", "sales_rep", "admin"]).notNull(),
+  recipientEmail: varchar("recipientEmail", { length: 320 }),
+  recipientPhone: varchar("recipientPhone", { length: 32 }),
+  
+  // Scheduling
+  scheduledFor: datetime("scheduledFor").notNull(),
+  sentAt: datetime("sentAt"),
+  
+  // Status
+  status: mysqlEnum("status", ["pending", "sent", "failed"]).default("pending").notNull(),
+  errorMessage: text("errorMessage"),
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type AppointmentReminder = typeof appointmentReminders.$inferSelect;
+export type InsertAppointmentReminder = typeof appointmentReminders.$inferInsert;
+
+/**
  * Strategy Call Appointments table
  * Stores scheduled strategy call appointments
  */
@@ -360,3 +391,32 @@ export const strategyCallAppointments = mysqlTable("strategyCallAppointments", {
 
 export type StrategyCallAppointment = typeof strategyCallAppointments.$inferSelect;
 export type InsertStrategyCallAppointment = typeof strategyCallAppointments.$inferInsert;
+
+/**
+ * Google Integration Settings table
+ * Stores Google Calendar and Meet configuration
+ */
+export const googleIntegrationSettings = mysqlTable("googleIntegrationSettings", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // Feature toggles
+  googleCalendarEnabled: int("googleCalendarEnabled").default(0).notNull(), // boolean as int
+  googleMeetEnabled: int("googleMeetEnabled").default(0).notNull(), // boolean as int
+  
+  // OAuth credentials
+  googleClientId: text("googleClientId"),
+  googleClientSecret: text("googleClientSecret"),
+  googleRefreshToken: text("googleRefreshToken"),
+  googleAccessToken: text("googleAccessToken"),
+  googleTokenExpiry: datetime("googleTokenExpiry"),
+  
+  // Calendar configuration
+  defaultCalendarId: varchar("defaultCalendarId", { length: 500 }).default("primary"),
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type GoogleIntegrationSetting = typeof googleIntegrationSettings.$inferSelect;
+export type InsertGoogleIntegrationSetting = typeof googleIntegrationSettings.$inferInsert;

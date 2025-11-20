@@ -1,5 +1,6 @@
 import cron from 'node-cron';
 import { processPendingSmsCampaigns } from './smsCampaignScheduler';
+import { processPendingReminders } from './appointmentReminders';
 
 /**
  * Initialize all cron jobs for the application
@@ -19,8 +20,20 @@ export function initializeCronJobs() {
     }
   });
 
+  // Process pending appointment reminders every 5 minutes
+  cron.schedule('*/5 * * * *', async () => {
+    console.log('[Cron] Running appointment reminder processor...');
+    try {
+      await processPendingReminders();
+      console.log('[Cron] Appointment reminder processing completed successfully');
+    } catch (error) {
+      console.error('[Cron] Failed to process appointment reminders:', error);
+    }
+  });
+
   console.log('[Cron] Scheduled jobs initialized:');
   console.log('[Cron] - SMS Campaign Processor: Every hour at :00');
+  console.log('[Cron] - Appointment Reminder Processor: Every 5 minutes');
 }
 
 /**
