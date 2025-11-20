@@ -207,3 +207,4 @@
 - [ ] Add notification badge/counter in admin header
 - [ ] Implement notification history/log
 - [ ] Add sound/visual alerts for new notifications
+- [x] Fix OAuth login route 404 error for customer portal authentication
