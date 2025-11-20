@@ -64,3 +64,5 @@
 - [x] Separate logo into its own section above header navigation for better visibility
 - [x] Move logo inline with header navigation (logo left, menu right, same horizontal line)
 - [x] Increase logo size without changing header height
+- [x] Generate new logo with correct capitalization (WholesaleShelfCorporations with lowercase 's' in 'sale')
+- [x] Reduce header vertical height without changing logo size

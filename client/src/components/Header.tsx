@@ -19,7 +19,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container">
-        <div className="flex items-center justify-between py-4 gap-8">
+        <div className="flex items-center justify-between py-2 gap-8">
           {/* Logo - Left Side */}
           <Link href="/" className="flex-shrink-0">
             <img src={APP_LOGO} alt={APP_TITLE} className="h-24 md:h-28 w-auto" />
