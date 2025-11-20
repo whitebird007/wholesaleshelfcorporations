@@ -8,7 +8,7 @@ import { sendReservationNotification, sendReservationConfirmation, sendAnalysisC
 import { scheduleFollowUpEmails, cancelFollowUpsByEmail } from "./_core/followUpScheduler";
 import { notificationService } from "./_core/notifications";
 import { adminProcedure } from "./_core/adminProcedure";
-import { storagePut } from "./_core/storage";
+import { storagePut, storageDelete } from "./_core/storage";
 import { eq } from "drizzle-orm";
 import { reservations, analysisRequests, messages, documents } from "../drizzle/schema";
 import { getDb } from "./db";
@@ -251,7 +251,22 @@ export const appRouter = router({
     }),
 
     getAllReservations: adminProcedure.query(async () => {
-      return await getAllReservations();
+      const allReservations = await getAllReservations();
+      const db = await getDb();
+      if (!db) return allReservations;
+      
+      // Get document counts for each reservation
+      const reservationsWithCounts = await Promise.all(
+        allReservations.map(async (reservation: any) => {
+          const docs = await db.select().from(documents).where(eq(documents.reservationId, reservation.id));
+          return {
+            ...reservation,
+            documentCount: docs.length,
+          };
+        })
+      );
+      
+      return reservationsWithCounts;
     }),
 
     updateReservationStatus: adminProcedure
@@ -382,8 +397,14 @@ export const appRouter = router({
         // Delete from database
         await db.delete(documents).where(eq(documents.id, input.id));
         
-        // Note: S3 cleanup would happen here if needed
-        // For now, we keep files in S3 for backup purposes
+        // Delete from S3 storage
+        try {
+          await storageDelete(doc.fileUrl);
+          console.log(`[Documents] Deleted S3 file: ${doc.fileUrl}`);
+        } catch (error) {
+          console.error(`[Documents] Failed to delete S3 file: ${error}`);
+          // Continue even if S3 deletion fails - database record is already deleted
+        }
         
         return { success: true };
       }),

@@ -12,7 +12,7 @@
  * - S3_REGION: Region (e.g., us-east-1)
  */
 
-import { S3Client, PutObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3';
+import { S3Client, PutObjectCommand, GetObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 
 // Initialize S3 client
@@ -117,6 +117,45 @@ export async function storageGet(
   } catch (error) {
     console.error('[Storage] Failed to generate presigned URL:', error);
     throw new Error(`Failed to generate download URL: ${error instanceof Error ? error.message : 'Unknown error'}`);
+  }
+}
+
+/**
+ * Delete a file from S3 storage
+ * 
+ * @param relKey - Relative file path or full URL
+ * @returns Success status
+ */
+export async function storageDelete(relKey: string): Promise<{ success: boolean }> {
+  try {
+    const client = getS3Client();
+    
+    // Extract key from URL if full URL is provided
+    let key = relKey;
+    if (relKey.includes('://')) {
+      // Extract key from URL like "https://endpoint.com/bucket/path/to/file.pdf"
+      const urlParts = relKey.split(`/${BUCKET_NAME}/`);
+      if (urlParts.length > 1) {
+        key = urlParts[1];
+      }
+    }
+    
+    key = key.startsWith('/') ? key.slice(1) : key;
+
+    const command = new DeleteObjectCommand({
+      Bucket: BUCKET_NAME,
+      Key: key,
+    });
+
+    await client.send(command);
+
+    console.log(`[Storage] File deleted successfully: ${key}`);
+
+    return { success: true };
+  } catch (error) {
+    console.error('[Storage] Delete failed:', error);
+    // Don't throw error - file might already be deleted or not exist
+    return { success: false };
   }
 }
 

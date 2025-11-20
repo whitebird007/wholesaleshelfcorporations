@@ -367,11 +367,16 @@ export default function AdminReservations() {
                         <Button
                           size="sm"
                           variant="outline"
-                          className="gap-2 border-2"
+                          className="gap-2 border-2 relative"
                           onClick={() => setDocumentsModal({ open: true, reservationId: reservation.id, corporationName: reservation.corporationName })}
                         >
                           <FileText className="w-4 h-4" />
                           Documents
+                          {reservation.documentCount > 0 && (
+                            <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-r from-[#00FF87] to-[#60EFFF] text-xs font-bold text-gray-900">
+                              {reservation.documentCount}
+                            </span>
+                          )}
                         </Button>
                       </td>
                     </tr>

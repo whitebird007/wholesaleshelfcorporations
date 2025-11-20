@@ -247,6 +247,17 @@
 - [ ] Update email template generator to use database settings
 - [ ] Add live preview functionality showing sample email with current settings
 
+## Document Count Badges
+- [x] Add document count query to Reservations table data
+- [x] Display badge indicator on Documents button showing file count
+- [x] Style badge with gradient colors matching brand
+
+## S3 Automatic Cleanup
+- [x] Update deleteDocument procedure to delete S3 file
+- [x] Add storageDelete helper function to storage.ts
+- [x] Extract S3 key from fileUrl for deletion
+- [x] Add error handling for S3 deletion failures
+
 ## Landing Page Inventory Preview
 - [x] Add inventory preview section to landing page with View Inventory button
 - [x] Create form modal that opens when View Inventory is clicked
