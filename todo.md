@@ -92,3 +92,9 @@
 - [x] Remove "Limited Time Offer" badge from Free Analysis form heading
 - [x] Reduce empty space in form section by decreasing padding
 - [x] Reduce empty space above Benefits section heading by decreasing top padding
+- [x] Reduce empty space in Services section by decreasing top padding
+- [x] Reduce empty space in FreeFeatures section by decreasing top padding
+- [x] Reduce empty space in Pricing section by decreasing top padding
+- [x] Reduce empty space in Testimonials section by decreasing top padding
+- [x] Reduce empty space in FAQ section by decreasing top padding
+- [x] Reduce empty space in Contact section by decreasing top padding

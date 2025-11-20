@@ -39,7 +39,7 @@ const services = [
 
 export default function Services() {
   return (
-    <section className="py-20 md:py-32 bg-muted/30" id="funding">
+    <section className="py-12 md:py-20 bg-muted/30" id="funding">
       <div className="container">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-block px-4 py-1 rounded-full bg-secondary/10 text-secondary text-sm font-semibold mb-4 uppercase tracking-wide">

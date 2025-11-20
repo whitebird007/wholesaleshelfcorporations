@@ -57,7 +57,7 @@ export default function Contact() {
   };
 
   return (
-    <section className="py-20 md:py-32 bg-background" id="contact">
+    <section className="py-12 md:py-20 bg-background" id="contact">
       <div className="container">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           {/* Left Column - Contact Info */}
