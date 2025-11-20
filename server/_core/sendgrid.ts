@@ -1,5 +1,5 @@
 import sgMail from '@sendgrid/mail';
-import { getReservationConfirmationEmail, getReservationNotificationEmail, getAnalysisConfirmationEmail, getFollowUpEmail24h, getFollowUpEmail48h } from './emailTemplates';
+import { getReservationConfirmationEmail, getReservationNotificationEmail, getAnalysisConfirmationEmail, getFollowUp24hEmail, getFollowUp48hEmail, getReservationConfirmationSubject, getAnalysisConfirmationSubject, getFollowUp24hSubject, getFollowUp48hSubject } from './emailTemplates';
 
 // Initialize SendGrid with API key from environment
 const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
@@ -61,11 +61,12 @@ export async function sendReservationNotification(data: {
   price: number;
 }): Promise<boolean> {
   const adminEmail = process.env.ADMIN_EMAIL || process.env.OWNER_EMAIL || 'admin@wholesaleshelfcorporations.com';
+  const html = await getReservationNotificationEmail(data);
 
   return sendEmail({
     to: adminEmail,
     subject: `New Reservation: ${data.corporationName}`,
-    html: getReservationNotificationEmail(data),
+    html,
   });
 }
 
@@ -81,10 +82,13 @@ export async function sendReservationConfirmation(data: {
   price: number;
   fundingCapacity: number;
 }): Promise<boolean> {
+  const html = await getReservationConfirmationEmail(data);
+  const subject = await getReservationConfirmationSubject();
+
   return sendEmail({
     to: data.customerEmail,
-    subject: `Reservation Confirmed: ${data.corporationName}`,
-    html: getReservationConfirmationEmail(data),
+    subject,
+    html,
   });
 }
 
@@ -96,10 +100,13 @@ export async function sendAnalysisConfirmation(data: {
   email: string;
   businessType?: string;
 }): Promise<boolean> {
+  const html = await getAnalysisConfirmationEmail(data);
+  const subject = await getAnalysisConfirmationSubject();
+
   return sendEmail({
     to: data.email,
-    subject: 'Your Free Corporate Credit Analysis Request',
-    html: getAnalysisConfirmationEmail(data),
+    subject,
+    html,
   });
 }
 
@@ -110,10 +117,13 @@ export async function sendFollowUpEmail24h(data: {
   name: string;
   email: string;
 }): Promise<boolean> {
+  const html = await getFollowUp24hEmail(data);
+  const subject = await getFollowUp24hSubject();
+
   return sendEmail({
     to: data.email,
-    subject: 'Still Interested in Your Shelf Corporation?',
-    html: getFollowUpEmail24h(data),
+    subject,
+    html,
   });
 }
 
@@ -124,9 +134,12 @@ export async function sendFollowUpEmail48h(data: {
   name: string;
   email: string;
 }): Promise<boolean> {
+  const html = await getFollowUp48hEmail(data);
+  const subject = await getFollowUp48hSubject();
+
   return sendEmail({
     to: data.email,
-    subject: 'Last Chance - Special Offer Inside!',
-    html: getFollowUpEmail48h(data),
+    subject,
+    html,
   });
 }

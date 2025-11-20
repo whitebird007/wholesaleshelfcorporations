@@ -14,6 +14,9 @@ import AdminInventoryManagement from "@/pages/admin/InventoryManagement";
 import AdminSettings from "@/pages/admin/Settings";
 import AdminMessages from "@/pages/admin/Messages";
 import AdminProfile from "@/pages/admin/Profile";
+import AdminEmailSettings from "@/pages/admin/EmailSettings";
+import AdminReports from "@/pages/admin/Reports";
+import AdminSMSSettings from "@/pages/admin/SMSSettings";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
@@ -35,6 +38,9 @@ function Router() {
       <Route path={"/admin/analysis-requests"} component={AdminAnalysisRequests} />
       <Route path={"/admin/inventory"} component={AdminInventoryManagement} />
       <Route path={"/admin/settings"} component={AdminSettings} />
+      <Route path={"/admin/settings/emails"} component={AdminEmailSettings} />
+      <Route path={"/admin/reports"} component={AdminReports} />
+      <Route path={"/admin/settings/sms"} component={AdminSMSSettings} />
       <Route path={"/admin/messages"} component={AdminMessages} />
       <Route path={"/admin/profile"} component={AdminProfile} />
       <Route path={"/404"} component={NotFound} />

@@ -9,8 +9,9 @@ import { scheduleFollowUpEmails, cancelFollowUpsByEmail } from "./_core/followUp
 import { notificationService } from "./_core/notifications";
 import { adminProcedure } from "./_core/adminProcedure";
 import { storagePut, storageDelete } from "./_core/storage";
+import { sendReservationConfirmationSMS } from "./_core/twilio";
 import { eq } from "drizzle-orm";
-import { reservations, analysisRequests, messages, documents } from "../drizzle/schema";
+import { reservations, analysisRequests, messages, documents, emailTemplateSettings } from "../drizzle/schema";
 import { getDb } from "./db";
 
 export const appRouter = router({
@@ -55,12 +56,18 @@ export const appRouter = router({
           price: input.price,
         });
 
-        // Send emails (non-blocking, don't fail if email fails)
+        // Send emails and SMS (non-blocking, don't fail if email/SMS fails)
         Promise.all([
           sendReservationNotification(input),
           sendReservationConfirmation(input),
+          sendReservationConfirmationSMS({
+            customerPhone: input.customerPhone,
+            customerName: input.customerName,
+            corporationName: input.corporationName,
+            price: input.price,
+          }),
         ]).catch(error => {
-          console.error('[Reservation] Failed to send emails:', error);
+          console.error('[Reservation] Failed to send notifications:', error);
         });
 
         return { success: true };
@@ -239,6 +246,7 @@ export const appRouter = router({
       return {
         totalReservations: allReservations.length,
         pendingReservations: allReservations.filter((r: any) => r.status === 'pending').length,
+        completedReservations,
         totalAnalysisRequests: allAnalysisRequests.length,
         availableInventory: 20,
         recentReservations: allReservations.slice(0, 5),
@@ -404,6 +412,78 @@ export const appRouter = router({
         } catch (error) {
           console.error(`[Documents] Failed to delete S3 file: ${error}`);
           // Continue even if S3 deletion fails - database record is already deleted
+        }
+        
+        return { success: true };
+      }),
+    
+    // Email template settings procedures
+    getEmailSettings: adminProcedure.query(async () => {
+      const db = await getDb();
+      if (!db) throw new Error('Database not available');
+      
+      const [settings] = await db.select().from(emailTemplateSettings).limit(1);
+      
+      // Return default settings if none exist
+      if (!settings) {
+        return {
+          primaryColor: '#5B5FFF',
+          secondaryColor: '#00FF87',
+          accentColor: '#FF6B9D',
+          logoUrl: '',
+          companyName: 'Wholesale Shelf Corporations',
+          supportEmail: 'support@wholesaleshelfcorporations.com',
+          supportPhone: '(555) 123-4567',
+          reservationSubject: 'Your Corporation Reservation Confirmation',
+          reservationGreeting: 'Thank you for reserving a corporation with us!',
+          analysisSubject: 'Free Analysis Request Received',
+          analysisGreeting: 'Thank you for your interest in our services!',
+          followUp24hSubject: 'Following Up on Your Analysis Request',
+          followUp48hSubject: 'Final Reminder: Your Free Analysis Awaits',
+        };
+      }
+      
+      return settings;
+    }),
+    
+    updateEmailSettings: adminProcedure
+      .input(z.object({
+        primaryColor: z.string(),
+        secondaryColor: z.string(),
+        accentColor: z.string(),
+        logoUrl: z.string().optional(),
+        companyName: z.string(),
+        supportEmail: z.string().email(),
+        supportPhone: z.string(),
+        reservationSubject: z.string(),
+        reservationGreeting: z.string(),
+        analysisSubject: z.string(),
+        analysisGreeting: z.string(),
+        followUp24hSubject: z.string(),
+        followUp48hSubject: z.string(),
+      }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        // Check if settings exist
+        const [existing] = await db.select().from(emailTemplateSettings).limit(1);
+        
+        if (existing) {
+          // Update existing settings
+          await db.update(emailTemplateSettings)
+            .set({
+              ...input,
+              logoUrl: input.logoUrl || null,
+              updatedAt: new Date(),
+            })
+            .where(eq(emailTemplateSettings.id, existing.id));
+        } else {
+          // Insert new settings
+          await db.insert(emailTemplateSettings).values({
+            ...input,
+            logoUrl: input.logoUrl || null,
+          });
         }
         
         return { success: true };

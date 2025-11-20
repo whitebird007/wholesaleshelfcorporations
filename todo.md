@@ -238,14 +238,14 @@
 - [x] Add Documents link to customer portal navigation
 
 ## Email Template Customization
-- [ ] Create emailTemplateSettings database table for storing customization preferences
-- [ ] Create email template settings page at /admin/settings/emails
-- [ ] Add color picker for brand colors (primary gradient colors)
-- [ ] Add logo URL input field with preview
-- [ ] Add text customization fields for email subject lines and body content
-- [ ] Create tRPC procedures for saving and retrieving template settings
-- [ ] Update email template generator to use database settings
-- [ ] Add live preview functionality showing sample email with current settings
+- [x] Create emailTemplateSettings database table for storing customization preferences
+- [x] Create email template settings page at /admin/settings/emails
+- [x] Add color picker for brand colors (primary gradient colors)
+- [x] Add logo URL input field with preview
+- [x] Add text customization fields for email subject lines and body content
+- [x] Create tRPC procedures for saving and retrieving template settings
+- [x] Update email template generator to use database settings
+- [x] Add live preview functionality showing sample email with current settings
 
 ## Document Count Badges
 - [x] Add document count query to Reservations table data
@@ -266,3 +266,24 @@
 - [x] Store submission timestamp in localStorage with 24-hour expiry
 - [x] Show different button states (Unlock Access vs View Inventory) based on access status
 - [x] Display access expiry information to users
+
+## Advanced Reporting Dashboard
+- [x] Add date range picker component to admin dashboard
+- [x] Create exportable reports with date filters for reservations
+- [x] Add revenue trends report with date range filtering
+- [x] Create conversion analytics report (analysis to reservation conversion by date)
+- [x] Add export functionality for reports (CSV/Excel with filtered data)
+- [x] Create tRPC procedures for filtered analytics queries
+- [x] Add visual charts for date-filtered data
+
+## SMS Notifications with Twilio
+- [x] Install Twilio SDK package
+- [x] Create Twilio configuration in server environment
+- [x] Add phone number field validation to reservation form
+- [x] Create SMS notification helper function
+- [x] Send SMS when reservation status changes
+- [ ] Send SMS when new documents are uploaded
+- [ ] Add SMS notification preferences to customer profile
+- [x] Create tRPC procedures for SMS operations
+- [ ] Add admin interface to view SMS notification history
+- [x] Handle Twilio error cases and fallback to email

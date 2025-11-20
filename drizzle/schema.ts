@@ -153,3 +153,41 @@ export const documents = mysqlTable("documents", {
 
 export type Document = typeof documents.$inferSelect;
 export type InsertDocument = typeof documents.$inferInsert;
+
+/**
+ * Email template settings table
+ * Stores customization preferences for automated email templates
+ */
+export const emailTemplateSettings = mysqlTable("emailTemplateSettings", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // Brand colors for email templates
+  primaryColor: varchar("primaryColor", { length: 7 }).default("#5B5FFF").notNull(), // Hex color
+  secondaryColor: varchar("secondaryColor", { length: 7 }).default("#00FF87").notNull(),
+  accentColor: varchar("accentColor", { length: 7 }).default("#FF6B9D").notNull(),
+  
+  // Logo configuration
+  logoUrl: text("logoUrl"),
+  
+  // Email content customization
+  companyName: varchar("companyName", { length: 255 }).default("Wholesale Shelf Corporations").notNull(),
+  supportEmail: varchar("supportEmail", { length: 320 }).default("support@wholesaleshelfcorporations.com").notNull(),
+  supportPhone: varchar("supportPhone", { length: 32 }).default("(555) 123-4567").notNull(),
+  
+  // Custom text for different email types
+  reservationSubject: varchar("reservationSubject", { length: 255 }).default("Your Corporation Reservation Confirmation").notNull(),
+  reservationGreeting: varchar("reservationGreeting", { length: 500 }).default("Thank you for reserving a corporation with us!").notNull(),
+  
+  analysisSubject: varchar("analysisSubject", { length: 255 }).default("Free Analysis Request Received").notNull(),
+  analysisGreeting: varchar("analysisGreeting", { length: 500 }).default("Thank you for your interest in our services!").notNull(),
+  
+  followUp24hSubject: varchar("followUp24hSubject", { length: 255 }).default("Following Up on Your Analysis Request").notNull(),
+  followUp48hSubject: varchar("followUp48hSubject", { length: 255 }).default("Final Reminder: Your Free Analysis Awaits").notNull(),
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type EmailTemplateSetting = typeof emailTemplateSettings.$inferSelect;
+export type InsertEmailTemplateSetting = typeof emailTemplateSettings.$inferInsert;
