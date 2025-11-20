@@ -22,9 +22,14 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { toast } from "sonner";
 
+import ReservationModal from "@/components/ReservationModal";
+
 export default function Inventory() {
   const [showInventory, setShowInventory] = useState(false);
   const [selectedState, setSelectedState] = useState<string>("all");
+  const [selectedAgeRange, setSelectedAgeRange] = useState<string>("all");
+  const [selectedCorporation, setSelectedCorporation] = useState<Corporation | null>(null);
+  const [reservationModalOpen, setReservationModalOpen] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -50,19 +55,42 @@ export default function Inventory() {
     toast.success("Access granted! Viewing available corporations.");
   };
 
+  const handleReserveClick = (corp: Corporation) => {
+    setSelectedCorporation(corp);
+    setReservationModalOpen(true);
+  };
+
   // Get unique states from inventory
   const states = useMemo(() => {
     const uniqueStates = Array.from(new Set(corporationInventory.map(corp => corp.state)));
     return uniqueStates.sort();
   }, []);
 
-  // Filter corporations by selected state
+  // Filter corporations by selected state and age range
   const filteredCorporations = useMemo(() => {
-    if (selectedState === "all") {
-      return corporationInventory;
+    let filtered = corporationInventory;
+    
+    // Filter by state
+    if (selectedState !== "all") {
+      filtered = filtered.filter(corp => corp.state === selectedState);
     }
-    return corporationInventory.filter(corp => corp.state === selectedState);
-  }, [selectedState]);
+    
+    // Filter by age range
+    if (selectedAgeRange !== "all") {
+      filtered = filtered.filter(corp => {
+        if (selectedAgeRange === "3-5") {
+          return corp.age >= 3 && corp.age < 5;
+        } else if (selectedAgeRange === "5-8") {
+          return corp.age >= 5 && corp.age < 8;
+        } else if (selectedAgeRange === "8+") {
+          return corp.age >= 8;
+        }
+        return true;
+      });
+    }
+    
+    return filtered;
+  }, [selectedState, selectedAgeRange]);
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('en-US', {
@@ -94,25 +122,43 @@ export default function Inventory() {
           {showInventory ? (
             <div className="space-y-8">
               {/* Filter Controls */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white rounded-xl p-6 border-2 border-gray-200 shadow-lg">
-                <div className="flex items-center gap-3">
-                  <label className="font-semibold text-sm text-gray-700">Filter by State:</label>
-                  <Select value={selectedState} onValueChange={setSelectedState}>
-                    <SelectTrigger className="w-[200px] border-2">
-                      <SelectValue placeholder="All States" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">All States</SelectItem>
-                      {states.map((state) => (
-                        <SelectItem key={state} value={state}>
-                          {state}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="text-gray-700 text-sm">
-                  Showing <span className="font-bold text-primary">{filteredCorporations.length}</span> corporation(s)
+              <div className="bg-white rounded-xl p-6 border-2 border-gray-200 shadow-lg">
+                <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 flex-1">
+                    <div className="flex items-center gap-3">
+                      <label className="font-semibold text-sm text-gray-700 whitespace-nowrap">Filter by State:</label>
+                      <Select value={selectedState} onValueChange={setSelectedState}>
+                        <SelectTrigger className="w-[180px] border-2">
+                          <SelectValue placeholder="All States" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All States</SelectItem>
+                          {states.map((state) => (
+                            <SelectItem key={state} value={state}>
+                              {state}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <label className="font-semibold text-sm text-gray-700 whitespace-nowrap">Age Range:</label>
+                      <Select value={selectedAgeRange} onValueChange={setSelectedAgeRange}>
+                        <SelectTrigger className="w-[180px] border-2">
+                          <SelectValue placeholder="All Ages" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Ages</SelectItem>
+                          <SelectItem value="3-5">3-5 years</SelectItem>
+                          <SelectItem value="5-8">5-8 years</SelectItem>
+                          <SelectItem value="8+">8+ years</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                  <div className="text-gray-700 text-sm">
+                    Showing <span className="font-bold text-primary">{filteredCorporations.length}</span> corporation(s)
+                  </div>
                 </div>
               </div>
 
@@ -151,6 +197,7 @@ export default function Inventory() {
                           <td className="px-6 py-4">
                             <Button
                               size="sm"
+                              onClick={() => handleReserveClick(corp)}
                               className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90"
                             >
                               Reserve Now
@@ -274,6 +321,13 @@ export default function Inventory() {
       </main>
 
       <Footer />
+      
+      {/* Reservation Modal */}
+      <ReservationModal
+        corporation={selectedCorporation}
+        open={reservationModalOpen}
+        onOpenChange={setReservationModalOpen}
+      />
     </div>
   );
 }

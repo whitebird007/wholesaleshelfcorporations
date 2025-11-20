@@ -109,5 +109,7 @@
 - [x] Show inventory section on landing page after Free Analysis form submission
 - [x] Design corporation table with relevant details (name, age, state, price, funding capacity, etc.)
 - [x] Add state dropdown filter to inventory pages
-- [ ] Add age range filtering functionality (future enhancement)
+- [x] Add age range filter dropdown to inventory pages (3-5 years, 5-8 years, 8+ years)
+- [x] Create reservation modal/form for Reserve Now buttons
+- [x] Connect Reserve buttons to open reservation modal with pre-filled corporation details
 - [ ] Add sorting functionality for inventory (future enhancement)

@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
-import { corporationInventory } from "@/data/inventory";
+import { corporationInventory, type Corporation } from "@/data/inventory";
 import { Button } from "@/components/ui/button";
+import ReservationModal from "@/components/ReservationModal";
 import {
   Select,
   SelectContent,
@@ -11,6 +12,14 @@ import {
 
 export default function InventorySection() {
   const [selectedState, setSelectedState] = useState<string>("all");
+  const [selectedAgeRange, setSelectedAgeRange] = useState<string>("all");
+  const [selectedCorporation, setSelectedCorporation] = useState<Corporation | null>(null);
+  const [reservationModalOpen, setReservationModalOpen] = useState(false);
+
+  const handleReserveClick = (corp: Corporation) => {
+    setSelectedCorporation(corp);
+    setReservationModalOpen(true);
+  };
 
   // Get unique states from inventory
   const states = useMemo(() => {
@@ -18,13 +27,31 @@ export default function InventorySection() {
     return uniqueStates.sort();
   }, []);
 
-  // Filter corporations by selected state
+  // Filter corporations by selected state and age range
   const filteredCorporations = useMemo(() => {
-    if (selectedState === "all") {
-      return corporationInventory;
+    let filtered = corporationInventory;
+    
+    // Filter by state
+    if (selectedState !== "all") {
+      filtered = filtered.filter(corp => corp.state === selectedState);
     }
-    return corporationInventory.filter(corp => corp.state === selectedState);
-  }, [selectedState]);
+    
+    // Filter by age range
+    if (selectedAgeRange !== "all") {
+      filtered = filtered.filter(corp => {
+        if (selectedAgeRange === "3-5") {
+          return corp.age >= 3 && corp.age < 5;
+        } else if (selectedAgeRange === "5-8") {
+          return corp.age >= 5 && corp.age < 8;
+        } else if (selectedAgeRange === "8+") {
+          return corp.age >= 8;
+        }
+        return true;
+      });
+    }
+    
+    return filtered;
+  }, [selectedState, selectedAgeRange]);
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('en-US', {
@@ -51,25 +78,43 @@ export default function InventorySection() {
         </div>
 
         {/* Filter Controls */}
-        <div className="mb-8 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-          <div className="flex items-center gap-3">
-            <label className="text-white font-semibold text-sm">Filter by State:</label>
-            <Select value={selectedState} onValueChange={setSelectedState}>
-              <SelectTrigger className="w-[200px] bg-white border-2 border-gray-200">
-                <SelectValue placeholder="All States" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All States</SelectItem>
-                {states.map((state) => (
-                  <SelectItem key={state} value={state}>
-                    {state}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="text-white text-sm">
-            Showing <span className="font-bold text-[oklch(0.75_0.20_160)]">{filteredCorporations.length}</span> corporation(s)
+        <div className="mb-8 bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 flex-1">
+              <div className="flex items-center gap-3">
+                <label className="text-white font-semibold text-sm whitespace-nowrap">Filter by State:</label>
+                <Select value={selectedState} onValueChange={setSelectedState}>
+                  <SelectTrigger className="w-[180px] bg-white border-2 border-gray-200">
+                    <SelectValue placeholder="All States" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All States</SelectItem>
+                    {states.map((state) => (
+                      <SelectItem key={state} value={state}>
+                        {state}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="flex items-center gap-3">
+                <label className="text-white font-semibold text-sm whitespace-nowrap">Age Range:</label>
+                <Select value={selectedAgeRange} onValueChange={setSelectedAgeRange}>
+                  <SelectTrigger className="w-[180px] bg-white border-2 border-gray-200">
+                    <SelectValue placeholder="All Ages" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Ages</SelectItem>
+                    <SelectItem value="3-5">3-5 years</SelectItem>
+                    <SelectItem value="5-8">5-8 years</SelectItem>
+                    <SelectItem value="8+">8+ years</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+            <div className="text-white text-sm">
+              Showing <span className="font-bold text-[oklch(0.75_0.20_160)]">{filteredCorporations.length}</span> corporation(s)
+            </div>
           </div>
         </div>
 
@@ -108,6 +153,7 @@ export default function InventorySection() {
                     <td className="px-4 md:px-6 py-4">
                       <Button
                         size="sm"
+                        onClick={() => handleReserveClick(corp)}
                         className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 text-xs"
                       >
                         Reserve
@@ -130,6 +176,13 @@ export default function InventorySection() {
           </p>
         </div>
       </div>
+
+      {/* Reservation Modal */}
+      <ReservationModal
+        corporation={selectedCorporation}
+        open={reservationModalOpen}
+        onOpenChange={setReservationModalOpen}
+      />
     </section>
   );
 }
