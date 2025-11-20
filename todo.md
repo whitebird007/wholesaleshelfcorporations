@@ -597,3 +597,6 @@
 - [x] Add campaign route to App.tsx
 - [x] Add navigation link to admin dashboard
 - [ ] Add discount code validation to reservation form (future enhancement)
+
+## Bug Fixes
+- [x] Fix nested anchor tag error in AdminLayout component (removed nested <a> tags from Link components)
