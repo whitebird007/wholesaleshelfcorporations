@@ -101,3 +101,4 @@
 - [x] Add ParticlesBackground component to Hero section
 - [x] Add ParticlesBackground component to Header section (skipped per user preference - keeping header clean)
 - [x] Add trust badges/icons below review platforms to fill empty space
+- [x] Move trust badges from Hero section to Free Analysis Form section below customer review box
