@@ -89,3 +89,5 @@
 - [x] Create clean, professional trust badges (similar to reference image)
 - [x] Redesign trust badges section with better background and cleaner layout
 - [x] Add professional heading section for Free Analysis form with modern typography and attractive background
+- [x] Remove "Limited Time Offer" badge from Free Analysis form heading
+- [x] Reduce empty space in form section by decreasing padding

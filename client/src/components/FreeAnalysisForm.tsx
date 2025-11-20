@@ -40,7 +40,7 @@ export default function FreeAnalysisForm() {
   };
 
   return (
-    <section className="relative py-20 md:py-28 overflow-hidden">
+    <section className="relative py-12 md:py-16 overflow-hidden">
       {/* Background with gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50"></div>
       
@@ -50,12 +50,7 @@ export default function FreeAnalysisForm() {
 
       <div className="container relative z-10">
         {/* Heading Section */}
-        <div className="text-center mb-16 max-w-4xl mx-auto">
-          <div className="inline-block mb-6">
-            <span className="px-5 py-2.5 bg-gradient-to-r from-primary/15 to-purple-500/15 rounded-full text-sm font-bold text-primary border-2 border-primary/30 shadow-sm">
-              🎁 Limited Time Offer
-            </span>
-          </div>
+        <div className="text-center mb-12 max-w-4xl mx-auto">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-black mb-6 leading-tight">
             Get Your{" "}
             <span className="bg-gradient-to-r from-primary via-purple-600 to-pink-600 bg-clip-text text-transparent">
