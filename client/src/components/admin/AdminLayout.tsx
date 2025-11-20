@@ -9,7 +9,8 @@ import {
   User,
   LogOut,
   Menu,
-  Bell
+  Bell,
+  ArrowLeft
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { APP_TITLE } from "@/const";
@@ -58,7 +59,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
+    <div className="min-h-screen bg-gray-50">
       {/* Sidebar */}
       <aside
         className={`fixed top-0 left-0 z-40 h-screen transition-transform ${
@@ -70,11 +71,11 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
           <div className="p-6 border-b-2 border-gray-200">
             <Link href="/admin">
               <a className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary via-purple-600 to-pink-600 flex items-center justify-center shadow-lg">
+                <div className="w-10 h-10 rounded-lg bg-gray-900 flex items-center justify-center">
                   <LayoutDashboard className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h1 className="font-bold text-lg bg-gradient-to-r from-primary via-purple-600 to-pink-600 bg-clip-text text-transparent">
+                  <h1 className="font-bold text-lg text-gray-900">
                     {APP_TITLE}
                   </h1>
                   <p className="text-xs text-gray-500">Admin Panel</p>
@@ -92,10 +93,10 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
               return (
                 <Link key={item.name} href={item.href}>
                   <a
-                    className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all ${
+                    className={`flex items-center gap-3 px-4 py-3 rounded-lg font-medium transition-all ${
                       isActive
-                        ? "bg-gradient-to-r from-primary/10 to-purple-600/10 text-primary border-2 border-primary/20 shadow-md"
-                        : "text-gray-600 hover:bg-gray-100 hover:text-gray-900 border-2 border-transparent"
+                        ? "bg-gray-900 text-white"
+                        : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
                     }`}
                   >
                     <Icon className="w-5 h-5" />
@@ -142,6 +143,16 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
               <Menu className="w-5 h-5" />
             </Button>
           </div>
+          
+          {/* Back to Dashboard Button */}
+          {location !== "/admin" && (
+            <Link href="/admin">
+              <Button variant="ghost" className="gap-2 text-gray-600 hover:text-gray-900">
+                <ArrowLeft className="w-4 h-4" />
+                Back to Dashboard
+              </Button>
+            </Link>
+          )}
           
           <div className="flex-1" />
           
