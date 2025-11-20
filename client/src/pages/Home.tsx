@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import TrustBadges from "@/components/TrustBadges";
+import FreeAnalysisForm from "@/components/FreeAnalysisForm";
 import Benefits from "@/components/Benefits";
 import Services from "@/components/Services";
 import FreeFeatures from "@/components/FreeFeatures";
@@ -17,6 +18,7 @@ export default function Home() {
       <main>
         <Hero />
         <TrustBadges />
+        <FreeAnalysisForm />
         <Benefits />
         <Services />
         <FreeFeatures />
