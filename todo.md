@@ -70,3 +70,4 @@
 - [x] Add sleek dark blue top bar above header with contact information
 - [x] Reduce white space in header (above/below) while keeping logo size the same
 - [x] Increase logo size slightly and reduce header vertical padding to eliminate empty space
+- [x] Redesign Hero section with two-column layout (content left, video iframe right)
