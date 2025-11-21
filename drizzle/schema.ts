@@ -388,6 +388,11 @@ export const strategyCallAppointments = mysqlTable("strategyCallAppointments", {
   // Assigned sales rep
   assignedSalesRepId: int("assignedSalesRepId"),
   
+  // Reschedule and cancel tokens
+  rescheduleToken: varchar("rescheduleToken", { length: 255 }).unique(),
+  cancelToken: varchar("cancelToken", { length: 255 }).unique(),
+  tokenExpiresAt: timestamp("tokenExpiresAt"),
+  
   // Timestamps
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),

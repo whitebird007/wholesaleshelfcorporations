@@ -350,6 +350,10 @@ export const appRouter = router({
           }
         }
         
+        // Generate tokens for reschedule/cancel links
+        const { generateAppointmentTokens } = await import('./_core/tokenUtils');
+        const tokens = generateAppointmentTokens();
+        
         // Insert appointment
         const [appointment] = await db.insert(strategyCallAppointments).values({
           customerName: input.customerName,
@@ -364,6 +368,9 @@ export const appRouter = router({
           timezone: 'America/New_York',
           reminderSent: 0,
           bookingSource: input.bookingSource || null,
+          rescheduleToken: tokens.rescheduleToken,
+          cancelToken: tokens.cancelToken,
+          tokenExpiresAt: tokens.tokenExpiresAt,
         });
         
         // Send confirmation email
@@ -609,6 +616,99 @@ export const appRouter = router({
           });
         } catch (error) {
           console.error('Failed to send reschedule confirmation email:', error);
+        }
+        
+        return { success: true };
+      }),
+
+    // Reschedule appointment using token (no auth required)
+    rescheduleAppointmentByToken: publicProcedure
+      .input(z.object({
+        token: z.string(),
+        newDate: z.string(),
+      }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        // Find appointment by reschedule token
+        const [appointment] = await db
+          .select()
+          .from(strategyCallAppointments)
+          .where(eq(strategyCallAppointments.rescheduleToken, input.token));
+        
+        if (!appointment) {
+          throw new Error('Invalid or expired reschedule link');
+        }
+        
+        // Check if token has expired
+        const { isTokenExpired } = await import('./_core/tokenUtils');
+        if (isTokenExpired(appointment.tokenExpiresAt)) {
+          throw new Error('Reschedule link has expired');
+        }
+        
+        // Update appointment
+        await db.update(strategyCallAppointments)
+          .set({
+            appointmentDate: input.newDate,
+            updatedAt: new Date(),
+          })
+          .where(eq(strategyCallAppointments.id, appointment.id));
+        
+        // Send confirmation email
+        try {
+          await sendEmail({
+            to: appointment.customerEmail,
+            subject: 'Appointment Rescheduled - Wholesale Shelf Corporations',
+            html: `Your appointment has been rescheduled to ${new Date(input.newDate).toLocaleDateString()}.`,
+          });
+        } catch (error) {
+          console.error('Failed to send reschedule confirmation:', error);
+        }
+        
+        return { success: true };
+      }),
+
+    // Cancel appointment using token (no auth required)
+    cancelAppointmentByToken: publicProcedure
+      .input(z.object({ token: z.string() }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        // Find appointment by cancel token
+        const [appointment] = await db
+          .select()
+          .from(strategyCallAppointments)
+          .where(eq(strategyCallAppointments.cancelToken, input.token));
+        
+        if (!appointment) {
+          throw new Error('Invalid or expired cancel link');
+        }
+        
+        // Check if token has expired
+        const { isTokenExpired } = await import('./_core/tokenUtils');
+        if (isTokenExpired(appointment.tokenExpiresAt)) {
+          throw new Error('Cancel link has expired');
+        }
+        
+        // Cancel appointment
+        await db.update(strategyCallAppointments)
+          .set({
+            status: 'cancelled',
+            updatedAt: new Date(),
+          })
+          .where(eq(strategyCallAppointments.id, appointment.id));
+        
+        // Send cancellation confirmation
+        try {
+          await sendEmail({
+            to: appointment.customerEmail,
+            subject: 'Appointment Cancelled - Wholesale Shelf Corporations',
+            html: `Your appointment scheduled for ${new Date(appointment.appointmentDate).toLocaleDateString()} has been cancelled.`,
+          });
+        } catch (error) {
+          console.error('Failed to send cancellation confirmation:', error);
         }
         
         return { success: true };

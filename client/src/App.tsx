@@ -28,6 +28,8 @@ import AdminFollowUps from "@/pages/admin/FollowUps";
 import AdminLeaderboard from "@/pages/admin/Leaderboard";
 import AdminLoyalty from "@/pages/admin/Loyalty";
 import CustomerSettings from "@/pages/CustomerSettings";
+import RescheduleAppointment from "@/pages/RescheduleAppointment";
+import CancelAppointment from "@/pages/CancelAppointment";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
@@ -47,6 +49,8 @@ function Router() {
       <Route path={"/"} component={Home} />
        <Route path={"confirmation/:id"} component={Confirmation} />
       <Route path={"book/:repSlug"} component={BookWithRep} />
+      <Route path={"reschedule/:token"} component={RescheduleAppointment} />
+      <Route path={"cancel/:token"} component={CancelAppointment} />
       <Route path={"/inventory"} component={Inventory} />
       <Route path={"/settings"} component={CustomerSettings} />
       <Route path={"/admin"} component={AdminDashboard} />     <Route path="/portal/reservations" component={CustomerReservations} />

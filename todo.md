@@ -680,3 +680,40 @@
 - [x] Email includes customer details and appointment information
 - [x] Implemented error handling for email failures
 - [x] Sales rep receives notification with action buttons
+
+
+## Phase 5: Reschedule/Cancel Token Pages (Complete)
+- [x] Add rescheduleToken and cancelToken columns to strategyCallAppointments table
+- [x] Add tokenExpiresAt column for token expiration (48 hours)
+- [x] Create generateSecureToken utility function in tokenUtils.ts
+- [x] Create rescheduleAppointmentByToken tRPC procedure
+- [x] Create cancelAppointmentByToken tRPC procedure
+- [x] Create /reschedule/:token page component (RescheduleAppointment.tsx)
+- [x] Create /cancel/:token page component (CancelAppointment.tsx)
+- [x] Add token verification and expiration checking
+- [x] Generate tokens during appointment booking
+- [x] Comprehensive test suite (10 tests, all passing)
+
+## Phase 6: Rep Dashboard with Assigned Appointments (Not Started)
+- [ ] Create /admin/rep-dashboard route for sales rep view
+- [ ] Build appointment list showing assigned appointments
+- [ ] Display customer details (name, email, phone, company)
+- [ ] Show appointment date/time and Google Meet link
+- [ ] Add real-time updates via SSE notifications
+- [ ] Create appointment status indicators (upcoming, completed, cancelled)
+- [ ] Add reschedule/cancel buttons in dashboard
+- [ ] Display customer notes and call objectives
+- [ ] Add search and filter by date range
+- [ ] Show rep performance metrics (upcoming, completed, conversion rate)
+
+## Phase 7: Booking Link Analytics Dashboard (Not Started)
+- [ ] Create analytics table to track booking link clicks and conversions
+- [ ] Add /admin/booking-analytics route
+- [ ] Create tRPC procedure to get analytics by rep
+- [ ] Build analytics dashboard with charts
+- [ ] Display click-through rates per rep booking link
+- [ ] Show conversion rates (clicks to bookings)
+- [ ] Display total bookings per rep booking link
+- [ ] Add date range filtering for analytics
+- [ ] Show revenue impact per booking link
+- [ ] Create export functionality for analytics reports
