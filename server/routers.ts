@@ -1866,11 +1866,17 @@ export const appRouter = router({
         const db = await getDb();
         if (!db) throw new Error('Database not available');
         
-        const appointments = await db
+        const results = await db
           .select()
           .from(strategyCallAppointments)
+          .leftJoin(salesReps, eq(strategyCallAppointments.assignedSalesRepId, salesReps.id))
           .where(eq(strategyCallAppointments.assignedSalesRepId, input.repId))
           .orderBy(strategyCallAppointments.appointmentDate);
+        
+        const appointments = results.map(r => ({
+          ...r.strategyCallAppointments,
+          salesRepName: r.salesReps?.name || 'Unknown',
+        }));
         
         return appointments;
       }),

@@ -767,5 +767,6 @@
 
 ## Bug Fixes (Current)
 - [x] Fix missing admin.getBookingAnalytics tRPC procedure (implemented)
-- [ ] Fix nested anchor tag error in RepDashboard or BookingAnalytics
-- [ ] Fix database query error for strategyCallAppointments (missing salesRepName)
+- [x] Add salesRepName to appointment query with leftJoin (implemented)
+- [x] Add click tracking middleware to /book/:slug route (implemented)
+- [ ] Fix nested anchor tag error in RepDashboard or BookingAnalytics (pending)

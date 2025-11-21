@@ -17,10 +17,24 @@ export default function BookWithRep() {
       const rep = allReps.find((r: any) => r.slug === params.repSlug);
       setSalesRep(rep || null);
       setLoading(false);
+      
+      if (rep) {
+        fetch('/api/track-booking-click', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            repId: rep.id,
+            repSlug: params.repSlug,
+            referrerUrl: document.referrer,
+            userAgent: navigator.userAgent,
+          }),
+        }).catch(err => console.error('Failed to track click:', err));
+      }
     } else if (allReps) {
       setLoading(false);
     }
   }, [allReps, params]);
+
 
   if (loading) {
     return (
