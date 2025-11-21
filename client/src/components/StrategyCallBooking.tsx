@@ -69,7 +69,7 @@ export default function StrategyCallBooking({ preSelectedRepId, bookingSource }:
       companyName: formData.companyName || null,
       appointmentDate: appointmentDateTime,
       customerNotes: formData.customerNotes || null,
-      preferredSalesRepId: (formData.preferredSalesRepId && formData.preferredSalesRepId !== 'auto') ? parseInt(formData.preferredSalesRepId) : null,
+      preferredSalesRepId: null, // Always auto-assign based on weighted round-robin percentages
       bookingSource: bookingSource || undefined,
     });
   };
@@ -236,35 +236,7 @@ export default function StrategyCallBooking({ preSelectedRepId, bookingSource }:
               </div>
             </div>
 
-            {salesReps && salesReps.length > 0 && (
-              <div className="space-y-2">
-                <Label htmlFor="preferredSalesRep" className="flex items-center gap-2">
-                  <User className="w-4 h-4" />
-                  Preferred Sales Representative (Optional)
-                </Label>
-                <Select
-                  value={formData.preferredSalesRepId}
-                  onValueChange={(value) => setFormData({ ...formData, preferredSalesRepId: value })}
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder="Auto-assign (recommended)" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="auto">Auto-assign (recommended)</SelectItem>
-                    {salesReps
-                      .filter((rep: any) => rep.status === 'active')
-                      .map((rep: any) => (
-                        <SelectItem key={rep.id} value={rep.id.toString()}>
-                          {rep.name}
-                        </SelectItem>
-                      ))}
-                  </SelectContent>
-                </Select>
-                <p className="text-xs text-muted-foreground">
-                  Leave as auto-assign for the next available representative
-                </p>
-              </div>
-            )}
+            {/* Sales rep auto-assigned based on weighted round-robin percentages set in admin panel */}
 
             <div className="space-y-2">
               <Label htmlFor="customerNotes">What would you like to discuss? (Optional)</Label>

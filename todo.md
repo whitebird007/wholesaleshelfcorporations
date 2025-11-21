@@ -648,6 +648,8 @@
 - [x] Display round-robin assignment message when no rep selected (already working)
 - [x] Add weighted round-robin with percentage-based lead distribution (implemented in bookStrategyCall)
 - [x] Create admin interface to set lead allocation percentages per sales rep (Phase 1 - Lead % column with modal)
+- [x] Remove sales rep selection dropdown and always auto-assign based on weighted round-robin (Phase 1 complete)
+- [x] Show assigned sales rep on confirmation page (already implemented)
 - [ ] Integrate availability calendar to show only available time slots in booking form (Phase 2)
 - [ ] Implement double-booking prevention (check existing appointments before booking) (Phase 2)
 - [ ] Create custom booking links for each sales rep (/book/:salesRepSlug) (Phase 3)
