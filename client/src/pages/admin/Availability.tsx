@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import AdminLayout from "@/components/admin/AdminLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -125,6 +126,7 @@ export default function Availability() {
   }
 
   return (
+    <AdminLayout>
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-8">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Header */}
@@ -343,5 +345,6 @@ export default function Availability() {
         </DialogContent>
       </Dialog>
     </div>
+    </AdminLayout>
   );
 }

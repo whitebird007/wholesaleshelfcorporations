@@ -1,4 +1,5 @@
 import { useState } from "react";
+import AdminLayout from "@/components/admin/AdminLayout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -79,6 +80,7 @@ export default function FollowUps() {
   };
 
   return (
+    <AdminLayout>
     <div className="min-h-screen bg-background p-6">
       <div className="container max-w-7xl">
         {/* Header */}
@@ -283,5 +285,6 @@ export default function FollowUps() {
         </Card>
       </div>
     </div>
+    </AdminLayout>
   );
 }

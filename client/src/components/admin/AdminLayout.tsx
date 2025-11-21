@@ -9,7 +9,15 @@ import {
   User,
   LogOut,
   Menu,
-  Bell
+  Bell,
+  ArrowLeft,
+  Zap,
+  Users,
+  Calendar,
+  ClipboardList,
+  UserCheck,
+  Send,
+  BarChart3
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { APP_TITLE } from "@/const";
@@ -143,7 +151,69 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
             </Button>
           </div>
           
+          {/* Back Button */}
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => window.history.back()}
+            className="gap-2"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span className="hidden sm:inline">Back</span>
+          </Button>
+          
           <div className="flex-1" />
+          
+          {/* Quick Actions Dropdown */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" className="gap-2 border-2">
+                <Zap className="w-4 h-4" />
+                <span className="hidden md:inline">Quick Actions</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem asChild>
+                <Link href="/admin/team" className="flex items-center gap-2 cursor-pointer">
+                  <Users className="w-4 h-4" />
+                  Team
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="/admin/availability" className="flex items-center gap-2 cursor-pointer">
+                  <Calendar className="w-4 h-4" />
+                  Availability
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="/admin/appointments" className="flex items-center gap-2 cursor-pointer">
+                  <ClipboardList className="w-4 h-4" />
+                  Appointments
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="/admin/follow-ups" className="flex items-center gap-2 cursor-pointer">
+                  <UserCheck className="w-4 h-4" />
+                  Follow-ups
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="/admin/campaigns" className="flex items-center gap-2 cursor-pointer">
+                  <Send className="w-4 h-4" />
+                  SMS Campaigns
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem asChild>
+                <Link href="/admin/reports" className="flex items-center gap-2 cursor-pointer font-semibold">
+                  <BarChart3 className="w-4 h-4" />
+                  View Reports
+                </Link>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
           
           {/* Notification Bell */}
           <DropdownMenu>

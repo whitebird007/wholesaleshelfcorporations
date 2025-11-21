@@ -42,6 +42,7 @@ export default function Loyalty() {
   } : null;
 
   return (
+    <AdminLayout>
     <div className="container py-8">
       <div className="mb-8 flex justify-between items-center">
         <div>
@@ -187,5 +188,6 @@ export default function Loyalty() {
         </Card>
       </div>
     </div>
+    </AdminLayout>
   );
 }

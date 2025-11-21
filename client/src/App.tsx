@@ -38,6 +38,7 @@ import Commissions from "@/pages/admin/Commissions";
 import Surveys from "@/pages/admin/Surveys";
 import Survey from "@/pages/Survey";
 import Retention from "@/pages/admin/Retention";
+import AdminAnalytics from "@/pages/admin/Analytics";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -72,6 +73,7 @@ function Router() {
       <Route path={"admin/leaderboard"} component={AdminLeaderboard} />
       <Route path={"admin/loyalty"} component={AdminLoyalty} />
       <Route path={"admin/retention"} component={Retention} />
+      <Route path={"admin/analytics"} component={AdminAnalytics} />
       <Route path={"survey/:token"} component={Survey} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}

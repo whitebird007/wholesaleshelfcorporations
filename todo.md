@@ -606,3 +606,29 @@
 - [ ] Check all other admin pages for AdminLayout usage
 - [ ] Ensure sidebar navigation appears on all admin pages
 - [ ] Ensure Back to Dashboard button appears on all admin sub-pages
+
+
+## Issue 1: Missing Navigation Menu on Admin Pages
+- [x] Add AdminLayout to /admin/availability
+- [x] Add AdminLayout to /admin/follow-ups
+- [x] Add AdminLayout to /admin/commissions
+- [x] Add AdminLayout to /admin/surveys
+- [x] Add AdminLayout to /admin/leaderboard
+- [x] Add AdminLayout to /admin/loyalty
+- [x] Add AdminLayout to /admin/retention
+- [x] Add AdminLayout to /admin/settings/google
+- [x] Add back button to AdminLayout that goes to previous page
+
+## Issue 2: Top Bar Alignment and Dashboard Buttons
+- [x] Fix top bar width to be full width
+- [x] Fix notification bell button alignment
+- [x] Move dashboard action buttons to top bar (as Quick Actions dropdown)
+
+## Issue 3: Sales Team Booking Links
+- [x] Add booking link generation for each sales rep
+- [x] Display booking links in Team page
+- [x] Add copy-to-clipboard functionality for booking links
+## Issue 4: Broken Analytics Page
+- [x] Investigate /admin/analytics page error (page didn't exist)
+- [x] Fix analytics page rendering issue (created new page)
+- [x] Add analytics charts and statisticsyout

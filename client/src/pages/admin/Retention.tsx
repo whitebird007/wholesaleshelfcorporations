@@ -40,6 +40,7 @@ export default function Retention() {
   };
 
   return (
+    <AdminLayout>
     <div className="p-6 space-y-6">
       <div className="flex justify-between items-center">
         <div>
@@ -226,5 +227,6 @@ export default function Retention() {
         </CardContent>
       </Card>
     </div>
+    </AdminLayout>
   );
 }

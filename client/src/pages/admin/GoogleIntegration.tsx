@@ -102,6 +102,7 @@ export default function GoogleIntegration() {
   }
 
   return (
+    <AdminLayout>
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-8">
       <div className="max-w-4xl mx-auto space-y-6">
         <div>
@@ -273,5 +274,6 @@ export default function GoogleIntegration() {
         )}
       </div>
     </div>
+    </AdminLayout>
   );
 }

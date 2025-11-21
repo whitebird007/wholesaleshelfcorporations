@@ -1,4 +1,5 @@
 import { useState } from "react";
+import AdminLayout from "@/components/admin/AdminLayout";
 import { trpc } from "@/lib/trpc";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -51,6 +52,7 @@ export default function Leaderboard() {
   };
 
   return (
+    <AdminLayout>
     <div className="container py-8">
       <div className="mb-8">
         <h1 className="text-3xl font-bold mb-2">Sales Rep Leaderboard</h1>
@@ -142,5 +144,6 @@ export default function Leaderboard() {
         </div>
       )}
     </div>
+    </AdminLayout>
   );
 }

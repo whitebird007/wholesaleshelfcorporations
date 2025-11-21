@@ -23,7 +23,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 import { trpc } from '@/lib/trpc';
-import { Loader2, UserPlus, Edit, Trash2, TrendingUp, CheckCircle2, Trophy, Medal, Award } from 'lucide-react';
+import { Loader2, UserPlus, Edit, Trash2, TrendingUp, CheckCircle2, Trophy, Medal, Award, Copy, Link2, Check } from 'lucide-react';
 import { useAdminGuard } from '@/hooks/useAdminGuard';
 
 export default function Team() {
@@ -32,11 +32,20 @@ export default function Team() {
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [editingRep, setEditingRep] = useState<any>(null);
+  const [copiedId, setCopiedId] = useState<number | null>(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
   });
+
+  const copyBookingLink = (repId: number, repName: string) => {
+    const bookingLink = `${window.location.origin}/book?rep=${repId}`;
+    navigator.clipboard.writeText(bookingLink);
+    setCopiedId(repId);
+    toast.success(`Booking link for ${repName} copied!`);
+    setTimeout(() => setCopiedId(null), 2000);
+  };
 
   const { data: salesReps, isLoading, refetch } = trpc.admin.getSalesReps.useQuery();
   const addSalesRep = trpc.admin.addSalesRep.useMutation();
@@ -290,6 +299,7 @@ export default function Team() {
                     <TableHead>Appointments</TableHead>
                     <TableHead>Completed</TableHead>
                     <TableHead>Conversion</TableHead>
+                    <TableHead>Booking Link</TableHead>
                     <TableHead>Actions</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -323,6 +333,26 @@ export default function Team() {
                           <TrendingUp className="w-4 h-4" />
                           {rep.conversionRate || 0}%
                         </div>
+                      </TableCell>
+                      <TableCell>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => copyBookingLink(rep.id, rep.name)}
+                          className="gap-2"
+                        >
+                          {copiedId === rep.id ? (
+                            <>
+                              <Check className="w-4 h-4 text-green-600" />
+                              <span className="text-green-600">Copied!</span>
+                            </>
+                          ) : (
+                            <>
+                              <Link2 className="w-4 h-4" />
+                              <span className="hidden lg:inline">Copy Link</span>
+                            </>
+                          )}
+                        </Button>
                       </TableCell>
                       <TableCell>
                         <div className="flex items-center gap-2">
