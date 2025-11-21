@@ -763,3 +763,9 @@
 - [ ] Test email rendering with token links
 - [ ] Verify token links work from email clients
 - [ ] Test reschedule/cancel flow from email
+
+
+## Bug Fixes (Current)
+- [x] Fix missing admin.getBookingAnalytics tRPC procedure (implemented)
+- [ ] Fix nested anchor tag error in RepDashboard or BookingAnalytics
+- [ ] Fix database query error for strategyCallAppointments (missing salesRepName)

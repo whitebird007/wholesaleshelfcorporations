@@ -1874,6 +1874,76 @@ export const appRouter = router({
         
         return appointments;
       }),
+
+    // Get booking analytics for all sales reps
+    getBookingAnalytics: adminProcedure
+      .input(z.object({ dateRange: z.number().default(30) }))
+      .query(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        // Get all active sales reps
+        const reps = await db
+          .select()
+          .from(salesReps)
+          .where(eq(salesReps.status, 'active'));
+        
+        // Calculate date range
+        const now = new Date();
+        const startDate = new Date(now.getTime() - input.dateRange * 24 * 60 * 60 * 1000);
+        
+        // Get analytics for each rep
+        const analytics = await Promise.all(
+          reps.map(async (rep) => {
+            // Count clicks on booking link
+            const clicks = await db
+              .select({ count: sql`COUNT(*)` })
+              .from(bookingLinkClicks)
+              .where(
+                and(
+                  eq(bookingLinkClicks.salesRepId, rep.id),
+                  gte(bookingLinkClicks.clickedAt, startDate)
+                )
+              );
+            
+            const totalClicks = (clicks[0]?.count as number) || 0;
+            
+            // Count conversions (appointments booked)
+            const conversions = await db
+              .select({ count: sql`COUNT(*)` })
+              .from(strategyCallAppointments)
+              .where(
+                and(
+                  eq(strategyCallAppointments.assignedSalesRepId, rep.id),
+                  gte(strategyCallAppointments.createdAt, startDate)
+                )
+              );
+            
+            const totalConversions = (conversions[0]?.count as number) || 0;
+            
+            // Calculate rates
+            const clickThroughRate = totalClicks > 0 ? (totalConversions / totalClicks) * 100 : 0;
+            const conversionRate = totalClicks > 0 ? (totalConversions / totalClicks) * 100 : 0;
+            
+            // Estimate revenue (assuming $500 per appointment)
+            const estimatedRevenue = totalConversions * 500;
+            
+            return {
+              repId: rep.id,
+              repName: rep.name,
+              repSlug: rep.slug || rep.name.toLowerCase().replace(/\s+/g, '-'),
+              totalClicks,
+              conversions: totalConversions,
+              clickThroughRate,
+              conversionRate,
+              estimatedRevenue,
+            };
+          })
+        );
+        
+        // Sort by conversion rate descending
+        return analytics.sort((a, b) => b.conversionRate - a.conversionRate);
+      }),
   }),
 
   // Public Survey Routes
