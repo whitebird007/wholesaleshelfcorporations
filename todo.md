@@ -694,6 +694,13 @@
 - [x] Generate tokens during appointment booking
 - [x] Comprehensive test suite (10 tests, all passing)
 
+## Bug Fixes & Improvements
+- [x] Fixed lead allocation percentage calculation to ensure total = 100% across all reps
+- [x] Added smart validation to prevent exceeding 100% total
+- [x] Added visual progress bar showing allocation usage
+- [x] Display remaining percentage available for each rep
+- [x] Real-time feedback as percentages are adjusted
+
 ## Phase 6: Rep Dashboard with Assigned Appointments (Not Started)
 - [ ] Create /admin/rep-dashboard route for sales rep view
 - [ ] Build appointment list showing assigned appointments

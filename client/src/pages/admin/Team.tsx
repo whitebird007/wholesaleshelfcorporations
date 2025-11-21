@@ -42,6 +42,31 @@ export default function Team() {
     phone: '',
   });
 
+  // Calculate total lead allocation percentage across all reps
+  const calculateTotalLeadAllocation = () => {
+    if (!salesReps) return 0;
+    return salesReps.reduce((total, rep) => total + (rep.leadAllocationPercentage || 0), 0);
+  };
+  
+  // Calculate remaining percentage available for current rep
+  const calculateRemainingPercentage = () => {
+    if (!leadAllocationRep) return 100;
+    const totalWithoutCurrent = (salesReps || []).reduce((total, rep) => {
+      if (rep.id === leadAllocationRep.id) return total;
+      return total + (rep.leadAllocationPercentage || 0);
+    }, 0);
+    return 100 - totalWithoutCurrent;
+  };
+  
+  // Calculate new total if this rep's percentage is updated
+  const calculateNewTotal = () => {
+    const totalWithoutCurrent = (salesReps || []).reduce((total, rep) => {
+      if (rep.id === leadAllocationRep?.id) return total;
+      return total + (rep.leadAllocationPercentage || 0);
+    }, 0);
+    return totalWithoutCurrent + leadAllocationPercentage;
+  };
+
   const copyBookingLink = (repId: number, repName: string) => {
     const bookingLink = `${window.location.origin}/book?rep=${repId}`;
     navigator.clipboard.writeText(bookingLink);
@@ -546,20 +571,38 @@ export default function Team() {
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="lead-percentage">Lead Allocation Percentage (0-100%)</Label>
+              <Label htmlFor="lead-percentage">Lead Allocation Percentage</Label>
               <div className="flex gap-2">
                 <Input
                   id="lead-percentage"
                   type="number"
                   min="0"
-                  max="100"
+                  max={calculateRemainingPercentage()}
                   value={leadAllocationPercentage}
-                  onChange={(e) => setLeadAllocationPercentage(Math.max(0, Math.min(100, parseInt(e.target.value) || 0)))}
+                  onChange={(e) => setLeadAllocationPercentage(Math.max(0, Math.min(calculateRemainingPercentage(), parseInt(e.target.value) || 0)))}
                 />
                 <span className="flex items-center text-slate-600">%</span>
               </div>
+              <div className="mt-3 p-3 bg-slate-50 rounded-lg space-y-2">
+                <div className="flex justify-between text-sm">
+                  <span className="text-slate-600">Total Allocated:</span>
+                  <span className="font-semibold">{calculateNewTotal()}%</span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span className="text-slate-600">Remaining Available:</span>
+                  <span className="font-semibold text-blue-600">{calculateRemainingPercentage() - leadAllocationPercentage}%</span>
+                </div>
+                <div className="w-full bg-slate-200 rounded-full h-2 mt-2">
+                  <div
+                    className="bg-blue-500 h-2 rounded-full transition-all"
+                    style={{
+                      width: `${(calculateNewTotal() / 100) * 100}%`
+                    }}
+                  />
+                </div>
+              </div>
               <p className="text-xs text-slate-500 mt-2">
-                Set to 0 for equal distribution among all active reps
+                Percentages across all reps must total 100%. Set to 0 for equal distribution among remaining reps.
               </p>
             </div>
           </div>
