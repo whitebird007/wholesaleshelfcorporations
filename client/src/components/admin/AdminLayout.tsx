@@ -138,7 +138,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
       </aside>
 
       {/* Top Header Bar */}
-      <div className="lg:ml-64 fixed top-0 right-0 left-0 lg:left-64 z-30 bg-white border-b-2 border-gray-200 shadow-sm">
+      <div className="fixed top-0 right-0 left-0 z-30 bg-white border-b-2 border-gray-200 shadow-sm">
         <div className="flex items-center justify-between px-6 py-3">
           <div className="lg:hidden">
             <Button
