@@ -15,7 +15,7 @@ import { scheduleSmsCampaigns, getCampaignStats, processPendingSmsCampaigns } fr
 import { scheduleAppointmentReminders } from './_core/appointmentReminders';
 import { scheduleFollowUpWorkflows } from './_core/followUpWorkflows';
 import { createGoogleCalendarEvent, generateGoogleMeetLink, getGoogleAuthUrl, exchangeGoogleAuthCode } from "./_core/googleIntegration";
-import { eq } from "drizzle-orm";
+import { eq, and, gte, lt } from "drizzle-orm";
 import { reservations, analysisRequests, messages, documents, emailTemplateSettings, smsFollowUpCampaigns, smsCampaignFeedback, campaignMessageVariants, strategyCallAppointments, googleIntegrationSettings, salesReps } from "../drizzle/schema";
 import { getDb } from "./db";
 
@@ -240,6 +240,43 @@ export const appRouter = router({
         
       return { success: true };
     }),
+
+    // Get available time slots for a given date (excluding booked appointments)
+    getAvailableTimeSlots: publicProcedure
+      .input(z.object({ date: z.string() }))
+      .query(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        // Parse the date
+        const selectedDate = new Date(input.date);
+        const startOfDay = new Date(selectedDate);
+        startOfDay.setHours(0, 0, 0, 0);
+        const endOfDay = new Date(selectedDate);
+        endOfDay.setHours(23, 59, 59, 999);
+        
+        // Fetch all appointments for this date
+        const appointmentsOnDate = await db
+          .select()
+          .from(strategyCallAppointments)
+          .where(
+            and(
+              gte(strategyCallAppointments.appointmentDate, startOfDay),
+              lt(strategyCallAppointments.appointmentDate, endOfDay),
+              eq(strategyCallAppointments.status, 'scheduled')
+            )
+          );
+        
+        // Extract booked time slots (HH:MM format)
+        const bookedSlots = appointmentsOnDate.map(apt => {
+          const date = new Date(apt.appointmentDate);
+          const hours = date.getHours().toString().padStart(2, '0');
+          const minutes = date.getMinutes().toString().padStart(2, '0');
+          return `${hours}:${minutes}`;
+        });
+        
+        return bookedSlots;
+      }),
 
     // Strategy Call Booking
     bookStrategyCall: publicProcedure

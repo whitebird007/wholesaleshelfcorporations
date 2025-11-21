@@ -656,3 +656,30 @@
 - [ ] Route notifications to assigned sales rep instead of all admins
 - [ ] Add reschedule link to reminder emails
 - [ ] Create follow-up workflow dashboard at /admin/follow-ups
+
+## Phase 2: Double-Booking Prevention (Complete)
+- [x] Create tRPC procedure to fetch existing appointments for a given date (getAvailableTimeSlots)
+- [x] Update booking form to fetch available time slots based on existing appointments
+- [x] Filter out booked time slots from the time picker
+- [x] Show visual indicators for unavailable slots (grayed out, disabled)
+- [x] Add backend validation to prevent double-booking at mutation time
+- [x] Display loading state while fetching available slots
+
+## Phase 3: Custom Sales Rep Booking Links (Not Started)
+- [ ] Add bookingSlug column to salesReps table (migration)
+- [ ] Generate unique slugs for each sales rep (e.g., john-smith from "John Smith")
+- [ ] Create /book/:slug route that pre-selects the sales rep
+- [ ] Update Team page to display custom booking links with copy button
+- [ ] Add bookingSource tracking to appointments for campaign attribution
+- [ ] Create tRPC procedure to handle bookings with pre-selected rep
+- [ ] Test booking links with different sales reps
+
+## Phase 4: Notification Routing to Assigned Rep (Not Started)
+- [ ] Update confirmation email to send only to assigned sales rep (not all admins)
+- [ ] Add reschedule link to confirmation email
+- [ ] Add cancel link to confirmation email with token-based verification
+- [ ] Update reminder emails (24h, 1h) to include reschedule/cancel links
+- [ ] Create public reschedule page accessible via email link
+- [ ] Create public cancel page accessible via email link
+- [ ] Test email routing to correct sales rep
+- [ ] Verify reschedule/cancel links work correctly

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Calendar, Clock, CheckCircle, ArrowRight, User } from "lucide-react";
+import { Calendar, Clock, CheckCircle, ArrowRight, User, AlertCircle } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 
@@ -31,6 +31,36 @@ export default function StrategyCallBooking({ preSelectedRepId, bookingSource }:
   // Fetch active sales reps for dropdown
   const { data: salesReps } = trpc.admin.getSalesReps.useQuery();
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [availableTimeSlots, setAvailableTimeSlots] = useState<Array<{ value: string; label: string; available: boolean }>>([]);
+
+  // Fetch available time slots for the selected date
+  const { data: bookedSlots, isLoading: isLoadingSlots } = trpc.customer.getAvailableTimeSlots.useQuery(
+    { date: formData.appointmentDate },
+    { enabled: !!formData.appointmentDate }
+  );
+
+  // Update available time slots when booked slots change
+  useEffect(() => {
+    if (formData.appointmentDate) {
+      const allSlots = [];
+      for (let hour = 9; hour <= 17; hour++) {
+        for (let minute of [0, 30]) {
+          if (hour === 17 && minute === 30) break;
+          const time = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+          const displayTime = new Date(`2000-01-01T${time}`).toLocaleTimeString('en-US', {
+            hour: 'numeric',
+            minute: '2-digit',
+            hour12: true,
+          });
+          
+          // Check if this slot is booked
+          const isBooked = bookedSlots?.includes(time) || false;
+          allSlots.push({ value: time, label: displayTime, available: !isBooked });
+        }
+      }
+      setAvailableTimeSlots(allSlots);
+    }
+  }, [formData.appointmentDate, bookedSlots]);
 
   const bookAppointmentMutation = trpc.customer.bookStrategyCall.useMutation({
     onSuccess: (data) => {
@@ -56,6 +86,13 @@ export default function StrategyCallBooking({ preSelectedRepId, bookingSource }:
     
     if (!formData.appointmentDate || !formData.appointmentTime) {
       toast.error("Please select a date and time for your strategy call");
+      return;
+    }
+
+    // Check if selected time slot is available
+    const selectedSlot = availableTimeSlots.find(slot => slot.value === formData.appointmentTime);
+    if (selectedSlot && !selectedSlot.available) {
+      toast.error("This time slot is no longer available. Please select another time.");
       return;
     }
 
@@ -104,10 +141,12 @@ export default function StrategyCallBooking({ preSelectedRepId, bookingSource }:
                   appointmentDate: "",
                   appointmentTime: "",
                   customerNotes: "",
+                  preferredSalesRepId: preSelectedRepId ? preSelectedRepId.toString() : "",
                 });
               }}
-              variant="outline"
+              className="mr-4"
             >
+              <ArrowRight className="w-4 h-4 mr-2" />
               Schedule Another Call
             </Button>
           </Card>
@@ -118,21 +157,6 @@ export default function StrategyCallBooking({ preSelectedRepId, bookingSource }:
 
   // Get today's date in YYYY-MM-DD format for min attribute
   const today = new Date().toISOString().split('T')[0];
-  
-  // Generate time slots from 9 AM to 5 PM
-  const timeSlots = [];
-  for (let hour = 9; hour <= 17; hour++) {
-    for (let minute of [0, 30]) {
-      if (hour === 17 && minute === 30) break; // Don't go past 5:00 PM
-      const time = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
-      const displayTime = new Date(`2000-01-01T${time}`).toLocaleTimeString('en-US', {
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: true,
-      });
-      timeSlots.push({ value: time, label: displayTime });
-    }
-  }
 
   return (
     <section id="booking" className="py-20 bg-gradient-to-br from-background via-background to-primary/5">
@@ -210,7 +234,9 @@ export default function StrategyCallBooking({ preSelectedRepId, bookingSource }:
                   required
                   min={today}
                   value={formData.appointmentDate}
-                  onChange={(e) => setFormData({ ...formData, appointmentDate: e.target.value })}
+                  onChange={(e) => {
+                    setFormData({ ...formData, appointmentDate: e.target.value, appointmentTime: "" });
+                  }}
                 />
               </div>
 
@@ -218,6 +244,7 @@ export default function StrategyCallBooking({ preSelectedRepId, bookingSource }:
                 <Label htmlFor="appointmentTime" className="flex items-center gap-2">
                   <Clock className="w-4 h-4" />
                   Preferred Time (EST) *
+                  {isLoadingSlots && <span className="text-xs text-muted-foreground">(Loading...)</span>}
                 </Label>
                 <select
                   id="appointmentTime"
@@ -225,14 +252,22 @@ export default function StrategyCallBooking({ preSelectedRepId, bookingSource }:
                   value={formData.appointmentTime}
                   onChange={(e) => setFormData({ ...formData, appointmentTime: e.target.value })}
                   className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                  disabled={!formData.appointmentDate || isLoadingSlots}
                 >
                   <option value="">Select a time</option>
-                  {timeSlots.map((slot) => (
-                    <option key={slot.value} value={slot.value}>
-                      {slot.label}
+                  {availableTimeSlots.map((slot) => (
+                    <option 
+                      key={slot.value} 
+                      value={slot.value}
+                      disabled={!slot.available}
+                    >
+                      {slot.label} {!slot.available ? "(Booked)" : ""}
                     </option>
                   ))}
                 </select>
+                {!formData.appointmentDate && (
+                  <p className="text-xs text-muted-foreground">Select a date first to see available times</p>
+                )}
               </div>
             </div>
 
@@ -253,23 +288,22 @@ export default function StrategyCallBooking({ preSelectedRepId, bookingSource }:
               <Button
                 type="submit"
                 size="lg"
-                className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base py-6 group"
+                className="w-full"
                 disabled={bookAppointmentMutation.isPending}
               >
                 {bookAppointmentMutation.isPending ? (
-                  "Scheduling..."
+                  <>
+                    <span className="animate-spin mr-2">⏳</span>
+                    Scheduling...
+                  </>
                 ) : (
                   <>
-                    SCHEDULE MY STRATEGY CALL
-                    <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                    <CheckCircle className="w-5 h-5 mr-2" />
+                    Schedule Strategy Call
                   </>
                 )}
               </Button>
             </div>
-
-            <p className="text-sm text-muted-foreground text-center">
-              By scheduling a call, you agree to receive appointment reminders via email and SMS.
-            </p>
           </form>
         </Card>
       </div>
