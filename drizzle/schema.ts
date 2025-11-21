@@ -685,3 +685,32 @@ export const loyaltyRewards = mysqlTable("loyaltyRewards", {
 
 export type LoyaltyReward = typeof loyaltyRewards.$inferSelect;
 export type InsertLoyaltyReward = typeof loyaltyRewards.$inferInsert;
+
+
+/**
+ * Booking Link Clicks table
+ * Tracks clicks on sales rep booking links for analytics
+ */
+export const bookingLinkClicks = mysqlTable("bookingLinkClicks", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // Sales rep reference
+  salesRepId: int("salesRepId").notNull(),
+  
+  // Click tracking
+  clickedAt: timestamp("clickedAt").defaultNow().notNull(),
+  
+  // Source tracking
+  referrerUrl: varchar("referrerUrl", { length: 500 }),
+  userAgent: varchar("userAgent", { length: 500 }),
+  ipAddress: varchar("ipAddress", { length: 45 }), // IPv6 support
+  
+  // Session tracking
+  sessionId: varchar("sessionId", { length: 100 }),
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type BookingLinkClick = typeof bookingLinkClicks.$inferSelect;
+export type InsertBookingLinkClick = typeof bookingLinkClicks.$inferInsert;

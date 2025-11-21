@@ -737,16 +737,19 @@
 - [x] Add tRPC procedure getRepAppointments to fetch rep's appointments
 - [x] Implement status badges with color coding (scheduled/completed/cancelled)
 
-## Phase 7: Booking Link Analytics Dashboard (Not Started)
-- [ ] Create /admin/booking-analytics route
-- [ ] Build analytics table showing each rep's booking link performance
+## Phase 7: Booking Link Analytics Dashboard (In Progress)
+- [x] Create /admin/booking-analytics route (BookingAnalytics.tsx)
+- [x] Build analytics table showing each rep's booking link performance
+- [x] Add date range filtering (last 7/30/90 days)
+- [x] Implement CSV export functionality
+- [x] Add summary stats cards (total clicks, conversions, revenue)
+- [x] Create insights section with top performers
+- [x] Add bookingLinkClicks table to database schema
+- [ ] Implement getBookingAnalytics tRPC procedure
 - [ ] Track click-through rates per booking link
 - [ ] Track conversion rates (bookings / clicks)
 - [ ] Calculate revenue attribution per rep
-- [ ] Add date range filtering (last 7/30/90 days)
-- [ ] Implement CSV export functionality
 - [ ] Create performance charts (conversions over time)
-- [ ] Add comparison view between reps
 - [ ] Test analytics calculations and exports
 
 ## Phase 8: Email Integration with Token Links (Not Started)
