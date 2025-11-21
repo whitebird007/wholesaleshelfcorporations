@@ -446,6 +446,9 @@ export const salesReps = mysqlTable("salesReps", {
   appointmentsCompleted: int("appointmentsCompleted").default(0).notNull(),
   conversionRate: int("conversionRate").default(0).notNull(), // percentage * 100
   
+  // Lead allocation for weighted round-robin
+  leadAllocationPercentage: int("leadAllocationPercentage").default(0).notNull(), // 0-100, 0 means equal distribution
+  
   // Timestamps
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),

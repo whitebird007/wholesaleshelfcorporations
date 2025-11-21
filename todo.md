@@ -642,3 +642,15 @@
 ## UI Improvement: Extend Top Bar Width
 - [x] Modify top bar to extend full width over the left navigation sidebar
 - [x] Ensure top bar spans entire viewport width
+
+## Missing Booking System Features (User Request)
+- [x] Show sales rep selection dropdown in booking form (already working)
+- [x] Display round-robin assignment message when no rep selected (already working)
+- [x] Add weighted round-robin with percentage-based lead distribution (implemented in bookStrategyCall)
+- [ ] Create admin interface to set lead allocation percentages per sales rep (UI needed)
+- [ ] Integrate availability calendar to show only available time slots in booking form
+- [ ] Implement double-booking prevention (check existing appointments before booking)
+- [ ] Create custom booking links for each sales rep (/book/:salesRepSlug)
+- [ ] Route notifications to assigned sales rep instead of all admins
+- [ ] Add reschedule link to reminder emails
+- [ ] Create follow-up workflow dashboard at /admin/follow-ups

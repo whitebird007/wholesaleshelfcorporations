@@ -260,7 +260,7 @@ export const appRouter = router({
         // Determine sales rep assignment
         let assignedSalesRepId = input.preferredSalesRepId;
         
-        // If no preferred rep, use round-robin assignment
+        // If no preferred rep, use weighted round-robin assignment
         if (!assignedSalesRepId) {
           const activeReps = await db
             .select()
@@ -268,14 +268,33 @@ export const appRouter = router({
             .where(eq(salesReps.status, 'active'));
           
           if (activeReps.length > 0) {
-            // Sort by appointmentsHandled (ascending) to get rep with fewest appointments
-            activeReps.sort((a, b) => a.appointmentsHandled - b.appointmentsHandled);
-            assignedSalesRepId = activeReps[0].id;
+            // Calculate weighted distribution based on leadAllocationPercentage
+            const repsWithWeights = activeReps.map(rep => ({
+              ...rep,
+              weight: rep.leadAllocationPercentage > 0 ? rep.leadAllocationPercentage : (100 / activeReps.length)
+            }));
+            
+            // Calculate total weight
+            const totalWeight = repsWithWeights.reduce((sum, rep) => sum + rep.weight, 0);
+            
+            // Generate random number and select rep based on weighted distribution
+            let random = Math.random() * totalWeight;
+            let selectedRep = repsWithWeights[0];
+            
+            for (const rep of repsWithWeights) {
+              random -= rep.weight;
+              if (random <= 0) {
+                selectedRep = rep;
+                break;
+              }
+            }
+            
+            assignedSalesRepId = selectedRep.id;
             
             // Update rep's appointment count
             await db
               .update(salesReps)
-              .set({ appointmentsHandled: activeReps[0].appointmentsHandled + 1 })
+              .set({ appointmentsHandled: selectedRep.appointmentsHandled + 1 })
               .where(eq(salesReps.id, assignedSalesRepId));
           }
         }
@@ -1158,6 +1177,24 @@ export const appRouter = router({
         const newStatus = rep.status === 'active' ? 'inactive' : 'active';
         await db.update(salesReps)
           .set({ status: newStatus })
+          .where(eq(salesReps.id, input.id));
+        
+        return { success: true };
+      }),
+
+    updateLeadAllocation: adminProcedure
+      .input(z.object({ 
+        id: z.number(),
+        percentage: z.number().min(0).max(100)
+      }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        const { salesReps } = await import('../drizzle/schema');
+        
+        await db.update(salesReps)
+          .set({ leadAllocationPercentage: input.percentage })
           .where(eq(salesReps.id, input.id));
         
         return { success: true };

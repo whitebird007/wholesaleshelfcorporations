@@ -99,6 +99,13 @@
       "when": 1763671882198,
       "tag": "0013_odd_hex",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "5",
+      "when": 1763698568536,
+      "tag": "0014_clever_sabretooth",
+      "breakpoints": true
     }
   ]
 }
