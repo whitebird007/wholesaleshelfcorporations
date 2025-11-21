@@ -724,3 +724,39 @@
 - [ ] Add date range filtering for analytics
 - [ ] Show revenue impact per booking link
 - [ ] Create export functionality for analytics reports
+
+
+## Phase 6: Rep Dashboard with Real-Time Appointments (Complete)
+- [x] Create /admin/rep-dashboard route (RepDashboard.tsx)
+- [x] Build appointment list component showing assigned upcoming appointments
+- [x] Display customer details (name, email, phone, company)
+- [x] Show appointment date/time and Google Meet link
+- [x] Add action buttons (reschedule/cancel/mark complete)
+- [x] Add appointment status filtering (upcoming/completed/cancelled)
+- [x] Display appointment notes and customer history
+- [x] Add tRPC procedure getRepAppointments to fetch rep's appointments
+- [x] Implement status badges with color coding (scheduled/completed/cancelled)
+
+## Phase 7: Booking Link Analytics Dashboard (Not Started)
+- [ ] Create /admin/booking-analytics route
+- [ ] Build analytics table showing each rep's booking link performance
+- [ ] Track click-through rates per booking link
+- [ ] Track conversion rates (bookings / clicks)
+- [ ] Calculate revenue attribution per rep
+- [ ] Add date range filtering (last 7/30/90 days)
+- [ ] Implement CSV export functionality
+- [ ] Create performance charts (conversions over time)
+- [ ] Add comparison view between reps
+- [ ] Test analytics calculations and exports
+
+## Phase 8: Email Integration with Token Links (Not Started)
+- [ ] Update confirmation email template to include reschedule link
+- [ ] Add cancel link to confirmation email
+- [ ] Update 24-hour reminder email with token links
+- [ ] Update 1-hour reminder email with token links
+- [ ] Include appointment details in email
+- [ ] Add sales rep contact info to customer emails
+- [ ] Add customer details to rep confirmation emails
+- [ ] Test email rendering with token links
+- [ ] Verify token links work from email clients
+- [ ] Test reschedule/cancel flow from email

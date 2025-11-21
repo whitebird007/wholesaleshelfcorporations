@@ -30,6 +30,7 @@ import AdminLoyalty from "@/pages/admin/Loyalty";
 import CustomerSettings from "@/pages/CustomerSettings";
 import RescheduleAppointment from "@/pages/RescheduleAppointment";
 import CancelAppointment from "@/pages/CancelAppointment";
+import RepDashboard from "@/pages/admin/RepDashboard";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
@@ -68,8 +69,10 @@ function Router() {
       <Route path={"/admin/campaigns"} component={AdminSMSCampaigns} />
       <Route path={"/admin/feedback"} component={AdminFeedback} />      <Route path={"/admin/abtesting"} component={AdminABTesting} />      <Route path={"/admin/appointments"} component={AdminAppointments} />
       <Route path={"/admin/settings/google"} component={AdminGoogleIntegration} />
-      <Route path={"/admin/team"} component={AdminTeam} />      <Route path={"/admin/availability"} component={AdminAvailability} />
-        <Route path={"admin/follow-ups"} component={AdminFollowUps} />
+      <Route path={"admin/team"} component={AdminTeam} />
+      <Route path={"admin/rep-dashboard"} component={RepDashboard} />
+      <Route path={"admin/availability"} component={AdminAvailability} />
+      <Route path={"admin/follow-ups"} component={AdminFollowUps} />
       <Route path={"admin/messages"} component={AdminMessages} />
       <Route path={"admin/profile"} component={AdminProfile} />
       <Route path={"admin/commissions"} component={Commissions} />

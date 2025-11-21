@@ -1859,6 +1859,21 @@ export const appRouter = router({
         const { validateDiscountCode } = await import('./_core/retentionCampaigns');
         return await validateDiscountCode(input.code, input.email);
       }),
+
+    getRepAppointments: adminProcedure
+      .input(z.object({ repId: z.number() }))
+      .query(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        const appointments = await db
+          .select()
+          .from(strategyCallAppointments)
+          .where(eq(strategyCallAppointments.assignedSalesRepId, input.repId))
+          .orderBy(strategyCallAppointments.appointmentDate);
+        
+        return appointments;
+      }),
   }),
 
   // Public Survey Routes
