@@ -241,6 +241,20 @@ export const appRouter = router({
       return { success: true };
     }),
 
+    // Get all active sales reps for booking page
+    getActiveSalesReps: publicProcedure
+      .query(async () => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        const activeReps = await db
+          .select()
+          .from(salesReps)
+          .where(eq(salesReps.status, 'active'));
+        
+        return activeReps;
+      }),
+
     // Get available time slots for a given date (excluding booked appointments)
     getAvailableTimeSlots: publicProcedure
       .input(z.object({ date: z.string() }))
@@ -475,14 +489,35 @@ export const appRouter = router({
           // Don't fail the whole operation if reminder scheduling fails
         }
         
-        // Get sales rep name if assigned
+        // Get sales rep name and email if assigned
         let salesRepName = null;
+        let salesRepEmail = null;
         if (assignedSalesRepId) {
           const [assignedRep] = await db
             .select()
             .from(salesReps)
             .where(eq(salesReps.id, assignedSalesRepId));
           salesRepName = assignedRep?.name || null;
+          salesRepEmail = assignedRep?.email || null;
+        }
+        
+        // Send confirmation email to assigned sales rep
+        if (salesRepEmail) {
+          const { sendAppointmentConfirmationToRep } = await import('./_core/sendgrid');
+          try {
+            await sendAppointmentConfirmationToRep({
+              repEmail: salesRepEmail,
+              repName: salesRepName || 'Sales Rep',
+              customerName: input.customerName,
+              customerEmail: input.customerEmail,
+              customerPhone: input.customerPhone,
+              appointmentDate: new Date(input.appointmentDate),
+              appointmentId: appointment.insertId,
+            });
+          } catch (error) {
+            console.error('Failed to send confirmation to sales rep:', error);
+            // Don't fail the whole operation if rep email fails
+          }
         }
         
         return { 

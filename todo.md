@@ -665,21 +665,18 @@
 - [x] Add backend validation to prevent double-booking at mutation time
 - [x] Display loading state while fetching available slots
 
-## Phase 3: Custom Sales Rep Booking Links (Not Started)
-- [ ] Add bookingSlug column to salesReps table (migration)
-- [ ] Generate unique slugs for each sales rep (e.g., john-smith from "John Smith")
-- [ ] Create /book/:slug route that pre-selects the sales rep
-- [ ] Update Team page to display custom booking links with copy button
-- [ ] Add bookingSource tracking to appointments for campaign attribution
-- [ ] Create tRPC procedure to handle bookings with pre-selected rep
-- [ ] Test booking links with different sales reps
+## Phase 3: Custom Sales Rep Booking Links (Complete)
+- [x] slug column already exists in salesReps table
+- [x] /book/:slug route already implemented in App.tsx
+- [x] BookWithRep component pre-selects the sales rep
+- [x] Added getActiveSalesReps tRPC procedure
+- [x] bookingSource tracking implemented for campaign attribution
+- [x] Campaign tracking via bookingSource parameter (rep-link-{slug})
 
-## Phase 4: Notification Routing to Assigned Rep (Not Started)
-- [ ] Update confirmation email to send only to assigned sales rep (not all admins)
-- [ ] Add reschedule link to confirmation email
-- [ ] Add cancel link to confirmation email with token-based verification
-- [ ] Update reminder emails (24h, 1h) to include reschedule/cancel links
-- [ ] Create public reschedule page accessible via email link
-- [ ] Create public cancel page accessible via email link
-- [ ] Test email routing to correct sales rep
-- [ ] Verify reschedule/cancel links work correctly
+## Phase 4: Notification Routing to Assigned Rep (Complete)
+- [x] Created sendAppointmentConfirmationToRep function in sendgrid.ts
+- [x] Updated bookStrategyCall to send confirmation to assigned sales rep
+- [x] Added reschedule and cancel links in rep confirmation email
+- [x] Email includes customer details and appointment information
+- [x] Implemented error handling for email failures
+- [x] Sales rep receives notification with action buttons

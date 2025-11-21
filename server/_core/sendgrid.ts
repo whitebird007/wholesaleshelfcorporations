@@ -143,3 +143,85 @@ export async function sendFollowUpEmail48h(data: {
     html,
   });
 }
+
+
+/**
+ * Send appointment confirmation to assigned sales rep with reschedule/cancel links
+ */
+export async function sendAppointmentConfirmationToRep(data: {
+  repEmail: string;
+  repName: string;
+  customerName: string;
+  customerEmail: string;
+  customerPhone: string;
+  appointmentDate: Date;
+  appointmentId: number;
+  rescheduleToken?: string;
+  cancelToken?: string;
+}): Promise<boolean> {
+  const appointmentDateTime = new Date(data.appointmentDate).toLocaleDateString('en-US', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  });
+
+  const rescheduleLink = data.rescheduleToken
+    ? `${process.env.VITE_FRONTEND_URL || 'https://wholesaleshelfcorporations.com'}/reschedule/${data.rescheduleToken}`
+    : '';
+  
+  const cancelLink = data.cancelToken
+    ? `${process.env.VITE_FRONTEND_URL || 'https://wholesaleshelfcorporations.com'}/cancel/${data.cancelToken}`
+    : '';
+
+  const html = `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+      <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px 20px; text-align: center; color: white;">
+        <h1 style="margin: 0; font-size: 24px;">New Strategy Call Scheduled</h1>
+      </div>
+      <div style="padding: 40px 20px; background-color: #f9fafb;">
+        <p style="color: #1f2937; font-size: 16px;">Hi ${data.repName},</p>
+        <p style="color: #4b5563; font-size: 16px; line-height: 1.6;">
+          A new strategy call has been scheduled. Here are the details:
+        </p>
+        
+        <div style="background: white; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #667eea;">
+          <p style="margin: 0 0 10px 0; color: #1f2937;"><strong>Customer:</strong> ${data.customerName}</p>
+          <p style="margin: 0 0 10px 0; color: #1f2937;"><strong>Email:</strong> ${data.customerEmail}</p>
+          <p style="margin: 0 0 10px 0; color: #1f2937;"><strong>Phone:</strong> ${data.customerPhone}</p>
+          <p style="margin: 0 0 10px 0; color: #1f2937;"><strong>Date & Time:</strong> ${appointmentDateTime} EST</p>
+        </div>
+
+        <p style="color: #4b5563; font-size: 16px; line-height: 1.6;">
+          Please prepare for the call and review the customer's information above.
+        </p>
+
+        <div style="margin: 30px 0; text-align: center;">
+          ${rescheduleLink ? `
+            <a href="${rescheduleLink}" style="display: inline-block; padding: 12px 24px; background-color: #667eea; color: white; text-decoration: none; border-radius: 6px; margin-right: 10px; font-weight: bold;">
+              Reschedule Call
+            </a>
+          ` : ''}
+          ${cancelLink ? `
+            <a href="${cancelLink}" style="display: inline-block; padding: 12px 24px; background-color: #ef4444; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;">
+              Cancel Call
+            </a>
+          ` : ''}
+        </div>
+
+        <p style="color: #4b5563; font-size: 14px; line-height: 1.6; margin-top: 30px; border-top: 1px solid #e5e7eb; padding-top: 20px;">
+          This is an automated notification. Please do not reply to this email.
+        </p>
+      </div>
+    </div>
+  `;
+
+  return sendEmail({
+    to: data.repEmail,
+    subject: `New Strategy Call: ${data.customerName} - ${appointmentDateTime}`,
+    html,
+  });
+}
