@@ -69,7 +69,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
       {/* Sidebar */}
       <aside
-        className={`fixed top-0 left-0 z-40 h-screen transition-transform ${
+        className={`fixed top-0 left-0 z-30 h-screen transition-transform ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         } lg:translate-x-0`}
       >
@@ -138,7 +138,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
       </aside>
 
       {/* Top Header Bar */}
-      <div className="fixed top-0 right-0 left-0 z-30 bg-white border-b-2 border-gray-200 shadow-sm">
+      <div className="fixed top-0 right-0 left-0 z-50 bg-white border-b-2 border-gray-200 shadow-sm">
         <div className="flex items-center justify-between px-6 py-3">
           <div className="lg:hidden">
             <Button

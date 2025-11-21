@@ -770,3 +770,7 @@
 - [x] Add salesRepName to appointment query with leftJoin (implemented)
 - [x] Add click tracking middleware to /book/:slug route (implemented)
 - [ ] Fix nested anchor tag error in RepDashboard or BookingAnalytics (pending)
+
+
+## UI Layout Issues (Current)
+- [x] Fix "Back to dashboard" button hidden behind left navigation menu in AdminLayout (z-index fixed: header z-50, sidebar z-30)
