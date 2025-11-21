@@ -773,4 +773,4 @@
 
 
 ## UI Layout Issues (Current)
-- [x] Fix "Back to dashboard" button hidden behind left navigation menu in AdminLayout (z-index fixed: header z-50, sidebar z-30)
+- [x] Fix header bar positioning: header now appears between sidebar and main content (lg:ml-64 applied)
