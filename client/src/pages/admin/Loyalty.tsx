@@ -1,9 +1,10 @@
-import { trpc } from "@/lib/trpc";
+import AdminLayout from "@/components/admin/AdminLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Users, Gift, TrendingUp, Award } from "lucide-react";
 import { toast } from "sonner";
+import { trpc } from "@/lib/trpc";
 
 export default function Loyalty() {
   const { data: customers, isLoading: customersLoading } = trpc.admin.getLoyaltyCustomers.useQuery();

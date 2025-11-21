@@ -1,6 +1,7 @@
-import { trpc } from "@/lib/trpc";
+import AdminLayout from "@/components/admin/AdminLayout";
 import { Card } from "@/components/ui/card";
 import { Star, TrendingUp, CheckCircle, Send } from "lucide-react";
+import { trpc } from "@/lib/trpc";
 
 export default function Surveys() {
   const { data: stats } = trpc.admin.getSurveyStats.useQuery();
