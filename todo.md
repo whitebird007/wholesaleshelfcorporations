@@ -774,3 +774,10 @@
 
 ## UI Layout Issues (Current)
 - [x] Fix header bar positioning: header now appears between sidebar and main content (lg:ml-64 applied)
+
+
+## Dashboard UI Restructuring (Complete)
+- [x] Move dashboard action buttons from content area to top navigation menu
+- [x] Remove "Quick Actions" dropdown and replace with direct navigation buttons
+- [x] Add dashboard buttons as menu items in top navigation (Team, Availability, Appointments, Follow-ups, Campaigns, Reports)
+- [x] Keep mobile dropdown menu for small screens

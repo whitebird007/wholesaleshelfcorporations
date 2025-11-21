@@ -50,54 +50,13 @@ export default function AdminDashboard() {
     <AdminLayout>
       <div className="space-y-8">
         {/* Header */}
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-4xl font-bold mb-2 text-gray-900">
-              Dashboard Overview
-            </h1>
-            <p className="text-gray-600 text-lg">
-              Welcome back! Here's what's happening with your business today.
-            </p>
-          </div>
-          <div className="flex gap-3">
-            <Link href="/admin/team">
-              <Button variant="outline" className="gap-2 px-6">
-                <Send className="w-4 h-4" />
-                Team
-              </Button>
-            </Link>
-            <Link href="/admin/availability">
-              <Button variant="outline" className="gap-2 px-6">
-                <Send className="w-4 h-4" />
-                Availability
-              </Button>
-            </Link>
-            <Link href="/admin/appointments">
-              <Button variant="outline" className="gap-2 px-6">
-                <Send className="w-4 h-4" />
-                Appointments
-              </Button>
-            </Link>
-            <Link href="/admin/follow-ups">
-              <Button variant="outline" className="gap-2 px-6">
-                <Send className="w-4 h-4" />
-                Follow-ups
-              </Button>
-            </Link>
-            <Link href="/admin/campaigns">
-              <Button variant="outline" className="gap-2 px-6">
-                <Send className="w-4 h-4" />
-                SMS Campaigns
-              </Button>
-            </Link>
-            <Link href="/admin/reports">
-              <Button className="bg-gray-900 hover:bg-gray-800 text-white gap-2 px-6">
-                <BarChart3 className="w-4 h-4" />
-                View Reports
-                <ArrowRight className="w-4 h-4" />
-              </Button>
-            </Link>
-          </div>
+        <div>
+          <h1 className="text-4xl font-bold mb-2 text-gray-900">
+            Dashboard Overview
+          </h1>
+          <p className="text-gray-600 text-lg">
+            Welcome back! Here's what's happening with your business today.
+          </p>
         </div>
 
         {/* Stats Grid */}

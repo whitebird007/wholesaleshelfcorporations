@@ -164,16 +164,56 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
           
           <div className="flex-1" />
           
-          {/* Quick Actions Dropdown */}
+          {/* Dashboard Navigation Buttons */}
+          <div className="hidden lg:flex gap-2 items-center">
+            <Link href="/admin/team">
+              <Button variant="outline" size="sm" className="gap-1 border-2">
+                <Users className="w-4 h-4" />
+                Team
+              </Button>
+            </Link>
+            <Link href="/admin/availability">
+              <Button variant="outline" size="sm" className="gap-1 border-2">
+                <Calendar className="w-4 h-4" />
+                Availability
+              </Button>
+            </Link>
+            <Link href="/admin/appointments">
+              <Button variant="outline" size="sm" className="gap-1 border-2">
+                <ClipboardList className="w-4 h-4" />
+                Appointments
+              </Button>
+            </Link>
+            <Link href="/admin/follow-ups">
+              <Button variant="outline" size="sm" className="gap-1 border-2">
+                <UserCheck className="w-4 h-4" />
+                Follow-ups
+              </Button>
+            </Link>
+            <Link href="/admin/campaigns">
+              <Button variant="outline" size="sm" className="gap-1 border-2">
+                <Send className="w-4 h-4" />
+                Campaigns
+              </Button>
+            </Link>
+            <Link href="/admin/reports">
+              <Button size="sm" className="bg-gray-900 hover:bg-gray-800 text-white gap-1">
+                <BarChart3 className="w-4 h-4" />
+                Reports
+              </Button>
+            </Link>
+          </div>
+          
+          {/* Mobile Quick Actions Dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" className="gap-2 border-2">
+              <Button variant="outline" className="gap-2 border-2 lg:hidden">
                 <Zap className="w-4 h-4" />
-                <span className="hidden md:inline">Quick Actions</span>
+                <span>Menu</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
-              <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
+              <DropdownMenuLabel>Navigation</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild>
                 <Link href="/admin/team" className="flex items-center gap-2 cursor-pointer">
