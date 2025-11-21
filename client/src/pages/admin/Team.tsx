@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import AdminLayout from '@/components/admin/AdminLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -115,15 +116,17 @@ export default function Team() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
-        <Loader2 className="w-8 h-8 animate-spin" />
-      </div>
+      <AdminLayout>
+        <div className="flex items-center justify-center min-h-[60vh]">
+          <Loader2 className="w-8 h-8 animate-spin" />
+        </div>
+      </AdminLayout>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-8">
-      <div className="max-w-7xl mx-auto space-y-6">
+    <AdminLayout>
+      <div className="space-y-6">
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
@@ -181,13 +184,11 @@ export default function Team() {
             <CardContent>
               <div className="text-3xl font-bold text-blue-600">
                 {salesReps && salesReps.length > 0
-                  ? Math.round(
+                  ? `${Math.round(
                       salesReps.reduce((sum: number, r: any) => sum + (r.conversionRate || 0), 0) /
-                        salesReps.length /
-                        100
-                    )
-                  : 0}
-                %
+                        salesReps.length
+                    )}%`
+                  : '0%'}
               </div>
             </CardContent>
           </Card>
@@ -196,24 +197,29 @@ export default function Team() {
         {/* Performance Leaderboard */}
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
+            <div className="flex items-center gap-2">
               <Trophy className="w-5 h-5 text-yellow-500" />
-              Performance Leaderboard
-            </CardTitle>
+              <CardTitle>Performance Leaderboard</CardTitle>
+            </div>
             <CardDescription>Top performing sales representatives</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="space-y-4">
-              {salesReps && salesReps.length > 0 ? (
-                [...salesReps]
-                  .sort((a: any, b: any) => (b.conversionRate || 0) - (a.conversionRate || 0))
+            {salesReps && salesReps.length > 0 ? (
+              <div className="space-y-4">
+                {[...salesReps]
+                  .sort((a: any, b: any) => (b.completedAppointments || 0) - (a.completedAppointments || 0))
                   .slice(0, 5)
                   .map((rep: any, index: number) => {
-                    const rank = index + 1;
-                    const icon = rank === 1 ? <Trophy className="w-6 h-6 text-yellow-500" /> :
-                                 rank === 2 ? <Medal className="w-6 h-6 text-gray-400" /> :
-                                 rank === 3 ? <Medal className="w-6 h-6 text-amber-600" /> :
-                                 <Award className="w-6 h-6 text-blue-500" />;
+                    const icon =
+                      index === 0 ? (
+                        <Trophy className="w-6 h-6 text-yellow-500" />
+                      ) : index === 1 ? (
+                        <Medal className="w-6 h-6 text-gray-400" />
+                      ) : index === 2 ? (
+                        <Award className="w-6 h-6 text-orange-600" />
+                      ) : (
+                        <Award className="w-6 h-6 text-blue-500" />
+                      );
                     
                     return (
                       <div
@@ -221,61 +227,59 @@ export default function Team() {
                         className="flex items-center justify-between p-4 rounded-lg border bg-white hover:shadow-md transition-shadow"
                       >
                         <div className="flex items-center gap-4">
-                          <div className="flex items-center justify-center w-10 h-10 rounded-full bg-slate-100 font-bold text-lg">
-                            {rank}
+                          <div className="flex items-center justify-center w-10 h-10">
+                            {icon}
                           </div>
-                          {icon}
                           <div>
-                            <p className="font-semibold text-lg">{rep.name}</p>
-                            <p className="text-sm text-slate-600">{rep.email}</p>
+                            <div className="font-semibold">{index + 1}. {rep.name}</div>
+                            <div className="text-sm text-slate-600">{rep.email}</div>
                           </div>
                         </div>
-                        <div className="flex items-center gap-8">
+                        <div className="flex items-center gap-6 text-sm">
                           <div className="text-center">
-                            <p className="text-2xl font-bold text-blue-600">
-                              {Math.round((rep.conversionRate || 0) / 100)}%
-                            </p>
-                            <p className="text-xs text-slate-600">Conversion</p>
+                            <div className="text-blue-600 font-bold">{rep.conversionRate || 0}%</div>
+                            <div className="text-slate-500">Conversion</div>
                           </div>
                           <div className="text-center">
-                            <p className="text-2xl font-bold text-green-600">
-                              {rep.appointmentsCompleted || 0}
-                            </p>
-                            <p className="text-xs text-slate-600">Completed</p>
+                            <div className="text-green-600 font-bold flex items-center gap-1">
+                              <CheckCircle2 className="w-4 h-4" />
+                              {rep.completedAppointments || 0}
+                            </div>
+                            <div className="text-slate-500">Completed</div>
                           </div>
                           <div className="text-center">
-                            <p className="text-2xl font-bold text-purple-600">
-                              {rep.appointmentsHandled || 0}
-                            </p>
-                            <p className="text-xs text-slate-600">Total</p>
+                            <div className="text-purple-600 font-bold">{rep.appointmentsHandled || 0}</div>
+                            <div className="text-slate-500">Total</div>
                           </div>
                         </div>
                       </div>
                     );
-                  })
-              ) : (
-                <p className="text-center text-slate-600 py-8">No sales reps yet</p>
-              )}
-            </div>
+                  })}
+              </div>
+            ) : (
+              <div className="text-center py-8 text-slate-500">
+                <Trophy className="w-12 h-12 mx-auto mb-2 text-slate-300" />
+                <p>No sales representatives yet</p>
+                <Button
+                  variant="outline"
+                  className="mt-4"
+                  onClick={() => setIsAddDialogOpen(true)}
+                >
+                  Add Your First Rep
+                </Button>
+              </div>
+            )}
           </CardContent>
         </Card>
 
-        {/* Sales Reps Table */}
+        {/* Sales Representatives Table */}
         <Card>
           <CardHeader>
             <CardTitle>Sales Representatives</CardTitle>
             <CardDescription>View and manage your sales team members</CardDescription>
           </CardHeader>
           <CardContent>
-            {!salesReps || salesReps.length === 0 ? (
-              <div className="text-center py-12">
-                <UserPlus className="w-12 h-12 mx-auto text-slate-400 mb-4" />
-                <p className="text-slate-600 mb-4">No sales reps yet</p>
-                <Button onClick={() => setIsAddDialogOpen(true)}>
-                  Add Your First Sales Rep
-                </Button>
-              </div>
-            ) : (
+            {salesReps && salesReps.length > 0 ? (
               <Table>
                 <TableHeader>
                   <TableRow>
@@ -283,10 +287,10 @@ export default function Team() {
                     <TableHead>Email</TableHead>
                     <TableHead>Phone</TableHead>
                     <TableHead>Status</TableHead>
-                    <TableHead className="text-right">Appointments</TableHead>
-                    <TableHead className="text-right">Completed</TableHead>
-                    <TableHead className="text-right">Conversion</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
+                    <TableHead>Appointments</TableHead>
+                    <TableHead>Completed</TableHead>
+                    <TableHead>Conversion</TableHead>
+                    <TableHead>Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -301,24 +305,27 @@ export default function Team() {
                           className="cursor-pointer"
                           onClick={() => handleToggleStatus(rep.id, rep.status)}
                         >
+                          {rep.status === 'active' ? (
+                            <CheckCircle2 className="w-3 h-3 mr-1" />
+                          ) : null}
                           {rep.status}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-right">{rep.appointmentsHandled || 0}</TableCell>
-                      <TableCell className="text-right">
-                        <div className="flex items-center justify-end gap-1">
-                          <CheckCircle2 className="w-4 h-4 text-green-600" />
-                          {rep.appointmentsCompleted || 0}
+                      <TableCell>{rep.appointmentsHandled || 0}</TableCell>
+                      <TableCell>
+                        <div className="flex items-center gap-1 text-green-600">
+                          <CheckCircle2 className="w-4 h-4" />
+                          {rep.completedAppointments || 0}
                         </div>
                       </TableCell>
-                      <TableCell className="text-right">
-                        <div className="flex items-center justify-end gap-1">
-                          <TrendingUp className="w-4 h-4 text-blue-600" />
-                          {((rep.conversionRate || 0) / 100).toFixed(0)}%
+                      <TableCell>
+                        <div className="flex items-center gap-1 text-blue-600">
+                          <TrendingUp className="w-4 h-4" />
+                          {rep.conversionRate || 0}%
                         </div>
                       </TableCell>
-                      <TableCell className="text-right">
-                        <div className="flex items-center justify-end gap-2">
+                      <TableCell>
+                        <div className="flex items-center gap-2">
                           <Button
                             variant="ghost"
                             size="sm"
@@ -331,7 +338,7 @@ export default function Team() {
                             size="sm"
                             onClick={() => handleDelete(rep.id, rep.name)}
                           >
-                            <Trash2 className="w-4 h-4 text-red-600" />
+                            <Trash2 className="w-4 h-4 text-red-500" />
                           </Button>
                         </div>
                       </TableCell>
@@ -339,6 +346,10 @@ export default function Team() {
                   ))}
                 </TableBody>
               </Table>
+            ) : (
+              <div className="text-center py-8 text-slate-500">
+                <p>No sales representatives found</p>
+              </div>
             )}
           </CardContent>
         </Card>
@@ -457,6 +468,6 @@ export default function Team() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
+    </AdminLayout>
   );
 }

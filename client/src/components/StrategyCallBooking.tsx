@@ -69,7 +69,7 @@ export default function StrategyCallBooking({ preSelectedRepId, bookingSource }:
       companyName: formData.companyName || null,
       appointmentDate: appointmentDateTime,
       customerNotes: formData.customerNotes || null,
-      preferredSalesRepId: formData.preferredSalesRepId ? parseInt(formData.preferredSalesRepId) : null,
+      preferredSalesRepId: (formData.preferredSalesRepId && formData.preferredSalesRepId !== 'auto') ? parseInt(formData.preferredSalesRepId) : null,
       bookingSource: bookingSource || undefined,
     });
   };
@@ -250,7 +250,7 @@ export default function StrategyCallBooking({ preSelectedRepId, bookingSource }:
                     <SelectValue placeholder="Auto-assign (recommended)" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">Auto-assign (recommended)</SelectItem>
+                    <SelectItem value="auto">Auto-assign (recommended)</SelectItem>
                     {salesReps
                       .filter((rep: any) => rep.status === 'active')
                       .map((rep: any) => (

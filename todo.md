@@ -600,3 +600,9 @@
 
 ## Bug Fixes
 - [x] Fix nested anchor tag error in AdminLayout component (removed nested <a> tags from Link components)
+
+## Fix Admin Pages Missing AdminLayout
+- [x] Add AdminLayout wrapper to Team.tsx (rewritten with clean structure)
+- [ ] Check all other admin pages for AdminLayout usage
+- [ ] Ensure sidebar navigation appears on all admin pages
+- [ ] Ensure Back to Dashboard button appears on all admin sub-pages

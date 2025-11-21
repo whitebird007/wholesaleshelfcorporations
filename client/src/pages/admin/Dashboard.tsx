@@ -24,29 +24,25 @@ export default function AdminDashboard() {
       title: "Total Reservations",
       value: stats?.totalReservations || 0,
       icon: FileText,
-      gradient: "from-blue-500 to-blue-600",
-      bgGradient: "from-blue-50 to-blue-100",
+      iconColor: "text-gray-700",
     },
     {
       title: "Pending Reservations",
       value: stats?.pendingReservations || 0,
       icon: TrendingUp,
-      gradient: "from-purple-500 to-purple-600",
-      bgGradient: "from-purple-50 to-purple-100",
+      iconColor: "text-gray-700",
     },
     {
       title: "Analysis Requests",
       value: stats?.totalAnalysisRequests || 0,
       icon: MessageSquare,
-      gradient: "from-pink-500 to-pink-600",
-      bgGradient: "from-pink-50 to-pink-100",
+      iconColor: "text-gray-700",
     },
     {
       title: "Available Inventory",
       value: stats?.availableInventory || 20,
       icon: Package,
-      gradient: "from-green-500 to-green-600",
-      bgGradient: "from-green-50 to-green-100",
+      iconColor: "text-gray-700",
     },
   ];
 
@@ -56,7 +52,7 @@ export default function AdminDashboard() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-4xl font-black mb-2 bg-gradient-to-r from-primary via-purple-600 to-pink-600 bg-clip-text text-transparent">
+            <h1 className="text-4xl font-bold mb-2 text-gray-900">
               Dashboard Overview
             </h1>
             <p className="text-gray-600 text-lg">
@@ -95,7 +91,7 @@ export default function AdminDashboard() {
               </Button>
             </Link>
             <Link href="/admin/reports">
-              <Button className="bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 gap-2 px-6">
+              <Button className="bg-gray-900 hover:bg-gray-800 text-white gap-2 px-6">
                 <BarChart3 className="w-4 h-4" />
                 View Reports
                 <ArrowRight className="w-4 h-4" />
@@ -111,16 +107,16 @@ export default function AdminDashboard() {
             return (
               <Card
                 key={stat.title}
-                className={`p-6 border-2 border-gray-200 shadow-lg hover:shadow-xl transition-all hover:scale-105 bg-gradient-to-br ${stat.bgGradient}`}
+                className="p-6 border border-gray-200 bg-white shadow-sm hover:shadow-md transition-shadow"
               >
                 <div className="flex items-start justify-between mb-4">
-                  <div className={`p-3 rounded-xl bg-gradient-to-br ${stat.gradient} shadow-md`}>
-                    <Icon className="w-6 h-6 text-white" />
+                  <div className="p-3 rounded-lg bg-gray-100">
+                    <Icon className={`w-6 h-6 ${stat.iconColor}`} />
                   </div>
                 </div>
                 <div>
-                  <p className="text-gray-600 text-sm font-medium mb-1">{stat.title}</p>
-                  <p className="text-4xl font-black text-gray-900">{stat.value}</p>
+                  <p className="text-gray-500 text-sm font-medium mb-1">{stat.title}</p>
+                  <p className="text-3xl font-bold text-gray-900">{stat.value}</p>
                 </div>
               </Card>
             );
@@ -132,10 +128,10 @@ export default function AdminDashboard() {
           {/* Reservation Trends Chart */}
           <Card className="p-6 border-2 border-gray-200 shadow-lg bg-white">
             <div className="flex items-center gap-3 mb-6">
-              <div className="p-2 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600">
-                <BarChart3 className="w-5 h-5 text-white" />
+              <div className="p-2 rounded-lg bg-gray-100">
+                <BarChart3 className="w-5 h-5 text-gray-700" />
               </div>
-              <h2 className="text-2xl font-bold">Reservation Trends</h2>
+              <h2 className="text-2xl font-bold text-gray-900">Reservation Trends</h2>
             </div>
             <ResponsiveContainer width="100%" height={300}>
               <LineChart data={stats?.reservationTrends || []}>
@@ -154,10 +150,10 @@ export default function AdminDashboard() {
           {/* Revenue Analytics Chart */}
           <Card className="p-6 border-2 border-gray-200 shadow-lg bg-white">
             <div className="flex items-center gap-3 mb-6">
-              <div className="p-2 rounded-lg bg-gradient-to-br from-green-500 to-emerald-600">
-                <DollarSign className="w-5 h-5 text-white" />
+              <div className="p-2 rounded-lg bg-gray-100">
+                <DollarSign className="w-5 h-5 text-gray-700" />
               </div>
-              <h2 className="text-2xl font-bold">Revenue Analytics</h2>
+              <h2 className="text-2xl font-bold text-gray-900">Revenue Analytics</h2>
             </div>
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={stats?.revenueData || []}>
@@ -177,11 +173,11 @@ export default function AdminDashboard() {
 
         {/* Conversion Rate Chart */}
         <Card className="p-6 border-2 border-gray-200 shadow-lg bg-white mb-8">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="p-2 rounded-lg bg-gradient-to-br from-purple-500 to-pink-600">
-              <TrendingUpIcon className="w-5 h-5 text-white" />
-            </div>
-            <h2 className="text-2xl font-bold">Conversion Funnel</h2>
+            <div className="flex items-center gap-3 mb-6">
+              <div className="p-2 rounded-lg bg-gray-100">
+                <TrendingUpIcon className="w-5 h-5 text-gray-700" />
+              </div>
+              <h2 className="text-2xl font-bold text-gray-900">Conversion Funnel</h2>
             <p className="ml-auto text-sm text-gray-600">
               Conversion Rate: <span className="font-bold text-primary">{stats?.conversionRate || 0}%</span>
             </p>
@@ -205,85 +201,85 @@ export default function AdminDashboard() {
         {/* Quick Access Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
           <Link href="/admin/team">
-            <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer bg-gradient-to-br from-blue-50 to-blue-100 border-2 border-blue-200">
+            <Card className="p-6 hover:shadow-md transition-shadow cursor-pointer bg-white border border-gray-200">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-blue-600 font-semibold mb-1">Team & Booking Links</p>
-                  <p className="text-xs text-blue-500">Manage sales reps</p>
+                  <p className="text-sm text-gray-900 font-semibold mb-1">Team & Booking Links</p>
+                  <p className="text-xs text-gray-500">Manage sales reps</p>
                 </div>
-                <ArrowRight className="w-5 h-5 text-blue-600" />
+                <ArrowRight className="w-5 h-5 text-gray-400" />
               </div>
             </Card>
           </Link>
 
           <Link href="/admin/commissions">
-            <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer bg-gradient-to-br from-green-50 to-green-100 border-2 border-green-200">
+            <Card className="p-6 hover:shadow-md transition-shadow cursor-pointer bg-white border border-gray-200">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-green-600 font-semibold mb-1">Commission Tracking</p>
-                  <p className="text-xs text-green-500">Manage payments</p>
+                  <p className="text-sm text-gray-900 font-semibold mb-1">Commission Tracking</p>
+                  <p className="text-xs text-gray-500">Manage payments</p>
                 </div>
-                <DollarSign className="w-5 h-5 text-green-600" />
+                <DollarSign className="w-5 h-5 text-gray-400" />
               </div>
             </Card>
           </Link>
 
           <Link href="/admin/surveys">
-            <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer bg-gradient-to-br from-purple-50 to-purple-100 border-2 border-purple-200">
+            <Card className="p-6 hover:shadow-md transition-shadow cursor-pointer bg-white border border-gray-200">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-purple-600 font-semibold mb-1">Customer Surveys</p>
-                  <p className="text-xs text-purple-500">View feedback</p>
+                  <p className="text-sm text-gray-900 font-semibold mb-1">Customer Surveys</p>
+                  <p className="text-xs text-gray-500">View feedback</p>
                 </div>
-                <Send className="w-5 h-5 text-purple-600" />
+                <Send className="w-5 h-5 text-gray-400" />
               </div>
             </Card>
           </Link>
 
           <Link href="/admin/analytics">
-            <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer bg-gradient-to-br from-orange-50 to-orange-100 border-2 border-orange-200">
+            <Card className="p-6 hover:shadow-md transition-shadow cursor-pointer bg-white border border-gray-200">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-orange-600 font-semibold mb-1">Booking Analytics</p>
-                  <p className="text-xs text-orange-500">View metrics</p>
+                  <p className="text-sm text-gray-900 font-semibold mb-1">Booking Analytics</p>
+                  <p className="text-xs text-gray-500">View metrics</p>
                 </div>
-                <BarChart3 className="w-5 h-5 text-orange-600" />
+                <BarChart3 className="w-5 h-5 text-gray-400" />
               </div>
             </Card>
           </Link>
 
           <Link href="/admin/leaderboard">
-            <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer bg-gradient-to-br from-yellow-50 to-yellow-100 border-2 border-yellow-200">
+            <Card className="p-6 hover:shadow-md transition-shadow cursor-pointer bg-white border border-gray-200">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-yellow-600 font-semibold mb-1">Sales Leaderboard</p>
-                  <p className="text-xs text-yellow-500">Rep rankings</p>
+                  <p className="text-sm text-gray-900 font-semibold mb-1">Sales Leaderboard</p>
+                  <p className="text-xs text-gray-500">Rep rankings</p>
                 </div>
-                <Trophy className="w-5 h-5 text-yellow-600" />
+                <Trophy className="w-5 h-5 text-gray-400" />
               </div>
             </Card>
           </Link>
 
           <Link href="/admin/loyalty">
-            <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer bg-gradient-to-br from-pink-50 to-pink-100 border-2 border-pink-200">
+            <Card className="p-6 hover:shadow-md transition-shadow cursor-pointer bg-white border border-gray-200">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-pink-600 font-semibold mb-1">Loyalty Program</p>
-                  <p className="text-xs text-pink-500">Customer rewards</p>
+                  <p className="text-sm text-gray-900 font-semibold mb-1">Loyalty Program</p>
+                  <p className="text-xs text-gray-500">Customer rewards</p>
                 </div>
-                <Gift className="w-5 h-5 text-pink-600" />
+                <Gift className="w-5 h-5 text-gray-400" />
               </div>
             </Card>
           </Link>
 
           <Link href="/admin/retention">
-            <Card className="p-6 bg-gradient-to-br from-red-50 to-orange-50 border-2 border-red-200 hover:shadow-xl transition-all hover:scale-105 cursor-pointer">
+            <Card className="p-6 hover:shadow-md transition-shadow cursor-pointer bg-white border border-gray-200">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-red-600 font-semibold mb-1">Retention Campaigns</p>
-                  <p className="text-xs text-red-500">Win back customers</p>
+                  <p className="text-sm text-gray-900 font-semibold mb-1">Retention Campaigns</p>
+                  <p className="text-xs text-gray-500">Win back customers</p>
                 </div>
-                <MailWarning className="w-5 h-5 text-red-600" />
+                <MailWarning className="w-5 h-5 text-gray-400" />
               </div>
             </Card>
           </Link>
@@ -293,17 +289,17 @@ export default function AdminDashboard() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">    {/* Recent Reservations */}
           <Card className="p-6 border-2 border-gray-200 shadow-lg bg-white">
             <div className="flex items-center gap-3 mb-6">
-              <div className="p-2 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600">
-                <FileText className="w-5 h-5 text-white" />
+              <div className="p-2 rounded-lg bg-gray-100">
+                <FileText className="w-5 h-5 text-gray-700" />
               </div>
-              <h2 className="text-2xl font-bold">Recent Reservations</h2>
+              <h2 className="text-2xl font-bold text-gray-900">Recent Reservations</h2>
             </div>
             <div className="space-y-3">
               {stats?.recentReservations && stats.recentReservations.length > 0 ? (
                 stats.recentReservations.map((reservation: any) => (
                   <div
                     key={reservation.id}
-                    className="p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl border border-gray-200"
+                    className="p-4 bg-gray-50 rounded-xl border border-gray-200"
                   >
                     <div className="flex justify-between items-start mb-2">
                       <p className="font-bold text-gray-900">{reservation.corporationName}</p>
@@ -332,17 +328,17 @@ export default function AdminDashboard() {
           {/* Recent Analysis Requests */}
           <Card className="p-6 border-2 border-gray-200 shadow-lg bg-white">
             <div className="flex items-center gap-3 mb-6">
-              <div className="p-2 rounded-lg bg-gradient-to-br from-pink-500 to-pink-600">
-                <MessageSquare className="w-5 h-5 text-white" />
+              <div className="p-2 rounded-lg bg-gray-100">
+                <MessageSquare className="w-5 h-5 text-gray-700" />
               </div>
-              <h2 className="text-2xl font-bold">Recent Analysis Requests</h2>
+              <h2 className="text-2xl font-bold text-gray-900">Recent Analysis Requests</h2>
             </div>
             <div className="space-y-3">
               {stats?.recentAnalysisRequests && stats.recentAnalysisRequests.length > 0 ? (
                 stats.recentAnalysisRequests.map((request: any) => (
                   <div
                     key={request.id}
-                    className="p-4 bg-gradient-to-r from-pink-50 to-purple-50 rounded-xl border border-gray-200"
+                    className="p-4 bg-gray-50 rounded-xl border border-gray-200"
                   >
                     <div className="flex justify-between items-start mb-2">
                       <p className="font-bold text-gray-900">{request.name}</p>
