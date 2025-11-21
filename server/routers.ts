@@ -1950,6 +1950,178 @@ export const appRouter = router({
         // Sort by conversion rate descending
         return analytics.sort((a, b) => b.conversionRate - a.conversionRate);
       }),
+
+    // Get advanced booking funnel analytics
+    getBookingFunnel: adminProcedure
+      .input(z.object({ dateRange: z.number().default(30) }))
+      .query(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        const now = new Date();
+        const startDate = new Date(now.getTime() - input.dateRange * 24 * 60 * 60 * 1000);
+        
+        // Total clicks
+        const clicks = await db
+          .select({ count: sql`COUNT(*)` })
+          .from(bookingLinkClicks)
+          .where(gte(bookingLinkClicks.clickedAt, startDate));
+        
+        const totalClicks = (clicks[0]?.count as number) || 0;
+        
+        // Total bookings
+        const bookings = await db
+          .select({ count: sql`COUNT(*)` })
+          .from(strategyCallAppointments)
+          .where(gte(strategyCallAppointments.createdAt, startDate));
+        
+        const totalBookings = (bookings[0]?.count as number) || 0;
+        
+        // Completed appointments
+        const completed = await db
+          .select({ count: sql`COUNT(*)` })
+          .from(strategyCallAppointments)
+          .where(
+            and(
+              eq(strategyCallAppointments.status, 'completed'),
+              gte(strategyCallAppointments.createdAt, startDate)
+            )
+          );
+        
+        const totalCompleted = (completed[0]?.count as number) || 0;
+        
+        return {
+          funnel: [
+            { stage: 'Clicks', count: totalClicks, percentage: 100 },
+            { stage: 'Bookings', count: totalBookings, percentage: totalClicks > 0 ? (totalBookings / totalClicks) * 100 : 0 },
+            { stage: 'Completed', count: totalCompleted, percentage: totalBookings > 0 ? (totalCompleted / totalBookings) * 100 : 0 },
+          ],
+          summary: {
+            totalClicks,
+            totalBookings,
+            totalCompleted,
+            conversionRate: totalClicks > 0 ? (totalBookings / totalClicks) * 100 : 0,
+            completionRate: totalBookings > 0 ? (totalCompleted / totalBookings) * 100 : 0,
+          },
+        };
+      }),
+
+    // Get revenue by rep
+    getRevenueByRep: adminProcedure
+      .input(z.object({ dateRange: z.number().default(30) }))
+      .query(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        const now = new Date();
+        const startDate = new Date(now.getTime() - input.dateRange * 24 * 60 * 60 * 1000);
+        
+        const reps = await db
+          .select()
+          .from(salesReps)
+          .where(eq(salesReps.status, 'active'));
+        
+        const revenueData = await Promise.all(
+          reps.map(async (rep) => {
+            const completed = await db
+              .select({ count: sql`COUNT(*)` })
+              .from(strategyCallAppointments)
+              .where(
+                and(
+                  eq(strategyCallAppointments.assignedSalesRepId, rep.id),
+                  eq(strategyCallAppointments.status, 'completed'),
+                  gte(strategyCallAppointments.createdAt, startDate)
+                )
+              );
+            
+            const completedCount = (completed[0]?.count as number) || 0;
+            const revenue = completedCount * 500;
+            
+            return {
+              repId: rep.id,
+              repName: rep.name,
+              completedAppointments: completedCount,
+              revenue,
+            };
+          })
+        );
+        
+        return revenueData.sort((a, b) => b.revenue - a.revenue);
+      }),
+
+    // Get campaign performance metrics
+    getCampaignMetrics: adminProcedure
+      .input(z.object({ dateRange: z.number().default(30) }))
+      .query(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        const now = new Date();
+        const startDate = new Date(now.getTime() - input.dateRange * 24 * 60 * 60 * 1000);
+        
+        const reps = await db
+          .select()
+          .from(salesReps)
+          .where(eq(salesReps.status, 'active'));
+        
+        const metrics = await Promise.all(
+          reps.map(async (rep) => {
+            const clicks = await db
+              .select({ count: sql`COUNT(*)` })
+              .from(bookingLinkClicks)
+              .where(
+                and(
+                  eq(bookingLinkClicks.salesRepId, rep.id),
+                  gte(bookingLinkClicks.clickedAt, startDate)
+                )
+              );
+            
+            const totalClicks = (clicks[0]?.count as number) || 0;
+            
+            const bookings = await db
+              .select({ count: sql`COUNT(*)` })
+              .from(strategyCallAppointments)
+              .where(
+                and(
+                  eq(strategyCallAppointments.assignedSalesRepId, rep.id),
+                  gte(strategyCallAppointments.createdAt, startDate)
+                )
+              );
+            
+            const totalBookings = (bookings[0]?.count as number) || 0;
+            
+            const completed = await db
+              .select({ count: sql`COUNT(*)` })
+              .from(strategyCallAppointments)
+              .where(
+                and(
+                  eq(strategyCallAppointments.assignedSalesRepId, rep.id),
+                  eq(strategyCallAppointments.status, 'completed'),
+                  gte(strategyCallAppointments.createdAt, startDate)
+                )
+              );
+            
+            const totalCompleted = (completed[0]?.count as number) || 0;
+            
+            const ctr = totalClicks > 0 ? (totalBookings / totalClicks) * 100 : 0;
+            const conversionRate = totalClicks > 0 ? (totalBookings / totalClicks) * 100 : 0;
+            const roi = totalClicks > 0 ? ((totalCompleted * 500) / (totalClicks * 10)) * 100 : 0;
+            
+            return {
+              repId: rep.id,
+              repName: rep.name,
+              clicks: totalClicks,
+              bookings: totalBookings,
+              completed: totalCompleted,
+              ctr: ctr.toFixed(2),
+              conversionRate: conversionRate.toFixed(2),
+              roi: roi.toFixed(2),
+            };
+          })
+        );
+        
+        return metrics.sort((a, b) => parseFloat(b.roi) - parseFloat(a.roi));
+      }),
   }),
 
   // Public Survey Routes
@@ -2027,6 +2199,57 @@ export const appRouter = router({
           .where(eq(satisfactionSurveys.id, survey.id));
         
         return { success: true };
+      }),
+
+    updateAppointmentStatus: adminProcedure
+      .input(z.object({
+        appointmentId: z.number(),
+        status: z.enum(['scheduled', 'completed', 'no-show', 'rescheduled', 'cancelled']),
+        notes: z.string().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error('Database not available');
+        
+        const [appointment] = await db
+          .select()
+          .from(strategyCallAppointments)
+          .where(eq(strategyCallAppointments.id, input.appointmentId));
+        
+        if (!appointment) {
+          throw new Error('Appointment not found');
+        }
+        
+        await db
+          .update(strategyCallAppointments)
+          .set({
+            status: input.status,
+            notes: input.notes,
+            updatedAt: new Date(),
+          })
+          .where(eq(strategyCallAppointments.id, input.appointmentId));
+        
+        const statusMessages: Record<string, string> = {
+          'completed': 'Your strategy call has been completed. Thank you for meeting with us!',
+          'no-show': 'We noticed you missed your scheduled strategy call. Please contact us to reschedule.',
+          'rescheduled': 'Your appointment has been rescheduled. Check your email for the new date and time.',
+          'cancelled': 'Your strategy call has been cancelled. Please contact us if you would like to reschedule.',
+        };
+        
+        const statusMessage = statusMessages[input.status] || 'Your appointment status has been updated.';
+        
+        sendEmail({
+          to: appointment.customerEmail,
+          subject: `Appointment Status Update`,
+          html: `Status updated to ${input.status}`,
+        }).catch(error => {
+          console.error('[Appointment] Failed to send status update email:', error);
+        });
+        
+        return {
+          success: true,
+          message: `Appointment status updated to ${input.status}`,
+        };
       }),
   }),
 });

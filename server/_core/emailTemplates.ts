@@ -482,3 +482,294 @@ export async function getFollowUp48hSubject(): Promise<string> {
   const settings = await getEmailSettings();
   return settings.followUp48hSubject;
 }
+
+/**
+ * Appointment confirmation email for customer with token links
+ */
+export async function getAppointmentConfirmationEmail(data: {
+  customerName: string;
+  appointmentDate: Date;
+  appointmentTime: string;
+  repName: string;
+  repEmail: string;
+  repPhone: string;
+  rescheduleToken?: string;
+  cancelToken?: string;
+  meetingLink?: string;
+}): Promise<string> {
+  const settings = await getEmailSettings();
+  const baseUrl = process.env.VITE_FRONTEND_URL || 'https://wholesaleshelfcorporations.com';
+  
+  const appointmentDateTime = new Date(data.appointmentDate).toLocaleDateString('en-US', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+  
+  const rescheduleLink = data.rescheduleToken ? `${baseUrl}/reschedule/${data.rescheduleToken}` : '';
+  const cancelLink = data.cancelToken ? `${baseUrl}/cancel/${data.cancelToken}` : '';
+  
+  const content = `
+    <h2 style="margin: 0 0 20px; color: #111827; font-size: 28px; font-weight: 800;">
+      Your Strategy Call is Confirmed ✅
+    </h2>
+    
+    <p style="margin: 0 0 20px; color: #374151; font-size: 16px; line-height: 1.6;">
+      Hi <strong>${data.customerName}</strong>,
+    </p>
+    
+    <p style="margin: 0 0 30px; color: #374151; font-size: 16px; line-height: 1.6;">
+      Great news! Your strategy call has been scheduled. We're excited to discuss how we can help you achieve your business goals.
+    </p>
+    
+    <div style="background: linear-gradient(135deg, ${settings.primaryColor}15 0%, ${settings.secondaryColor}15 100%); border-radius: 12px; padding: 25px; margin: 0 0 30px; border: 2px solid #E5E7EB;">
+      <h3 style="margin: 0 0 20px; color: #111827; font-size: 20px; font-weight: 700;">
+        📅 Appointment Details
+      </h3>
+      
+      <table cellpadding="0" cellspacing="0" border="0" width="100%">
+        <tr>
+          <td style="padding: 10px 0; color: #6B7280; font-size: 14px; font-weight: 600;">Date:</td>
+          <td style="padding: 10px 0; color: #111827; font-size: 14px; font-weight: 700; text-align: right;">${appointmentDateTime}</td>
+        </tr>
+        <tr>
+          <td style="padding: 10px 0; color: #6B7280; font-size: 14px; font-weight: 600;">Time:</td>
+          <td style="padding: 10px 0; color: #111827; font-size: 14px; font-weight: 700; text-align: right;">${data.appointmentTime} EST</td>
+        </tr>
+        <tr>
+          <td style="padding: 10px 0; color: #6B7280; font-size: 14px; font-weight: 600;">Your Rep:</td>
+          <td style="padding: 10px 0; color: #111827; font-size: 14px; font-weight: 700; text-align: right;">${data.repName}</td>
+        </tr>
+      </table>
+    </div>
+    
+    <div style="background: linear-gradient(135deg, #DBEAFE 0%, #E9D5FF 100%); border-radius: 12px; padding: 20px; margin: 0 0 30px; border-left: 4px solid ${settings.secondaryColor};">
+      <h4 style="margin: 0 0 15px; color: #111827; font-size: 16px; font-weight: 700;">
+        📞 Contact Your Rep
+      </h4>
+      <p style="margin: 0 0 10px; color: #374151; font-size: 14px; line-height: 1.6;">
+        <strong>Email:</strong> <a href="mailto:${data.repEmail}" style="color: ${settings.secondaryColor}; text-decoration: none;">${data.repEmail}</a>
+      </p>
+      <p style="margin: 0; color: #374151; font-size: 14px; line-height: 1.6;">
+        <strong>Phone:</strong> <a href="tel:${data.repPhone}" style="color: ${settings.secondaryColor}; text-decoration: none;">${data.repPhone}</a>
+      </p>
+    </div>
+    
+    ${data.meetingLink ? `
+      <div style="text-align: center; margin: 30px 0;">
+        <a href="${data.meetingLink}" style="display: inline-block; background: linear-gradient(135deg, ${settings.primaryColor} 0%, ${settings.accentColor} 100%); color: white; text-decoration: none; padding: 15px 40px; border-radius: 8px; font-weight: 700; font-size: 16px; box-shadow: 0 4px 12px rgba(91,95,255,0.3);">
+          Join Video Call
+        </a>
+      </div>
+    ` : ''}
+    
+    <div style="background: #F3F4F6; border-radius: 12px; padding: 20px; margin: 30px 0;">
+      <h4 style="margin: 0 0 15px; color: #111827; font-size: 16px; font-weight: 700;">
+        Need to Make Changes?
+      </h4>
+      <p style="margin: 0 0 15px; color: #374151; font-size: 14px; line-height: 1.6;">
+        No problem! You can reschedule or cancel your appointment using the links below. Changes must be made at least 24 hours before your scheduled call.
+      </p>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        ${rescheduleLink ? `
+          <a href="${rescheduleLink}" style="display: inline-block; background: ${settings.primaryColor}; color: white; text-decoration: none; padding: 12px 24px; border-radius: 6px; font-weight: 600; font-size: 14px;">
+            📅 Reschedule Call
+          </a>
+        ` : ''}
+        ${cancelLink ? `
+          <a href="${cancelLink}" style="display: inline-block; background: #EF4444; color: white; text-decoration: none; padding: 12px 24px; border-radius: 6px; font-weight: 600; font-size: 14px;">
+            ❌ Cancel Call
+          </a>
+        ` : ''}
+      </div>
+    </div>
+    
+    <p style="margin: 0 0 20px; color: #374151; font-size: 16px; line-height: 1.6;">
+      We look forward to speaking with you! If you have any questions before the call, feel free to reach out to ${data.repName} directly.
+    </p>
+  `;
+  
+  return await getEmailTemplate(content, settings);
+}
+
+/**
+ * Appointment reminder email for customer (24h before)
+ */
+export async function getAppointmentReminder24hEmail(data: {
+  customerName: string;
+  appointmentDate: Date;
+  appointmentTime: string;
+  repName: string;
+  repPhone: string;
+  rescheduleToken?: string;
+  cancelToken?: string;
+  meetingLink?: string;
+}): Promise<string> {
+  const settings = await getEmailSettings();
+  const baseUrl = process.env.VITE_FRONTEND_URL || 'https://wholesaleshelfcorporations.com';
+  
+  const appointmentDateTime = new Date(data.appointmentDate).toLocaleDateString('en-US', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+  
+  const rescheduleLink = data.rescheduleToken ? `${baseUrl}/reschedule/${data.rescheduleToken}` : '';
+  const cancelLink = data.cancelToken ? `${baseUrl}/cancel/${data.cancelToken}` : '';
+  
+  const content = `
+    <h2 style="margin: 0 0 20px; color: #111827; font-size: 28px; font-weight: 800;">
+      Reminder: Your Strategy Call is Tomorrow 📞
+    </h2>
+    
+    <p style="margin: 0 0 20px; color: #374151; font-size: 16px; line-height: 1.6;">
+      Hi <strong>${data.customerName}</strong>,
+    </p>
+    
+    <p style="margin: 0 0 30px; color: #374151; font-size: 16px; line-height: 1.6;">
+      This is a friendly reminder that your strategy call with ${data.repName} is scheduled for tomorrow at ${data.appointmentTime} EST.
+    </p>
+    
+    <div style="background: linear-gradient(135deg, #FEF3C7 0%, #FED7AA 100%); border-radius: 12px; padding: 25px; margin: 0 0 30px; border: 2px solid #F59E0B;">
+      <h3 style="margin: 0 0 20px; color: #111827; font-size: 20px; font-weight: 700;">
+        ⏰ Call Details
+      </h3>
+      
+      <table cellpadding="0" cellspacing="0" border="0" width="100%">
+        <tr>
+          <td style="padding: 10px 0; color: #78350F; font-size: 14px; font-weight: 600;">Date:</td>
+          <td style="padding: 10px 0; color: #111827; font-size: 14px; font-weight: 700; text-align: right;">${appointmentDateTime}</td>
+        </tr>
+        <tr>
+          <td style="padding: 10px 0; color: #78350F; font-size: 14px; font-weight: 600;">Time:</td>
+          <td style="padding: 10px 0; color: #111827; font-size: 14px; font-weight: 700; text-align: right;">${data.appointmentTime} EST</td>
+        </tr>
+        <tr>
+          <td style="padding: 10px 0; color: #78350F; font-size: 14px; font-weight: 600;">Rep:</td>
+          <td style="padding: 10px 0; color: #111827; font-size: 14px; font-weight: 700; text-align: right;">${data.repName}</td>
+        </tr>
+        <tr>
+          <td style="padding: 10px 0; color: #78350F; font-size: 14px; font-weight: 600;">Phone:</td>
+          <td style="padding: 10px 0; color: #111827; font-size: 14px; font-weight: 700; text-align: right;">
+            <a href="tel:${data.repPhone}" style="color: ${settings.secondaryColor}; text-decoration: none;">${data.repPhone}</a>
+          </td>
+        </tr>
+      </table>
+    </div>
+    
+    ${data.meetingLink ? `
+      <div style="text-align: center; margin: 30px 0;">
+        <a href="${data.meetingLink}" style="display: inline-block; background: linear-gradient(135deg, ${settings.primaryColor} 0%, ${settings.accentColor} 100%); color: white; text-decoration: none; padding: 15px 40px; border-radius: 8px; font-weight: 700; font-size: 16px; box-shadow: 0 4px 12px rgba(91,95,255,0.3);">
+          Join Video Call
+        </a>
+      </div>
+    ` : ''}
+    
+    <div style="background: #F3F4F6; border-radius: 12px; padding: 20px; margin: 30px 0;">
+      <h4 style="margin: 0 0 15px; color: #111827; font-size: 16px; font-weight: 700;">
+        Need to Reschedule?
+      </h4>
+      <p style="margin: 0 0 15px; color: #374151; font-size: 14px; line-height: 1.6;">
+        If you need to reschedule or cancel, you can do so using the links below.
+      </p>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        ${rescheduleLink ? `
+          <a href="${rescheduleLink}" style="display: inline-block; background: ${settings.primaryColor}; color: white; text-decoration: none; padding: 12px 24px; border-radius: 6px; font-weight: 600; font-size: 14px;">
+            📅 Reschedule
+          </a>
+        ` : ''}
+        ${cancelLink ? `
+          <a href="${cancelLink}" style="display: inline-block; background: #EF4444; color: white; text-decoration: none; padding: 12px 24px; border-radius: 6px; font-weight: 600; font-size: 14px;">
+            ❌ Cancel
+          </a>
+        ` : ''}
+      </div>
+    </div>
+    
+    <p style="margin: 0 0 20px; color: #374151; font-size: 16px; line-height: 1.6;">
+      We're looking forward to speaking with you tomorrow. See you then!
+    </p>
+  `;
+  
+  return await getEmailTemplate(content, settings);
+}
+
+/**
+ * Appointment reminder email for customer (1h before)
+ */
+export async function getAppointmentReminder1hEmail(data: {
+  customerName: string;
+  appointmentTime: string;
+  repName: string;
+  repPhone: string;
+  meetingLink?: string;
+}): Promise<string> {
+  const settings = await getEmailSettings();
+  
+  const content = `
+    <h2 style="margin: 0 0 20px; color: #111827; font-size: 28px; font-weight: 800;">
+      Your Strategy Call Starts in 1 Hour! ⏱️
+    </h2>
+    
+    <p style="margin: 0 0 20px; color: #374151; font-size: 16px; line-height: 1.6;">
+      Hi <strong>${data.customerName}</strong>,
+    </p>
+    
+    <p style="margin: 0 0 30px; color: #374151; font-size: 16px; line-height: 1.6;">
+      Your strategy call with ${data.repName} is starting in just 1 hour at ${data.appointmentTime} EST. Get ready to discuss your business goals!
+    </p>
+    
+    <div style="background: linear-gradient(135deg, #DBEAFE 0%, #E9D5FF 100%); border-radius: 12px; padding: 25px; margin: 0 0 30px; border: 2px solid #667eea;">
+      <h3 style="margin: 0 0 15px; color: #111827; font-size: 20px; font-weight: 700;">
+        📞 Call Information
+      </h3>
+      
+      <p style="margin: 0 0 10px; color: #374151; font-size: 14px; line-height: 1.6;">
+        <strong>Time:</strong> ${data.appointmentTime} EST
+      </p>
+      <p style="margin: 0 0 10px; color: #374151; font-size: 14px; line-height: 1.6;">
+        <strong>Your Rep:</strong> ${data.repName}
+      </p>
+      <p style="margin: 0; color: #374151; font-size: 14px; line-height: 1.6;">
+        <strong>Phone:</strong> <a href="tel:${data.repPhone}" style="color: ${settings.secondaryColor}; text-decoration: none;">${data.repPhone}</a>
+      </p>
+    </div>
+    
+    ${data.meetingLink ? `
+      <div style="text-align: center; margin: 30px 0;">
+        <a href="${data.meetingLink}" style="display: inline-block; background: linear-gradient(135deg, ${settings.primaryColor} 0%, ${settings.accentColor} 100%); color: white; text-decoration: none; padding: 15px 40px; border-radius: 8px; font-weight: 700; font-size: 16px; box-shadow: 0 4px 12px rgba(91,95,255,0.3);">
+          Join Video Call Now
+        </a>
+      </div>
+    ` : ''}
+    
+    <p style="margin: 0 0 20px; color: #374151; font-size: 16px; line-height: 1.6;">
+      We're excited to help you grow your business. See you in 1 hour!
+    </p>
+  `;
+  
+  return await getEmailTemplate(content, settings);
+}
+
+/**
+ * Get email subject line for appointment confirmation
+ */
+export async function getAppointmentConfirmationSubject(): Promise<string> {
+  return 'Your Strategy Call is Confirmed ✅';
+}
+
+/**
+ * Get email subject line for appointment reminder (24h)
+ */
+export async function getAppointmentReminder24hSubject(): Promise<string> {
+  return 'Reminder: Your Strategy Call is Tomorrow';
+}
+
+/**
+ * Get email subject line for appointment reminder (1h)
+ */
+export async function getAppointmentReminder1hSubject(): Promise<string> {
+  return 'Your Strategy Call Starts in 1 Hour!';
+}

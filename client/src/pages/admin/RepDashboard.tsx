@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -12,7 +11,22 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { trpc } from '@/lib/trpc';
-import { Loader2, Calendar, Phone, Mail, Link2, CheckCircle2, Clock, AlertCircle } from 'lucide-react';
+import { Loader2, Calendar, Phone, Mail, Link2, CheckCircle2, Clock, AlertCircle, ChevronDown } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { useAdminGuard } from '@/hooks/useAdminGuard';
 import { formatDistanceToNow } from 'date-fns';
 import { toast } from 'sonner';
@@ -48,14 +62,43 @@ export default function RepDashboard() {
     cancelled: appointments?.filter((a) => a.status === 'cancelled').length || 0,
   };
 
-  const handleMarkComplete = async (appointmentId: number) => {
-    try {
-      // Call mutation to mark appointment as complete
-      toast.success('Appointment marked as complete');
+  const [statusDialogOpen, setStatusDialogOpen] = useState(false);
+  const [selectedAppointmentId, setSelectedAppointmentId] = useState<number | null>(null);
+  const [selectedStatus, setSelectedStatus] = useState<string | null>(null);
+  const [statusNotes, setStatusNotes] = useState('');
+
+  const updateStatusMutation = trpc.admin.updateAppointmentStatus.useMutation({
+    onSuccess: () => {
+      toast.success('Appointment status updated successfully');
+      setStatusDialogOpen(false);
+      setSelectedAppointmentId(null);
+      setSelectedStatus(null);
+      setStatusNotes('');
       refetch();
-    } catch (error: any) {
-      toast.error(error.message || 'Failed to update appointment');
+    },
+    onError: (error: any) => {
+      toast.error(error.message || 'Failed to update appointment status');
+    },
+  });
+
+  const handleStatusChange = (appointmentId: number, status: string) => {
+    setSelectedAppointmentId(appointmentId);
+    setSelectedStatus(status);
+    setStatusDialogOpen(true);
+  };
+
+  const confirmStatusChange = () => {
+    if (selectedAppointmentId && selectedStatus) {
+      updateStatusMutation.mutate({
+        appointmentId: selectedAppointmentId,
+        status: selectedStatus as 'scheduled' | 'completed' | 'no-show' | 'rescheduled' | 'cancelled',
+        notes: statusNotes || undefined,
+      });
     }
+  };
+
+  const handleMarkComplete = async (appointmentId: number) => {
+    handleStatusChange(appointmentId, 'completed');
   };
 
   const getStatusColor = (status: string) => {
@@ -237,15 +280,47 @@ export default function RepDashboard() {
                           )}
                         </TableCell>
                         <TableCell>
-                          <div className="flex gap-2">
+                          <div className="flex gap-2 items-center">
                             {apt.status === 'scheduled' && (
-                              <Button
-                                size="sm"
-                                variant="outline"
-                                onClick={() => handleMarkComplete(apt.id)}
-                              >
-                                Complete
-                              </Button>
+                              <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                  <Button
+                                    size="sm"
+                                    variant="outline"
+                                    className="flex items-center gap-1"
+                                  >
+                                    Update Status
+                                    <ChevronDown className="w-4 h-4" />
+                                  </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end">
+                                  <DropdownMenuItem
+                                    onClick={() => handleStatusChange(apt.id, 'completed')}
+                                  >
+                                    Mark Completed
+                                  </DropdownMenuItem>
+                                  <DropdownMenuItem
+                                    onClick={() => handleStatusChange(apt.id, 'no-show')}
+                                  >
+                                    Mark No-Show
+                                  </DropdownMenuItem>
+                                  <DropdownMenuItem
+                                    onClick={() => handleStatusChange(apt.id, 'rescheduled')}
+                                  >
+                                    Mark Rescheduled
+                                  </DropdownMenuItem>
+                                  <DropdownMenuItem
+                                    onClick={() => handleStatusChange(apt.id, 'cancelled')}
+                                  >
+                                    Cancel Appointment
+                                  </DropdownMenuItem>
+                                </DropdownMenuContent>
+                              </DropdownMenu>
+                            )}
+                            {apt.status !== 'scheduled' && (
+                              <span className="text-sm text-slate-500">
+                                {apt.status.charAt(0).toUpperCase() + apt.status.slice(1)}
+                              </span>
                             )}
                             <Button
                               size="sm"
@@ -269,6 +344,34 @@ export default function RepDashboard() {
           </CardContent>
         </Card>
       </div>
+
+      <AlertDialog open={statusDialogOpen} onOpenChange={setStatusDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogTitle>Confirm Status Update</AlertDialogTitle>
+          <AlertDialogDescription>
+            Mark appointment as {selectedStatus}? Customer will be notified.
+          </AlertDialogDescription>
+          <div className="mt-4">
+            <label className="text-sm font-medium">Notes:</label>
+            <textarea
+              value={statusNotes}
+              onChange={(e) => setStatusNotes(e.target.value)}
+              placeholder="Add notes..."
+              className="w-full mt-2 p-2 border rounded text-sm"
+              rows={3}
+            />
+          </div>
+          <div className="flex gap-2 justify-end mt-6">
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={confirmStatusChange}
+              disabled={updateStatusMutation.isPending}
+            >
+              {updateStatusMutation.isPending ? 'Updating...' : 'Confirm'}
+            </AlertDialogAction>
+          </div>
+        </AlertDialogContent>
+      </AlertDialog>
     </AdminLayout>
   );
 }

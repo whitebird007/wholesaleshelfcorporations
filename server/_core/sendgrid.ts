@@ -1,5 +1,5 @@
 import sgMail from '@sendgrid/mail';
-import { getReservationConfirmationEmail, getReservationNotificationEmail, getAnalysisConfirmationEmail, getFollowUp24hEmail, getFollowUp48hEmail, getReservationConfirmationSubject, getAnalysisConfirmationSubject, getFollowUp24hSubject, getFollowUp48hSubject } from './emailTemplates';
+import { getReservationConfirmationEmail, getReservationNotificationEmail, getAnalysisConfirmationEmail, getFollowUp24hEmail, getFollowUp48hEmail, getReservationConfirmationSubject, getAnalysisConfirmationSubject, getFollowUp24hSubject, getFollowUp48hSubject, getAppointmentConfirmationEmail, getAppointmentReminder24hEmail, getAppointmentReminder1hEmail, getAppointmentConfirmationSubject, getAppointmentReminder24hSubject, getAppointmentReminder1hSubject } from './emailTemplates';
 
 // Initialize SendGrid with API key from environment
 const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
@@ -144,6 +144,76 @@ export async function sendFollowUpEmail48h(data: {
   });
 }
 
+
+/**
+ * Send appointment confirmation to customer with token links for reschedule/cancel
+ */
+export async function sendAppointmentConfirmationToCustomer(data: {
+  customerEmail: string;
+  customerName: string;
+  appointmentDate: Date;
+  appointmentTime: string;
+  repName: string;
+  repEmail: string;
+  repPhone: string;
+  rescheduleToken?: string;
+  cancelToken?: string;
+  meetingLink?: string;
+}): Promise<boolean> {
+  const html = await getAppointmentConfirmationEmail(data);
+  const subject = await getAppointmentConfirmationSubject();
+
+  return sendEmail({
+    to: data.customerEmail,
+    subject,
+    html,
+  });
+}
+
+/**
+ * Send appointment reminder email to customer (24h before)
+ */
+export async function sendAppointmentReminder24h(data: {
+  customerEmail: string;
+  customerName: string;
+  appointmentDate: Date;
+  appointmentTime: string;
+  repName: string;
+  repPhone: string;
+  rescheduleToken?: string;
+  cancelToken?: string;
+  meetingLink?: string;
+}): Promise<boolean> {
+  const html = await getAppointmentReminder24hEmail(data);
+  const subject = await getAppointmentReminder24hSubject();
+
+  return sendEmail({
+    to: data.customerEmail,
+    subject,
+    html,
+  });
+}
+
+/**
+ * Send appointment reminder email to customer (1h before)
+ */
+export async function sendAppointmentReminder1h(data: {
+  customerEmail: string;
+  customerName: string;
+  appointmentTime: string;
+  repName: string;
+  repPhone: string;
+  meetingLink?: string;
+}): Promise<boolean> {
+  const html = await getAppointmentReminder1hEmail(data);
+  const subject = await getAppointmentReminder1hSubject();
+
+  return sendEmail({
+    to: data.customerEmail,
+    subject,
+    html,
+  });
+}
 
 /**
  * Send appointment confirmation to assigned sales rep with reschedule/cancel links
