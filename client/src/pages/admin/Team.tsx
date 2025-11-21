@@ -31,7 +31,10 @@ export default function Team() {
 
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+  const [isLeadAllocationDialogOpen, setIsLeadAllocationDialogOpen] = useState(false);
   const [editingRep, setEditingRep] = useState<any>(null);
+  const [leadAllocationRep, setLeadAllocationRep] = useState<any>(null);
+  const [leadAllocationPercentage, setLeadAllocationPercentage] = useState(0);
   const [copiedId, setCopiedId] = useState<number | null>(null);
   const [formData, setFormData] = useState({
     name: '',
@@ -52,6 +55,7 @@ export default function Team() {
   const updateSalesRep = trpc.admin.updateSalesRep.useMutation();
   const deleteSalesRep = trpc.admin.deleteSalesRep.useMutation();
   const toggleSalesRepStatus = trpc.admin.toggleSalesRepStatus.useMutation();
+  const updateLeadAllocation = trpc.admin.updateLeadAllocation.useMutation();
 
   const handleAdd = async () => {
     if (!formData.name || !formData.email) {
@@ -110,6 +114,27 @@ export default function Team() {
       refetch();
     } catch (error: any) {
       toast.error(error.message || 'Failed to update status');
+    }
+  };
+
+  const openLeadAllocationDialog = (rep: any) => {
+    setLeadAllocationRep(rep);
+    setLeadAllocationPercentage(rep.leadAllocationPercentage || 0);
+    setIsLeadAllocationDialogOpen(true);
+  };
+
+  const handleLeadAllocationSave = async () => {
+    if (!leadAllocationRep) return;
+    try {
+      await updateLeadAllocation.mutateAsync({
+        id: leadAllocationRep.id,
+        percentage: leadAllocationPercentage,
+      });
+      toast.success(`Lead allocation updated to ${leadAllocationPercentage}%`);
+      setIsLeadAllocationDialogOpen(false);
+      refetch();
+    } catch (error: any) {
+      toast.error(error.message || 'Failed to update lead allocation');
     }
   };
 
@@ -299,6 +324,7 @@ export default function Team() {
                     <TableHead>Appointments</TableHead>
                     <TableHead>Completed</TableHead>
                     <TableHead>Conversion</TableHead>
+                    <TableHead>Lead %</TableHead>
                     <TableHead>Booking Link</TableHead>
                     <TableHead>Actions</TableHead>
                   </TableRow>
@@ -333,6 +359,16 @@ export default function Team() {
                           <TrendingUp className="w-4 h-4" />
                           {rep.conversionRate || 0}%
                         </div>
+                      </TableCell>
+                      <TableCell>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => openLeadAllocationDialog(rep)}
+                          className="gap-2"
+                        >
+                          {rep.leadAllocationPercentage || 0}%
+                        </Button>
                       </TableCell>
                       <TableCell>
                         <Button
@@ -494,6 +530,49 @@ export default function Team() {
             <Button onClick={handleEdit} disabled={updateSalesRep.isPending}>
               {updateSalesRep.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
               Save Changes
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Lead Allocation Dialog */}
+      <Dialog open={isLeadAllocationDialogOpen} onOpenChange={setIsLeadAllocationDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Set Lead Allocation Percentage</DialogTitle>
+            <DialogDescription>
+              Adjust the percentage of leads assigned to {leadAllocationRep?.name} during round-robin distribution
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="lead-percentage">Lead Allocation Percentage (0-100%)</Label>
+              <div className="flex gap-2">
+                <Input
+                  id="lead-percentage"
+                  type="number"
+                  min="0"
+                  max="100"
+                  value={leadAllocationPercentage}
+                  onChange={(e) => setLeadAllocationPercentage(Math.max(0, Math.min(100, parseInt(e.target.value) || 0)))}
+                />
+                <span className="flex items-center text-slate-600">%</span>
+              </div>
+              <p className="text-xs text-slate-500 mt-2">
+                Set to 0 for equal distribution among all active reps
+              </p>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => setIsLeadAllocationDialogOpen(false)}
+            >
+              Cancel
+            </Button>
+            <Button onClick={handleLeadAllocationSave} disabled={updateLeadAllocation.isPending}>
+              {updateLeadAllocation.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+              Save Allocation
             </Button>
           </DialogFooter>
         </DialogContent>
