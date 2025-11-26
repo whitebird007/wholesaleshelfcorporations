@@ -33,6 +33,7 @@ import CancelAppointment from "@/pages/CancelAppointment";
 import RepDashboard from "@/pages/admin/RepDashboard";
 import BookingAnalytics from "@/pages/admin/BookingAnalytics";
 import ErrorBoundary from "./components/ErrorBoundary";
+import Navigation from "./components/Navigation";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "@/pages/HomeNew";
 import Inventory from "./pages/Inventory";
@@ -120,7 +121,10 @@ function App() {
       >
         <TooltipProvider>
           <Toaster />
-          <Router />
+          <Navigation />
+          <main className="pt-20">
+            <Router />
+          </main>
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>
