@@ -29,17 +29,17 @@ export default function HomeNew() {
             </div>
           </div>
           
-          <div className="w-full flex-1 flex items-center">
+          <div className="w-full flex-1 flex items-stretch">
             <div className="grid lg:grid-cols-2 gap-0 items-stretch w-full h-full">
-              {/* Left: Chart/Visual with gradient background */}
-              <div className="flex justify-center items-center px-8 py-12" style={{
+              {/* Left: Chart/Visual with gradient background - aligned to top */}
+              <div className="flex justify-center items-start px-8 py-12" style={{
                 background: 'linear-gradient(135deg, #ffffff 0%, #f0f4fa 50%, #e8f1f9 100%)'
               }}>
                 <DenialBarrierChart />
               </div>
               
               {/* Right: Text Content - Light blue/white gradient background */}
-              <div className="p-8 shadow-lg h-full flex items-center justify-center" style={{
+              <div className="p-8 shadow-lg h-full flex items-start justify-start pt-12" style={{
                 background: 'linear-gradient(135deg, #ffffff 0%, #f0f4fa 50%, #e8f1f9 100%)'
               }}>
                 <div className="grid grid-cols-1 gap-4 w-full">

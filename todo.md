@@ -1318,3 +1318,14 @@
 - [x] Cards now properly aligned with chart height on left
 - [x] Test alignment and appearance on desktop and mobile
 - [x] Save checkpoint with updated background and alignment
+
+## Phase 41: Fix Chart and Card Alignment
+
+- [x] Changed left chart container from items-center to items-start
+- [x] Chart now starts at top of left column (same height as cards)
+- [x] Changed right column from flex items-center justify-center to items-start justify-start
+- [x] Added pt-12 to right column to move cards down to marked position
+- [x] Cards now start at same vertical position as shown in reference image
+- [x] Both columns properly aligned with chart at top and cards starting lower
+- [x] Test alignment on desktop and mobile
+- [x] Save checkpoint with corrected alignment
