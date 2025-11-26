@@ -10,9 +10,9 @@ export default function Hero() {
       background: 'linear-gradient(135deg, #091e36 0%, #0d2847 50%, #ffffff 100%)'
     }}>
       <div className="container py-12 md:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start lg:items-center">
           {/* Left Column - Content */}
-          <div className="space-y-8">
+          <div className="space-y-6 flex flex-col justify-center h-full">
             {/* Hero Headline */}
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-black leading-tight text-white">
               Unlock Meaningful Unsecured Business Funding up to{" "}
@@ -31,7 +31,7 @@ export default function Hero() {
             </p>
 
             {/* CTA Button */}
-            <div className="pt-4">
+            <div className="pt-2">
               <Button
                 size="lg"
                 className="font-bold text-sm tracking-wide px-8 py-6 rounded-xl group"
@@ -44,15 +44,13 @@ export default function Hero() {
             </div>
 
             {/* Trust Line */}
-            <p className="text-xs md:text-sm text-white/70 pt-4">
+            <p className="text-xs md:text-sm text-white/70 pt-2">
               In business since 2010. Thousands of entrepreneurs advised on strategic business funding.
             </p>
-
-
           </div>
 
           {/* Right Column - Reviews + Video */}
-          <div className="space-y-6">
+          <div className="space-y-6 flex flex-col justify-center h-full">
             {/* Review Badges - Trustpilot, Google, Facebook */}
             <div className="grid grid-cols-3 gap-3">
               {/* Trustpilot */}
