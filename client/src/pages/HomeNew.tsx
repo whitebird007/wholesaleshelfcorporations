@@ -532,39 +532,131 @@ export default function HomeNew() {
         </section>
 
         {/* SECTION 4 - End-To-End Strategic Guidance - FULL PAGE WIDTH */}
-        <section className="py-8 md:py-12 bg-[#f3f3f3]">
-          <div className="w-full px-4 md:px-8 lg:px-12">
-            <div className="text-center">
-              <h2 className="text-4xl font-bold text-[#091e36] mb-8 font-montserrat">
+        <section className="relative py-12 md:py-16 overflow-hidden bg-gradient-to-b from-white via-blue-50/20 to-white">
+          {/* Section Heading with Background */}
+          <div className="w-full px-4 md:px-8 lg:px-12 mb-12 md:mb-16">
+            <div className="bg-gradient-to-r from-[#c7a86d] via-[#d4b896] to-[#e8d4b8] rounded-2xl p-6 md:p-10 shadow-lg">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#091e36] font-montserrat mb-3 text-center">
                 You're Not Navigating Funding Alone
               </h2>
-              <div className="space-y-6 text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto">
-                <p>
-                  Getting the structure right is only the first step. The next challenge is execution — applying in the right order, to the right institutions, using the right strategy.
-                </p>
-                <p className="font-semibold text-[#091e36]">
-                  We guide you through every step:
-                </p>
-                <ul className="text-left space-y-2 text-gray-700">
-                  <li>• Choosing the right corporation</li>
-                  <li>• Corporate credit-building steps</li>
-                  <li>• Access to optional Credit Partners with excellent personal credit</li>
-                  <li>• Strategic sequencing of applications</li>
-                  <li>• Navigating multiple rounds of funding</li>
-                  <li>• Maximizing the funding potential of your corporation</li>
-                </ul>
-                <p>
-                  This end-to-end structure exists so you do not waste inquiries, do not apply in the wrong order, and do not damage your approval potential.
-                </p>
-              </div>
-              <div className="mt-12">
-                <Button className="bg-[#c7a86d] hover:bg-[#b89850] text-[#091e36] font-bold py-3 px-8 rounded-lg text-lg">
-                  Talk to a Funding Strategist
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Button>
-              </div>
+              <p className="text-base md:text-lg text-[#1a3a52] text-center">
+                End-to-end strategic guidance at every step of your funding journey
+              </p>
             </div>
           </div>
+
+          {/* Main Content - Full Width */}
+          <div className="relative z-10 w-full px-4 md:px-8 lg:px-12">
+            {/* Intro Text */}
+            <div className="max-w-4xl mx-auto text-center mb-12">
+              <p className="text-lg md:text-xl text-gray-700 leading-relaxed mb-6">
+                Getting the structure right is only the first step. The next challenge is execution — applying in the right order, to the right institutions, using the right strategy.
+              </p>
+              <p className="text-lg md:text-xl font-semibold text-[#091e36]">
+                We guide you through every step:
+              </p>
+            </div>
+
+            {/* Strategic Guidance Cards Grid */}
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+              {/* Card 1 */}
+              <div className="bg-gradient-to-br from-blue-50 to-blue-50/50 rounded-2xl p-8 border-l-4 border-blue-500 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300">
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="flex-shrink-0">
+                    <div className="flex items-center justify-center h-12 w-12 rounded-full bg-blue-500/10">
+                      <CheckCircle className="w-6 h-6 text-blue-600" />
+                    </div>
+                  </div>
+                  <h3 className="text-xl font-bold text-blue-900">Right Corporation</h3>
+                </div>
+                <p className="text-gray-700">Choosing the best-fit corporation from our private inventory tailored to your specific funding goals.</p>
+              </div>
+
+              {/* Card 2 */}
+              <div className="bg-gradient-to-br from-green-50 to-green-50/50 rounded-2xl p-8 border-l-4 border-green-500 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300">
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="flex-shrink-0">
+                    <div className="flex items-center justify-center h-12 w-12 rounded-full bg-green-500/10">
+                      <TrendingUp className="w-6 h-6 text-green-600" />
+                    </div>
+                  </div>
+                  <h3 className="text-xl font-bold text-green-900">Credit Building</h3>
+                </div>
+                <p className="text-gray-700">Strategic corporate credit-building steps that position your business for maximum approval potential.</p>
+              </div>
+
+              {/* Card 3 */}
+              <div className="bg-gradient-to-br from-purple-50 to-purple-50/50 rounded-2xl p-8 border-l-4 border-purple-500 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300">
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="flex-shrink-0">
+                    <div className="flex items-center justify-center h-12 w-12 rounded-full bg-purple-500/10">
+                      <Lock className="w-6 h-6 text-purple-600" />
+                    </div>
+                  </div>
+                  <h3 className="text-xl font-bold text-purple-900">Credit Partners</h3>
+                </div>
+                <p className="text-gray-700">Access to optional Credit Partners with excellent personal credit to strengthen your applications.</p>
+              </div>
+
+              {/* Card 4 */}
+              <div className="bg-gradient-to-br from-amber-50 to-amber-50/50 rounded-2xl p-8 border-l-4 border-amber-500 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300">
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="flex-shrink-0">
+                    <div className="flex items-center justify-center h-12 w-12 rounded-full bg-amber-500/10">
+                      <Zap className="w-6 h-6 text-amber-600" />
+                    </div>
+                  </div>
+                  <h3 className="text-xl font-bold text-amber-900">Strategic Sequencing</h3>
+                </div>
+                <p className="text-gray-700">Precise sequencing of applications to the right institutions in the right order for maximum success.</p>
+              </div>
+
+              {/* Card 5 */}
+              <div className="bg-gradient-to-br from-red-50 to-red-50/50 rounded-2xl p-8 border-l-4 border-red-500 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300">
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="flex-shrink-0">
+                    <div className="flex items-center justify-center h-12 w-12 rounded-full bg-red-500/10">
+                      <TrendingUp className="w-6 h-6 text-red-600" />
+                    </div>
+                  </div>
+                  <h3 className="text-xl font-bold text-red-900">Multi-Round Funding</h3>
+                </div>
+                <p className="text-gray-700">Navigation through multiple rounds of funding to maximize your corporation's total funding potential.</p>
+              </div>
+
+              {/* Card 6 */}
+              <div className="bg-gradient-to-br from-indigo-50 to-indigo-50/50 rounded-2xl p-8 border-l-4 border-indigo-500 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300">
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="flex-shrink-0">
+                    <div className="flex items-center justify-center h-12 w-12 rounded-full bg-indigo-500/10">
+                      <CheckCircle className="w-6 h-6 text-indigo-600" />
+                    </div>
+                  </div>
+                  <h3 className="text-xl font-bold text-indigo-900">Maximize Potential</h3>
+                </div>
+                <p className="text-gray-700">Comprehensive strategy to maximize the total funding potential of your credit-ready corporation.</p>
+              </div>
+            </div>
+
+            {/* Key Message Box */}
+            <div className="max-w-3xl mx-auto bg-gradient-to-r from-[#091e36] to-[#1a3a52] rounded-2xl p-8 md:p-10 text-white shadow-lg mb-12">
+              <p className="text-lg md:text-xl leading-relaxed">
+                This end-to-end structure exists so you do not waste inquiries, do not apply in the wrong order, and do not damage your approval potential.
+              </p>
+            </div>
+
+            {/* CTA Button */}
+            <div className="flex justify-center">
+              <Button className="bg-[#c7a86d] hover:bg-[#d4b896] text-[#091e36] font-bold py-4 md:py-5 px-10 md:px-16 rounded-lg text-lg md:text-xl shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">
+                Talk to a Funding Strategist
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
+            </div>
+          </div>
+
+          {/* Decorative Elements */}
+          <div className="absolute top-20 right-10 w-96 h-96 bg-gradient-to-br from-blue-100/20 to-transparent rounded-full blur-3xl"></div>
+          <div className="absolute bottom-10 left-10 w-80 h-80 bg-gradient-to-tr from-[#c7a86d]/10 to-transparent rounded-full blur-3xl"></div>
         </section>
 
         {/* SECTION 5 - Private Inventory - FULL PAGE WIDTH */}
