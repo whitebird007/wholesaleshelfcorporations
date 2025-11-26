@@ -32,7 +32,7 @@ export default function Header() {
 
       {/* Main Header */}
       <header className="w-full bg-background">
-        <div className="w-full px-4 md:px-8 lg:px-12">
+        <div className="container">
           <div className="flex items-center justify-between py-0.5 gap-8">
           {/* Logo - Left Side */}
           <Link href="/" className="flex-shrink-0">

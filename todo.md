@@ -1450,7 +1450,7 @@
 ## Phase 54: Align Logo with Hero Text
 
 - [x] Adjust navbar logo positioning to align left with hero section text
-- [x] Ensure logo aligns with left edge of hero content (px-4 md:px-8 lg:px-12)
+- [x] Ensure logo aligns with left edge of hero content (use container class like hero)
 - [x] Maintain responsive design
 - [x] Test alignment on desktop and mobile
-- [x] Save checkpoint with aligned logo
+- [x] Save checkpoint with aligned logo (CORRECTED - now uses container class)
