@@ -2,7 +2,7 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import Hero from "@/components/Hero";
 import DenialBarrierChart from "@/components/DenialBarrierChart";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ArrowRight } from "lucide-react";
 
 export default function HomeNew() {
   const [, navigate] = useLocation();
@@ -42,59 +42,49 @@ export default function HomeNew() {
               <div className="p-8 shadow-lg h-full flex items-start justify-start pt-12" style={{
                 background: 'linear-gradient(135deg, #ffffff 0%, #f0f4fa 50%, #e8f1f9 100%)'
               }}>
-                <div className="grid grid-cols-1 gap-4 w-full">
-                  {/* Card 1 - Requirement */}
-                  <div className="bg-gradient-to-r from-blue-50 to-blue-100/50 p-5 rounded-xl border-l-4 border-l-blue-500 shadow-sm hover:shadow-md transition-all hover:scale-105">
-                    <div className="flex items-start gap-3">
-                      <span className="text-2xl">📋</span>
-                      <div>
-                        <p className="font-semibold text-blue-900 mb-1">The Standard Requirement</p>
-                        <p className="text-gray-700 text-sm">Most lenders require 2-3 years in business before reviewing unsecured credit applications.</p>
+                <div className="flex flex-col gap-8 w-full max-w-lg">
+                  {/* The Problem Section */}
+                  <div>
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
+                        <span className="text-xl">⚠️</span>
                       </div>
+                      <h3 className="text-xl font-bold text-[#091e36]">The Problem</h3>
                     </div>
+                    <p className="text-gray-700 leading-relaxed mb-4">
+                      New businesses face a <span className="font-semibold text-red-600">95% denial rate</span> when applying for unsecured credit. Lenders require 2-3 years of business history before even reviewing applications. This time-in-business requirement is the single largest obstacle preventing entrepreneurs from accessing meaningful funding.
+                    </p>
+                    <p className="text-sm text-gray-600 italic">
+                      "I'm sorry, we can't proceed. Please come back in a few years."
+                    </p>
                   </div>
 
-                  {/* Card 2 - Rejection */}
-                  <div className="bg-gradient-to-r from-red-50 to-red-100/50 p-5 rounded-xl border-l-4 border-l-red-500 shadow-sm hover:shadow-md transition-all hover:scale-105">
-                    <div className="flex items-start gap-3">
-                      <span className="text-2xl">❌</span>
-                      <div>
-                        <p className="font-semibold text-red-900 mb-1">The Typical Response</p>
-                        <p className="text-gray-700 text-sm italic">"I'm sorry, we can't proceed. Please come back in a few years."</p>
+                  {/* The Solution Section */}
+                  <div>
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
+                        <span className="text-xl">✅</span>
                       </div>
+                      <h3 className="text-xl font-bold text-[#091e36]">The Solution</h3>
                     </div>
-                  </div>
-
-                  {/* Card 3 - The Barrier */}
-                  <div className="bg-gradient-to-r from-amber-50 to-amber-100/50 p-5 rounded-xl border-l-4 border-l-amber-500 shadow-sm hover:shadow-md transition-all hover:scale-105">
-                    <div className="flex items-start gap-3">
-                      <span className="text-2xl">🚧</span>
-                      <div>
-                        <p className="font-semibold text-amber-900 mb-1">The Biggest Barrier</p>
-                        <p className="text-gray-700 text-sm">Time-in-business is the single largest obstacle preventing entrepreneurs from accessing meaningful unsecured funding.</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Card 4 - Definition */}
-                  <div className="bg-gradient-to-r from-slate-50 to-slate-100/50 p-5 rounded-xl border-l-4 border-l-slate-500 shadow-sm hover:shadow-md transition-all hover:scale-105">
-                    <div className="flex items-start gap-3">
-                      <span className="text-2xl">📅</span>
-                      <div>
-                        <p className="font-semibold text-slate-900 mb-1">What "Time-in-Business" Means</p>
-                        <p className="text-gray-700 text-sm">Lenders measure this by the legal formation date on paper — not actual operational history.</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Card 5 - Solution */}
-                  <div className="bg-gradient-to-r from-green-50 to-green-100/50 p-5 rounded-xl border-l-4 border-l-green-600 shadow-md hover:shadow-lg transition-all hover:scale-105">
-                    <div className="flex items-start gap-3">
-                      <span className="text-2xl">✅</span>
-                      <div>
-                        <p className="font-semibold text-green-900 mb-1">The Solution</p>
-                        <p className="text-gray-700 text-sm">A Credit-Ready Aged Shelf Corporation instantly removes this barrier and positions your business as credit-ready from day one.</p>
-                      </div>
+                    <p className="text-gray-700 leading-relaxed mb-6">
+                      A Credit-Ready Aged Shelf Corporation instantly removes this barrier. You get the time-in-business lenders require immediately, positioning your business as credit-ready from day one. This strategic move jumps your approval rate to <span className="font-semibold text-green-600">80%+</span>.
+                    </p>
+                    
+                    {/* CTA Buttons */}
+                    <div className="flex flex-col gap-3">
+                      <Button 
+                        className="w-full bg-[#c7a86d] hover:bg-[#b89850] text-white font-semibold py-3 rounded-lg flex items-center justify-center gap-2"
+                      >
+                        Book Your Strategy Call
+                        <ArrowRight className="w-4 h-4" />
+                      </Button>
+                      <Button 
+                        variant="outline"
+                        className="w-full border-2 border-[#091e36] text-[#091e36] hover:bg-[#091e36]/5 font-semibold py-3 rounded-lg"
+                      >
+                        Learn More About Shelf Corps
+                      </Button>
                     </div>
                   </div>
                 </div>
