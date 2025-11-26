@@ -38,31 +38,64 @@ export default function HomeNew() {
                 <DenialBarrierChart />
               </div>
               
-              {/* Right: Text Content */}
-              <div className="space-y-5 text-gray-700 font-inter text-lg leading-relaxed">
-                <p className="mt-0 bg-blue-50 p-5 rounded-xl border-l-4 border-l-blue-400 shadow-sm hover:shadow-md transition-shadow">
-                  For most attractive unsecured credit facilities, lenders require two to three years in business before they will even review the application.
-                </p>
+              {/* Right: Text Content - Unified Card Container */}
+              <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-white/20">
+                <div className="grid grid-cols-1 gap-4 text-gray-700 font-inter text-base leading-relaxed">
+                  {/* Card 1 - Requirement */}
+                  <div className="bg-gradient-to-r from-blue-50 to-blue-100/50 p-5 rounded-xl border-l-4 border-l-blue-500 shadow-sm hover:shadow-md transition-all hover:scale-105">
+                    <div className="flex items-start gap-3">
+                      <span className="text-2xl">📋</span>
+                      <div>
+                        <p className="font-semibold text-blue-900 mb-1">The Standard Requirement</p>
+                        <p>Most lenders require 2-3 years in business before reviewing unsecured credit applications.</p>
+                      </div>
+                    </div>
+                  </div>
 
-                <p className="bg-slate-50 p-5 rounded-xl border-l-4 border-l-slate-400 shadow-sm hover:shadow-md transition-shadow">
-                  If your corporation is younger than that, the typical response is:
-                </p>
+                  {/* Card 2 - Rejection */}
+                  <div className="bg-gradient-to-r from-red-50 to-red-100/50 p-5 rounded-xl border-l-4 border-l-red-500 shadow-sm hover:shadow-md transition-all hover:scale-105">
+                    <div className="flex items-start gap-3">
+                      <span className="text-2xl">❌</span>
+                      <div>
+                        <p className="font-semibold text-red-900 mb-1">The Typical Response</p>
+                        <p className="italic">"I'm sorry, we can't proceed. Please come back in a few years."</p>
+                      </div>
+                    </div>
+                  </div>
 
-                <p className="text-xl font-semibold text-white italic border-l-4 border-l-[#c7a86d] bg-red-500 p-5 rounded-xl shadow-md hover:shadow-lg transition-shadow">
-                  "I'm sorry, we can't proceed. Please come back in a few years."
-                </p>
+                  {/* Card 3 - The Barrier */}
+                  <div className="bg-gradient-to-r from-amber-50 to-amber-100/50 p-5 rounded-xl border-l-4 border-l-amber-500 shadow-sm hover:shadow-md transition-all hover:scale-105">
+                    <div className="flex items-start gap-3">
+                      <span className="text-2xl">🚧</span>
+                      <div>
+                        <p className="font-semibold text-amber-900 mb-1">The Biggest Barrier</p>
+                        <p>Time-in-business is the single largest obstacle preventing entrepreneurs from accessing meaningful unsecured funding.</p>
+                      </div>
+                    </div>
+                  </div>
 
-                <p className="bg-amber-50 p-5 rounded-xl border-l-4 border-l-amber-400 shadow-sm hover:shadow-md transition-shadow">
-                  This requirement is the single biggest barrier preventing entrepreneurs from accessing meaningful unsecured business funding.
-                </p>
+                  {/* Card 4 - Definition */}
+                  <div className="bg-gradient-to-r from-slate-50 to-slate-100/50 p-5 rounded-xl border-l-4 border-l-slate-500 shadow-sm hover:shadow-md transition-all hover:scale-105">
+                    <div className="flex items-start gap-3">
+                      <span className="text-2xl">📅</span>
+                      <div>
+                        <p className="font-semibold text-slate-900 mb-1">What "Time-in-Business" Means</p>
+                        <p>Lenders measure this by the legal formation date on paper — not actual operational history.</p>
+                      </div>
+                    </div>
+                  </div>
 
-                <p className="bg-slate-50 p-5 rounded-xl border-l-4 border-l-slate-400 shadow-sm hover:shadow-md transition-shadow">
-                  And when lenders ask, "How long have you been in business?" they mean on paper — legally formed.
-                </p>
-
-                <p className="text-xl font-semibold text-white bg-green-600 p-5 rounded-xl shadow-md hover:shadow-lg transition-shadow">
-                  A Credit-Ready Aged Shelf Corporation removes this barrier immediately.
-                </p>
+                  {/* Card 5 - Solution */}
+                  <div className="bg-gradient-to-r from-green-50 to-green-100/50 p-5 rounded-xl border-l-4 border-l-green-600 shadow-md hover:shadow-lg transition-all hover:scale-105">
+                    <div className="flex items-start gap-3">
+                      <span className="text-2xl">✅</span>
+                      <div>
+                        <p className="font-semibold text-green-900 mb-1">The Solution</p>
+                        <p>A Credit-Ready Aged Shelf Corporation instantly removes this barrier and positions your business as credit-ready from day one.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
               
             </div>
@@ -97,210 +130,8 @@ export default function HomeNew() {
             </h2>
             
             <div className="grid md:grid-cols-3 gap-8">
-              <div className="bg-gray-50 p-8 rounded-lg">
-                <h3 className="text-xl font-bold text-[#091e36] mb-4">Individual Sole Proprietor</h3>
-                <p className="text-gray-700">Limited credit capacity and personal liability exposure</p>
-              </div>
-              <div className="bg-blue-50 p-8 rounded-lg border-2 border-blue-200">
-                <h3 className="text-xl font-bold text-[#091e36] mb-4">Aged Shelf Corporation</h3>
-                <p className="text-gray-700">Established business structure with legal separation and higher credit limits</p>
-              </div>
-              <div className="bg-gray-50 p-8 rounded-lg">
-                <h3 className="text-xl font-bold text-[#091e36] mb-4">Young New Business</h3>
-                <p className="text-gray-700">No history, no credit profile, automatic denial from most lenders</p>
-              </div>
+              <div className="bg-gray-50 p-8 rounded-lg"></div>
             </div>
-          </div>
-        </section>
-
-        {/* SECTION 4 - Individual Sole Proprietor Features */}
-        <section className="py-16 md:py-24 bg-gray-50">
-          <div className="container max-w-6xl mx-auto px-4">
-            <h2 className="text-3xl font-bold text-[#091e36] mb-8 font-montserrat">Individual Sole Proprietor Features</h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              <div className="bg-white p-6 rounded-lg shadow-sm">
-                <p className="text-gray-700">Personal credit only</p>
-              </div>
-              <div className="bg-white p-6 rounded-lg shadow-sm">
-                <p className="text-gray-700">Limited borrowing capacity</p>
-              </div>
-              <div className="bg-white p-6 rounded-lg shadow-sm">
-                <p className="text-gray-700">Personal liability exposure</p>
-              </div>
-              <div className="bg-white p-6 rounded-lg shadow-sm">
-                <p className="text-gray-700">Difficult to scale</p>
-              </div>
-              <div className="bg-white p-6 rounded-lg shadow-sm">
-                <p className="text-gray-700">No business credit history</p>
-              </div>
-              <div className="bg-white p-6 rounded-lg shadow-sm">
-                <p className="text-gray-700">Higher personal risk</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 5 - Combining & Verification Features */}
-        <section className="py-16 md:py-24 bg-white">
-          <div className="container max-w-6xl mx-auto px-4">
-            <h2 className="text-3xl font-bold text-[#091e36] mb-8 font-montserrat">Combining & Verification Features</h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              <div className="bg-blue-50 p-6 rounded-lg">
-                <p className="text-gray-700">Business credit profile</p>
-              </div>
-              <div className="bg-blue-50 p-6 rounded-lg">
-                <p className="text-gray-700">EIN verification</p>
-              </div>
-              <div className="bg-blue-50 p-6 rounded-lg">
-                <p className="text-gray-700">Duns number</p>
-              </div>
-              <div className="bg-blue-50 p-6 rounded-lg">
-                <p className="text-gray-700">Business address</p>
-              </div>
-              <div className="bg-blue-50 p-6 rounded-lg">
-                <p className="text-gray-700">Business phone listing</p>
-              </div>
-              <div className="bg-blue-50 p-6 rounded-lg">
-                <p className="text-gray-700">Trade line coding</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 6 - Advisors & Protection Features */}
-        <section className="py-16 md:py-24 bg-gray-50">
-          <div className="container max-w-6xl mx-auto px-4">
-            <h2 className="text-3xl font-bold text-[#091e36] mb-8 font-montserrat">Advisors & Protection Features</h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              <div className="bg-white p-6 rounded-lg shadow-sm">
-                <p className="text-gray-700">Expert advisors</p>
-              </div>
-              <div className="bg-white p-6 rounded-lg shadow-sm">
-                <p className="text-gray-700">Compliance auditing</p>
-              </div>
-              <div className="bg-white p-6 rounded-lg shadow-sm">
-                <p className="text-gray-700">Liability protection</p>
-              </div>
-              <div className="bg-white p-6 rounded-lg shadow-sm">
-                <p className="text-gray-700">Asset separation</p>
-              </div>
-              <div className="bg-white p-6 rounded-lg shadow-sm">
-                <p className="text-gray-700">Legal documentation</p>
-              </div>
-              <div className="bg-white p-6 rounded-lg shadow-sm">
-                <p className="text-gray-700">Ongoing support</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 7 - You're Not Navigating Funding Alone */}
-        <section className="py-16 md:py-24 bg-white">
-          <div className="container max-w-6xl mx-auto px-4">
-            <h2 className="text-4xl font-bold text-[#091e36] mb-8 font-montserrat text-center">
-              You're Not Navigating Funding Alone
-            </h2>
-            <div className="bg-blue-50 p-8 rounded-lg mb-6">
-              <p className="text-gray-700 text-lg mb-4">
-                Our team of funding strategists will guide you through the entire process:
-              </p>
-              <ul className="space-y-3 text-gray-700">
-                <li className="flex items-start">
-                  <span className="text-[#c7a86d] mr-3">✓</span>
-                  <span>Analyzing your specific funding needs and goals</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-[#c7a86d] mr-3">✓</span>
-                  <span>Identifying the right Shelf Corporation for your situation</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-[#c7a86d] mr-3">✓</span>
-                  <span>Preparing your business for lender review</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-[#c7a86d] mr-3">✓</span>
-                  <span>Connecting you with appropriate funding sources</span>
-                </li>
-              </ul>
-            </div>
-            <Button className="w-full md:w-auto bg-[#c7a86d] text-[#091e36] hover:bg-[#b39a5f] text-lg py-6">
-              Schedule Your Free Strategy Call
-            </Button>
-          </div>
-        </section>
-
-        {/* SECTION 8 - Private Inventory */}
-        <section className="py-16 md:py-24 bg-gray-50">
-          <div className="container max-w-6xl mx-auto px-4">
-            <h2 className="text-4xl font-bold text-[#091e36] mb-8 font-montserrat text-center">
-              Private Inventory — Kept Offline to Protect Strategic Value
-            </h2>
-            <div className="bg-white p-8 rounded-lg mb-6">
-              <p className="text-gray-700 text-lg mb-4">
-                Our most credit-ready corporations are kept in private inventory, not listed publicly. This protects their strategic value and ensures they remain available for qualified entrepreneurs.
-              </p>
-              <p className="text-gray-700 text-lg">
-                When you schedule a strategy call, we'll discuss which corporations from our private inventory are the best fit for your funding goals.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 9 - The Funding Program */}
-        <section className="py-16 md:py-24 bg-white">
-          <div className="container max-w-6xl mx-auto px-4">
-            <h2 className="text-4xl font-bold text-[#091e36] mb-12 font-montserrat text-center">
-              The Funding Program — 90 Days and Multi-Round Unsecured Funding
-            </h2>
-            <div className="grid md:grid-cols-3 gap-8">
-              <div className="bg-blue-50 p-8 rounded-lg">
-                <h3 className="text-2xl font-bold text-[#091e36] mb-4">Tier 1</h3>
-                <p className="text-gray-700">Initial funding round with qualified Shelf Corporation</p>
-              </div>
-              <div className="bg-blue-50 p-8 rounded-lg">
-                <h3 className="text-2xl font-bold text-[#091e36] mb-4">Tier 2</h3>
-                <p className="text-gray-700">Second funding round after 30 days of business activity</p>
-              </div>
-              <div className="bg-blue-50 p-8 rounded-lg">
-                <h3 className="text-2xl font-bold text-[#091e36] mb-4">Tier 3</h3>
-                <p className="text-gray-700">Third funding round after 60 days of established history</p>
-              </div>
-            </div>
-            <p className="text-gray-700 text-lg mt-8 text-center">
-              Total potential funding capacity: $500,000+ in unsecured business credit within 90 days
-            </p>
-          </div>
-        </section>
-
-        {/* SECTION 10 - Why Your Proposal May Include Limited-Time Terms */}
-        <section className="py-16 md:py-24 bg-gray-50">
-          <div className="container max-w-6xl mx-auto px-4">
-            <h2 className="text-4xl font-bold text-[#091e36] mb-8 font-montserrat text-center">
-              Why Your Proposal May Include Limited-Time Terms
-            </h2>
-            <div className="bg-white p-8 rounded-lg">
-              <p className="text-gray-700 text-lg mb-4">
-                Limited-time terms protect both you and lenders by establishing a clear timeline for business activity and credit establishment.
-              </p>
-              <p className="text-gray-700 text-lg">
-                This ensures your Shelf Corporation demonstrates consistent business performance before unlimited credit access is granted.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 11 - Final CTA */}
-        <section className="py-16 md:py-24 bg-[#091e36] text-white">
-          <div className="container max-w-6xl mx-auto px-4 text-center">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 font-montserrat">
-              Your Next Step: Book Your Strategy Call
-            </h2>
-            <p className="text-xl mb-8 max-w-2xl mx-auto">
-              In 20 minutes, we'll show you exactly which Shelf Corporations are available for your situation and how to access $500,000+ in unsecured funding.
-            </p>
-            <Button className="bg-[#c7a86d] text-[#091e36] hover:bg-[#b39a5f] text-lg py-6 px-8">
-              Schedule Your Strategy Call Now
-            </Button>
           </div>
         </section>
       </main>
