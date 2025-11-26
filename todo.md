@@ -1095,3 +1095,13 @@
 - [x] Verify alignment matches user's reference screenshot
 - [x] Test responsive design on mobile and desktop
 - [x] Save checkpoint with correct alignment
+
+
+## Phase 21: Reorganize Hero Section Layout
+
+- [x] Move "Book Your Strategy Call" button from left column to right column below video
+- [x] Move "In business since 2010..." trust line from right column to left column
+- [x] Make button full width on right side
+- [x] Adjust spacing and padding for new layout
+- [x] Verify layout on desktop and mobile
+- [x] Save checkpoint with reorganized layout

@@ -30,21 +30,8 @@ export default function Hero() {
               No cost. No pressure. We simply show you your 3 best-fit Shelf Corporations.
             </p>
 
-            {/* CTA Button */}
-            <div className="pt-2">
-              <Button
-                size="lg"
-                className="font-bold text-sm tracking-wide px-8 py-6 rounded-xl group"
-                style={{ backgroundColor: '#c7a86d', color: '#091e36' }}
-                onClick={() => document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' })}
-              >
-                Book Your Strategy Call
-                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            </div>
-
             {/* Trust Line */}
-            <p className="text-xs md:text-sm text-white/70 pt-2">
+            <p className="text-xs md:text-sm text-white/70 pt-4">
               In business since 2010. Thousands of entrepreneurs advised on strategic business funding.
             </p>
           </div>
@@ -114,6 +101,19 @@ export default function Hero() {
                   />
                 </div>
               )}
+            </div>
+
+            {/* CTA Button Below Video */}
+            <div className="pt-4">
+              <Button
+                size="lg"
+                className="font-bold text-sm tracking-wide px-8 py-6 rounded-xl group w-full"
+                style={{ backgroundColor: '#c7a86d', color: '#091e36' }}
+                onClick={() => document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' })}
+              >
+                Book Your Strategy Call
+                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+              </Button>
             </div>
           </div>
         </div>
