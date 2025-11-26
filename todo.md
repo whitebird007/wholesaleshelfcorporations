@@ -1065,3 +1065,14 @@
 - [x] Verify hero displays correctly in browser
 - [x] Test on mobile and desktop
 - [x] Save final checkpoint
+
+## Phase 18: Update Hero Content to Match Product Description
+
+- [x] Update hero headline: "Unlock Meaningful Unsecured Business Funding up to $750,000 — Without Waiting Years"
+- [x] Update subheadline: "Credit-Ready Aged Shelf Corporations give you instant Time-In-Business and the essential structure lenders require to even review your application."
+- [x] Update button text to "Book Your Strategy Call"
+- [x] Add microcopy: "No cost. No pressure. We simply show you your 3 best-fit Shelf Corporations."
+- [x] Add trust line: "In business since 2010. Thousands of entrepreneurs advised on strategic business funding."
+- [x] Remove trust indicators grid (not in product description)
+- [x] Verify all content displays correctly
+- [x] Save checkpoint with updated content

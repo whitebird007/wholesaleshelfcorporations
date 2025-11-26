@@ -14,59 +14,41 @@ export default function Hero() {
           {/* Left Column - Content */}
           <div className="space-y-8">
             {/* Hero Headline */}
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-black leading-tight text-white">
-              Get Instant{" "}
-              <span style={{ color: '#c7a86d' }}>Time-In-Business</span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black leading-tight text-white">
+              Unlock Meaningful Unsecured Business Funding up to{" "}
+              <span style={{ color: '#c7a86d' }}>$750,000</span>
+              {" "}— Without Waiting Years
             </h1>
 
             {/* Subheadline */}
-            <p className="text-xl md:text-2xl font-semibold text-white/90">
-              You Buy The Corp. We Get You Funded.
+            <p className="text-lg md:text-xl font-semibold text-white/90">
+              Credit-Ready Aged Shelf Corporations give you instant Time-In-Business and the essential structure lenders require to even review your application.
             </p>
 
-            {/* Description */}
-            <p className="text-base md:text-lg text-white/80">
-              Credit-ready aged shelf corporations offering real-time access to corporate credit, 
-              business credibility, and funding capabilities up to $750,000 per corporation.
+            {/* Microcopy Under Button */}
+            <p className="text-sm md:text-base text-white/80">
+              No cost. No pressure. We simply show you your 3 best-fit Shelf Corporations.
             </p>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row items-start gap-4 pt-4">
+            {/* CTA Button */}
+            <div className="pt-4">
               <Button
                 size="lg"
-                className="font-bold uppercase text-sm tracking-wide px-8 py-6 rounded-xl group"
+                className="font-bold text-sm tracking-wide px-8 py-6 rounded-xl group"
                 style={{ backgroundColor: '#c7a86d', color: '#091e36' }}
                 onClick={() => document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' })}
               >
-                SCHEDULE STRATEGY CALL
+                Book Your Strategy Call
                 <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-2 text-white font-bold uppercase text-sm tracking-wide px-8 py-6 rounded-xl hover:bg-white/10"
-                style={{ borderColor: '#c7a86d' }}
-                onClick={() => document.getElementById('inventory')?.scrollIntoView({ behavior: 'smooth' })}
-              >
-                VIEW INVENTORY
               </Button>
             </div>
 
-            {/* Trust Indicators */}
-            <div className="grid grid-cols-3 gap-6 pt-8">
-              <div>
-                <div className="text-3xl md:text-4xl font-black" style={{ color: '#c7a86d' }}>$750K</div>
-                <div className="text-xs text-white/70 mt-1">Funding Per Corp</div>
-              </div>
-              <div>
-                <div className="text-3xl md:text-4xl font-black" style={{ color: '#c7a86d' }}>20+</div>
-                <div className="text-xs text-white/70 mt-1">Years Experience</div>
-              </div>
-              <div>
-                <div className="text-3xl md:text-4xl font-black" style={{ color: '#c7a86d' }}>5000+</div>
-                <div className="text-xs text-white/70 mt-1">Satisfied Clients</div>
-              </div>
-            </div>
+            {/* Trust Line */}
+            <p className="text-xs md:text-sm text-white/70 pt-4">
+              In business since 2010. Thousands of entrepreneurs advised on strategic business funding.
+            </p>
+
+
           </div>
 
           {/* Right Column - Reviews + Video */}
