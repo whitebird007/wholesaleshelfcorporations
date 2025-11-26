@@ -1329,3 +1329,11 @@
 - [x] Both columns properly aligned with chart at top and cards starting lower
 - [x] Test alignment on desktop and mobile
 - [x] Save checkpoint with corrected alignment
+
+## Phase 42: Move Chart Higher Up
+
+- [x] Reduced left chart padding from py-12 to py-4
+- [x] Chart now positioned higher, closer to the heading
+- [x] Matches reference layout with chart starting higher
+- [x] Test chart position on desktop and mobile
+- [x] Save checkpoint with chart repositioned higher

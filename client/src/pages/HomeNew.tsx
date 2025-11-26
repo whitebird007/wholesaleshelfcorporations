@@ -32,7 +32,7 @@ export default function HomeNew() {
           <div className="w-full flex-1 flex items-stretch">
             <div className="grid lg:grid-cols-2 gap-0 items-stretch w-full h-full">
               {/* Left: Chart/Visual with gradient background - aligned to top */}
-              <div className="flex justify-center items-start px-8 py-12" style={{
+              <div className="flex justify-center items-start px-8 py-4" style={{
                 background: 'linear-gradient(135deg, #ffffff 0%, #f0f4fa 50%, #e8f1f9 100%)'
               }}>
                 <DenialBarrierChart />
