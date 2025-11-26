@@ -13,10 +13,8 @@ export default function HomeNew() {
         {/* HERO SECTION - includes trust badges */}
         <Hero />
 
-        {/* SECTION 1 - Why Time-In-Business Is the Real Barrier */}
-        <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden" style={{
-          background: 'linear-gradient(135deg, #ffffff 0%, #f0f4fa 50%, #e8f1f9 100%)'
-        }}>
+        {/* SECTION 1 - Why Time-In-Business Is the Real Barrier - FULL WIDTH */}
+        <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden">
           {/* Heading with Rounded Navy Background - Separated from Hero */}
           <div className="pt-20 pb-12 px-4 w-full">
             <div className="max-w-6xl mx-auto" style={{
@@ -31,67 +29,72 @@ export default function HomeNew() {
             </div>
           </div>
           
-          <div className="container max-w-7xl mx-auto px-4 flex-1 flex items-center pb-12">
-            <div className="grid lg:grid-cols-2 gap-16 items-center w-full">
-              {/* Left: Chart/Visual */}
-              <div className="flex justify-center">
+          <div className="w-full flex-1 flex items-center">
+            <div className="grid lg:grid-cols-2 gap-0 items-stretch w-full h-full">
+              {/* Left: Chart/Visual with gradient background */}
+              <div className="flex justify-center items-center px-8 py-12" style={{
+                background: 'linear-gradient(135deg, #ffffff 0%, #f0f4fa 50%, #e8f1f9 100%)'
+              }}>
                 <DenialBarrierChart />
               </div>
               
-              {/* Right: Text Content - Unified Card Container */}
-              <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-white/20">
-                <div className="grid grid-cols-1 gap-4 text-gray-700 font-inter text-base leading-relaxed">
+              {/* Right: Text Content - Dark background */}
+              <div className="p-8 shadow-lg h-full flex items-center" style={{
+                backgroundColor: '#1a2a3a',
+                background: 'linear-gradient(135deg, #1a2a3a 0%, #2a3a4a 100%)'
+              }}>
+                <div className="grid grid-cols-1 gap-4 w-full">
                   {/* Card 1 - Requirement */}
-                  <div className="bg-gradient-to-r from-blue-50 to-blue-100/50 p-5 rounded-xl border-l-4 border-l-blue-500 shadow-sm hover:shadow-md transition-all hover:scale-105">
+                  <div className="bg-gradient-to-r from-blue-50/10 to-blue-100/10 p-5 rounded-xl border-l-4 border-l-blue-400 shadow-sm hover:shadow-md transition-all hover:scale-105 backdrop-blur-sm">
                     <div className="flex items-start gap-3">
                       <span className="text-2xl">📋</span>
                       <div>
-                        <p className="font-semibold text-blue-900 mb-1">The Standard Requirement</p>
-                        <p>Most lenders require 2-3 years in business before reviewing unsecured credit applications.</p>
+                        <p className="font-semibold text-blue-300 mb-1">The Standard Requirement</p>
+                        <p className="text-gray-300 text-sm">Most lenders require 2-3 years in business before reviewing unsecured credit applications.</p>
                       </div>
                     </div>
                   </div>
 
                   {/* Card 2 - Rejection */}
-                  <div className="bg-gradient-to-r from-red-50 to-red-100/50 p-5 rounded-xl border-l-4 border-l-red-500 shadow-sm hover:shadow-md transition-all hover:scale-105">
+                  <div className="bg-gradient-to-r from-red-50/10 to-red-100/10 p-5 rounded-xl border-l-4 border-l-red-400 shadow-sm hover:shadow-md transition-all hover:scale-105 backdrop-blur-sm">
                     <div className="flex items-start gap-3">
                       <span className="text-2xl">❌</span>
                       <div>
-                        <p className="font-semibold text-red-900 mb-1">The Typical Response</p>
-                        <p className="italic">"I'm sorry, we can't proceed. Please come back in a few years."</p>
+                        <p className="font-semibold text-red-300 mb-1">The Typical Response</p>
+                        <p className="text-gray-300 text-sm italic">"I'm sorry, we can't proceed. Please come back in a few years."</p>
                       </div>
                     </div>
                   </div>
 
                   {/* Card 3 - The Barrier */}
-                  <div className="bg-gradient-to-r from-amber-50 to-amber-100/50 p-5 rounded-xl border-l-4 border-l-amber-500 shadow-sm hover:shadow-md transition-all hover:scale-105">
+                  <div className="bg-gradient-to-r from-amber-50/10 to-amber-100/10 p-5 rounded-xl border-l-4 border-l-amber-400 shadow-sm hover:shadow-md transition-all hover:scale-105 backdrop-blur-sm">
                     <div className="flex items-start gap-3">
                       <span className="text-2xl">🚧</span>
                       <div>
-                        <p className="font-semibold text-amber-900 mb-1">The Biggest Barrier</p>
-                        <p>Time-in-business is the single largest obstacle preventing entrepreneurs from accessing meaningful unsecured funding.</p>
+                        <p className="font-semibold text-amber-300 mb-1">The Biggest Barrier</p>
+                        <p className="text-gray-300 text-sm">Time-in-business is the single largest obstacle preventing entrepreneurs from accessing meaningful unsecured funding.</p>
                       </div>
                     </div>
                   </div>
 
                   {/* Card 4 - Definition */}
-                  <div className="bg-gradient-to-r from-slate-50 to-slate-100/50 p-5 rounded-xl border-l-4 border-l-slate-500 shadow-sm hover:shadow-md transition-all hover:scale-105">
+                  <div className="bg-gradient-to-r from-slate-50/10 to-slate-100/10 p-5 rounded-xl border-l-4 border-l-slate-400 shadow-sm hover:shadow-md transition-all hover:scale-105 backdrop-blur-sm">
                     <div className="flex items-start gap-3">
                       <span className="text-2xl">📅</span>
                       <div>
-                        <p className="font-semibold text-slate-900 mb-1">What "Time-in-Business" Means</p>
-                        <p>Lenders measure this by the legal formation date on paper — not actual operational history.</p>
+                        <p className="font-semibold text-slate-300 mb-1">What "Time-in-Business" Means</p>
+                        <p className="text-gray-300 text-sm">Lenders measure this by the legal formation date on paper — not actual operational history.</p>
                       </div>
                     </div>
                   </div>
 
                   {/* Card 5 - Solution */}
-                  <div className="bg-gradient-to-r from-green-50 to-green-100/50 p-5 rounded-xl border-l-4 border-l-green-600 shadow-md hover:shadow-lg transition-all hover:scale-105">
+                  <div className="bg-gradient-to-r from-green-50/10 to-green-100/10 p-5 rounded-xl border-l-4 border-l-green-400 shadow-md hover:shadow-lg transition-all hover:scale-105 backdrop-blur-sm">
                     <div className="flex items-start gap-3">
                       <span className="text-2xl">✅</span>
                       <div>
-                        <p className="font-semibold text-green-900 mb-1">The Solution</p>
-                        <p>A Credit-Ready Aged Shelf Corporation instantly removes this barrier and positions your business as credit-ready from day one.</p>
+                        <p className="font-semibold text-green-300 mb-1">The Solution</p>
+                        <p className="text-gray-300 text-sm">A Credit-Ready Aged Shelf Corporation instantly removes this barrier and positions your business as credit-ready from day one.</p>
                       </div>
                     </div>
                   </div>
