@@ -19,13 +19,13 @@ export default function HomeNew() {
         }}>
           {/* Heading with Rounded Navy Background - Separated from Hero */}
           <div className="pt-20 pb-12 px-4 w-full">
-            <div className="max-w-4xl mx-auto" style={{
+            <div className="max-w-6xl mx-auto" style={{
               backgroundColor: '#091e36',
               borderRadius: '20px',
               padding: '40px 30px',
               boxShadow: '0 10px 40px rgba(9, 30, 54, 0.15)'
             }}>
-              <h2 className="text-4xl md:text-5xl font-bold text-white font-montserrat text-center">
+              <h2 className="text-3xl md:text-4xl lg:text-4xl font-bold text-white font-montserrat text-center whitespace-nowrap">
                 Why Most Entrepreneurs Are Denied Before They Even Apply
               </h2>
             </div>
