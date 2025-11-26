@@ -123,121 +123,367 @@ export default function HomeNew() {
         </section>
 
         {/* SECTION 2 - The Strategic Advantage */}
-        <section className="py-8 md:py-12 bg-gradient-to-r from-[#f3f3f3] to-[#ffffff]">
-          <div className="container max-w-6xl mx-auto px-4">
-            <div className="flex items-start gap-6">
-              <ChevronDown className="h-12 w-12 text-[#c7a86d] flex-shrink-0 mt-1" />
-              <div>
-                <h3 className="text-3xl font-bold text-[#091e36] mb-4 font-montserrat">
-                  A Smarter, Faster, More Strategic Path to Funding
-                </h3>
-                <p className="text-gray-700 text-lg leading-relaxed mb-4">
-                  Rather than spend 2-3 years building business history, you can get a Credit-Ready Aged Shelf Corporation that instantly gives you the time-in-business lenders require.
+        <section className="py-8 md:py-12 bg-[#f3f3f3]">
+          <div className="container max-w-4xl mx-auto px-4">
+            <div className="text-center">
+              <h2 className="text-4xl md:text-5xl font-bold text-[#091e36] mb-8 font-montserrat">
+                A Smarter, Faster, More Strategic Path to Funding
+              </h2>
+              <div className="space-y-6 text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto">
+                <p>
+                  Strategic entrepreneurs do not wait years hoping banks will someday take their applications seriously.
                 </p>
-                <p className="text-gray-700 text-lg leading-relaxed">
-                  This strategic move removes the single biggest barrier to funding and positions your business as credit-ready from day one.
+                <p>
+                  They use a Credit-Ready Aged Shelf Corporation - a legally formed corporation established years ago, fully structured for modern lender requirements.
+                </p>
+                <p>
+                  The moment it transfers to you, you gain the Time-In-Business lenders require to even consider offering a meaningful unsecured credit facility.
+                </p>
+                <p className="text-xl font-semibold text-[#091e36] pt-4">
+                  Age unlocks funding opportunities. Waiting years is optional.
+                </p>
+              </div>
+              <div className="mt-12">
+                <Button className="bg-[#c7a86d] hover:bg-[#b89850] text-[#091e36] font-bold py-3 px-8 rounded-lg text-lg">
+                  See How the Process Works
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
+        {/* SECTION 3 - Credit-Ready Features */}
+        <section className="py-8 md:py-12 bg-white">
+          <div className="container max-w-6xl mx-auto px-4">
+            <div className="text-center mb-12">
+              <h2 className="text-4xl font-bold text-[#091e36] mb-4 font-montserrat">
+                Age Alone Is Not Enough — Structure Determines Approval
+              </h2>
+              <p className="text-lg text-gray-700 mb-6">
+                Your corporation must be properly prepared before you apply for funding.
+              </p>
+              <p className="text-base text-gray-600 max-w-3xl mx-auto">
+                Lenders do not just look at how old your corporation is. They review a series of credibility, compliance, and structural indicators to decide whether your application should move forward. Every Credit-Ready Shelf Corporation from WholesaleShelfCorporations.com includes a complete suite of Credit-Ready Features designed to align with lender expectations and strengthen approval potential.
+              </p>
+            </div>
+
+            {/* Features Grid */}
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Structural Features */}
+              <div className="bg-gray-50 p-6 rounded-lg">
+                <h4 className="font-bold text-[#091e36] mb-4 text-lg">Professional Business Address Structure</h4>
+                <p className="text-sm text-gray-700 mb-2">Worth $150</p>
+                <p className="text-gray-600">A lender-credible address configuration that aligns with your business model and passes basic underwriting checks.</p>
+              </div>
+
+              <div className="bg-gray-50 p-6 rounded-lg">
+                <h4 className="font-bold text-[#091e36] mb-4 text-lg">IRS Company Registration — Tax ID / EIN Setup</h4>
+                <p className="text-sm text-gray-700 mb-2">Worth $100</p>
+                <p className="text-gray-600">Ensures your corporation's IRS records are properly established for banking and funding.</p>
+              </div>
+
+              <div className="bg-gray-50 p-6 rounded-lg">
+                <h4 className="font-bold text-[#091e36] mb-4 text-lg">IRS & State Compliance Setup</h4>
+                <p className="text-sm text-gray-700 mb-2">Worth $150</p>
+                <p className="text-gray-600">Filings, record alignment, and state-level structure reviewed so the entity is ready for lender review.</p>
+              </div>
+
+              <div className="bg-gray-50 p-6 rounded-lg">
+                <h4 className="font-bold text-[#091e36] mb-4 text-lg">1st Annual Report / Secretary of State Update</h4>
+                <p className="text-sm text-gray-700 mb-2">Worth $150</p>
+                <p className="text-gray-600">Ensures your corporation's public records and officer information are properly configured.</p>
+              </div>
+
+              <div className="bg-gray-50 p-6 rounded-lg">
+                <h4 className="font-bold text-[#091e36] mb-4 text-lg">NAICS Code Alignment — Low-Risk Category</h4>
+                <p className="text-sm text-gray-700 mb-2">Worth $100</p>
+                <p className="text-gray-600">Your NAICS classification is intentionally selected to match lender-preferred, lower-risk industries.</p>
+              </div>
+
+              <div className="bg-gray-50 p-6 rounded-lg">
+                <h4 className="font-bold text-[#091e36] mb-4 text-lg">Bank-Account-Ready Corporate Profile</h4>
+                <p className="text-sm text-gray-700 mb-2">Worth $150</p>
+                <p className="text-gray-600">Your corporate structure is prepared so you can open a business bank account without unnecessary friction.</p>
+              </div>
+
+              {/* Credibility Features */}
+              <div className="bg-gray-50 p-6 rounded-lg">
+                <h4 className="font-bold text-[#091e36] mb-4 text-lg">Lender-Compliant Business Phone System Setup</h4>
+                <p className="text-sm text-gray-700 mb-2">Worth $250</p>
+                <p className="text-gray-600">A dedicated, professional business phone line configured to match lender verification standards.</p>
+              </div>
+
+              <div className="bg-gray-50 p-6 rounded-lg">
+                <h4 className="font-bold text-[#091e36] mb-4 text-lg">411 Directory Listing</h4>
+                <p className="text-sm text-gray-700 mb-2">Worth $100</p>
+                <p className="text-gray-600">Your business phone number listed in the national 411 directory so lenders can validate your corporate identity.</p>
+              </div>
+
+              <div className="bg-gray-50 p-6 rounded-lg">
+                <h4 className="font-bold text-[#091e36] mb-4 text-lg">Yellow Pages Listing</h4>
+                <p className="text-sm text-gray-700 mb-2">Worth $100</p>
+                <p className="text-gray-600">Lender-verification directory listing that reinforces legitimacy.</p>
+              </div>
+
+              <div className="bg-gray-50 p-6 rounded-lg">
+                <h4 className="font-bold text-[#091e36] mb-4 text-lg">Super Pages Listing</h4>
+                <p className="text-sm text-gray-700 mb-2">Worth $100</p>
+                <p className="text-gray-600">Still used by many banks and underwriters for basic legitimacy checks — lenders want to see it.</p>
+              </div>
+
+              <div className="bg-gray-50 p-6 rounded-lg">
+                <h4 className="font-bold text-[#091e36] mb-4 text-lg">Yelp.com Business Listing</h4>
+                <p className="text-sm text-gray-700 mb-2">Worth $100</p>
+                <p className="text-gray-600">A modern, publicly verifiable business listing lenders can cross-reference.</p>
+              </div>
+
+              <div className="bg-gray-50 p-6 rounded-lg">
+                <h4 className="font-bold text-[#091e36] mb-4 text-lg">Bing Search Engine Listing</h4>
+                <p className="text-sm text-gray-700 mb-2">Worth $100</p>
+                <p className="text-gray-600">Ensures your corporation is visible and verifiable across major search engines.</p>
+              </div>
+
+              {/* Advisory Features */}
+              <div className="bg-gray-50 p-6 rounded-lg">
+                <h4 className="font-bold text-[#091e36] mb-4 text-lg">Consultation With Asset Protection Attorney</h4>
+                <p className="text-sm text-gray-700 mb-2">Worth $400</p>
+                <p className="text-gray-600">Initial guidance on entity protection, liability structure, and long-term safety.</p>
+              </div>
+
+              <div className="bg-gray-50 p-6 rounded-lg">
+                <h4 className="font-bold text-[#091e36] mb-4 text-lg">Consultation With Corporate CPA</h4>
+                <p className="text-sm text-gray-700 mb-2">Worth $350</p>
+                <p className="text-gray-600">Professional consultation covering business structure, taxes, and corporate compliance fundamentals.</p>
+              </div>
+            </div>
+
+            <div className="mt-12 text-center">
+              <p className="text-lg text-gray-700 font-semibold">
+                These credibility and structural features are what lenders expect to see before even reviewing an application.
+              </p>
+              <p className="text-lg text-gray-700 font-semibold mt-4">
+                This is the difference between a corporation with age... and a fully Credit-Ready Shelf Corporation.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 4 - End-To-End Strategic Guidance */}
+        <section className="py-8 md:py-12 bg-[#f3f3f3]">
+          <div className="container max-w-4xl mx-auto px-4">
+            <div className="text-center">
+              <h2 className="text-4xl font-bold text-[#091e36] mb-8 font-montserrat">
+                You're Not Navigating Funding Alone
+              </h2>
+              <div className="space-y-6 text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto">
+                <p>
+                  Getting the structure right is only the first step. The next challenge is execution — applying in the right order, to the right institutions, using the right strategy.
+                </p>
+                <p className="font-semibold text-[#091e36]">
+                  We guide you through every step:
+                </p>
+                <ul className="text-left space-y-2 text-gray-700">
+                  <li>• Choosing the right corporation</li>
+                  <li>• Corporate credit-building steps</li>
+                  <li>• Access to optional Credit Partners with excellent personal credit</li>
+                  <li>• Strategic sequencing of applications</li>
+                  <li>• Navigating multiple rounds of funding</li>
+                  <li>• Maximizing the funding potential of your corporation</li>
+                </ul>
+                <p>
+                  This end-to-end structure exists so you do not waste inquiries, do not apply in the wrong order, and do not damage your approval potential.
+                </p>
+              </div>
+              <div className="mt-12">
+                <Button className="bg-[#c7a86d] hover:bg-[#b89850] text-[#091e36] font-bold py-3 px-8 rounded-lg text-lg">
+                  Talk to a Funding Strategist
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 5 - Private Inventory */}
+        <section className="py-8 md:py-12 bg-white">
+          <div className="container max-w-4xl mx-auto px-4">
+            <div className="text-center">
+              <h2 className="text-4xl font-bold text-[#091e36] mb-8 font-montserrat">
+                Private Inventory — Kept Offline to Protect Strategic Value
+              </h2>
+              <div className="space-y-6 text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto">
+                <p>
+                  We maintain the largest private inventory of Credit-Ready Shelf Corporations in the United States.
+                </p>
+                <p>
+                  We never publish our inventory online. This protects the strategic value and prevents exposure.
+                </p>
+                <p>
+                  When you book your Strategy Call, we temporarily assign three best-fit corporations to you, pulled from our private inventory.
+                </p>
+                <p>
+                  These specific corporations may also be considered by other qualified buyers, because we cannot expose hundreds of corporations at once.
+                </p>
+                <p>
+                  This is why delaying a decision can result in losing your preferred corporation to another buyer — it's a natural consequence of how private inventories work, not artificial urgency.
+                </p>
+              </div>
+              <div className="mt-8 bg-gray-100 p-6 rounded-lg">
+                <h4 className="font-bold text-[#091e36] mb-3 text-lg">Why only 3 corporations?</h4>
+                <p className="text-gray-700">
+                  To protect the privacy and strategic value of the inventory, we show a limited set of options at any given time.
                 </p>
               </div>
             </div>
           </div>
         </section>
-        {/* SECTION 3 - Age Alone Is Not Enough */}
-        <section className="py-8 md:py-12 bg-gradient-to-b from-white to-gray-50">
-          <div className="container max-w-6xl mx-auto px-4">
-            <h2 className="text-4xl font-bold text-[#091e36] mb-8 font-montserrat text-center">
-              Age Alone Is Not Enough — Structure Determines Approval
-            </h2>
-            
-            <div className="grid md:grid-cols-3 gap-8">
-              {/* Card 1: New Business Structure */}
-              <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow p-8 border-t-4 border-red-500">
-                <div className="flex items-center justify-between mb-6">
-                  <h3 className="text-xl font-bold text-gray-900">New Business Structure</h3>
-                  <XCircle className="w-6 h-6 text-red-500" />
-                </div>
-                <ul className="space-y-3">
-                  <li className="flex items-start gap-3">
-                    <XCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-700">No business history</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <XCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-700">Unproven track record</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <XCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-700">95% denial rate</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <XCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-700">2-3 year waiting period</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <XCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-700">Limited funding access</span>
-                  </li>
-                </ul>
-              </div>
 
-              {/* Card 2: Shelf Corporation Structure */}
-              <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow p-8 border-t-4 border-green-500 md:scale-105">
-                <div className="flex items-center justify-between mb-6">
-                  <h3 className="text-xl font-bold text-gray-900">Shelf Corporation Structure</h3>
-                  <CheckCircle className="w-6 h-6 text-green-500" />
-                </div>
-                <ul className="space-y-3">
-                  <li className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-700">Instant business age</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-700">Proven corporate structure</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-700">80%+ approval rate</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-700">Immediate funding access</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-700">Up to $750K funding capacity</span>
-                  </li>
+        {/* SECTION 6 - Funding Program Overview */}
+        <section className="py-8 md:py-12 bg-[#f3f3f3]">
+          <div className="container max-w-4xl mx-auto px-4">
+            <div className="text-center">
+              <h2 className="text-4xl font-bold text-[#091e36] mb-4 font-montserrat">
+                The Funding Program — 80 Paydex and Multi-Round Unsecured Funding
+              </h2>
+              <p className="text-xl text-gray-700 mb-8">
+                A structured program that helps you build corporate credit and pursue unsecured business funding in multiple rounds.
+              </p>
+              <div className="space-y-6 text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto">
+                <p>
+                  In addition to providing Credit-Ready Shelf Corporations, we also offer a separate Funding Program designed to help you:
+                </p>
+                <ol className="text-left space-y-2 font-semibold text-[#091e36]">
+                  <li>1. Build an 80 Paydex Score with Dun & Bradstreet, and</li>
+                  <li>2. Pursue unsecured business funding through a structured sequence of multiple funding rounds.</li>
+                </ol>
+                <p>
+                  The Funding Program can be used in three ways:
+                </p>
+                <ul className="text-left space-y-2 text-gray-700">
+                  <li>• Build an 80 Paydex Score first, then pursue funding</li>
+                  <li>• Build an 80 Paydex Score and pursue funding at the same time</li>
+                  <li>• Skip the 80 Paydex component and focus strictly on unsecured business funding</li>
                 </ul>
+                <div className="bg-white p-6 rounded-lg border-l-4 border-[#c7a86d]">
+                  <p className="font-bold text-[#091e36] mb-2">Pricing:</p>
+                  <p className="text-gray-700 mb-2">Standard Funding Program Fee: $3,499</p>
+                  <p className="text-gray-700 mb-4">Plus: 10% of the total funding obtained through the program</p>
+                  <p className="text-gray-700 italic">
+                    If you purchase a Credit-Ready Shelf Corporation from us, we may reduce or waive the $3,499 up-front fee under specific limited-time promotions. Your advisor will tell you what options are available when you speak with them.
+                  </p>
+                </div>
+                <p className="text-sm text-gray-600 italic">
+                  The Funding Program is designed to maximize your funding potential, but no specific funding amount or approval can be guaranteed. All decisions are made by independent lenders.
+                </p>
               </div>
+              <div className="mt-12">
+                <Button className="bg-[#c7a86d] hover:bg-[#b89850] text-[#091e36] font-bold py-3 px-8 rounded-lg text-lg">
+                  Learn More About the Funding Program
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
 
-              {/* Card 3: Why Structure Matters */}
-              <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow p-8 border-t-4 border-blue-500">
-                <div className="flex items-center justify-between mb-6">
-                  <h3 className="text-xl font-bold text-gray-900">Why Structure Matters</h3>
-                  <TrendingUp className="w-6 h-6 text-blue-500" />
-                </div>
-                <ul className="space-y-3">
-                  <li className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-700">Lenders evaluate structure first</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-700">Age + structure = approval</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-700">Established credit profile</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-700">Professional business image</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-700">Strategic business positioning</span>
-                  </li>
+        {/* SECTION 7 - Proposal Expiration Logic */}
+        <section className="py-8 md:py-12 bg-white">
+          <div className="container max-w-4xl mx-auto px-4">
+            <div className="text-center">
+              <h2 className="text-4xl font-bold text-[#091e36] mb-8 font-montserrat">
+                Why Your Proposal May Include Limited-Time Terms
+              </h2>
+              <div className="space-y-6 text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto">
+                <p>
+                  When your advisor sends your written proposal, it may include:
+                </p>
+                <ul className="text-left space-y-2 text-gray-700">
+                  <li>• Special pricing</li>
+                  <li>• Discounted packages</li>
+                  <li>• Favorable add-ons</li>
+                  <li>• Priority processing</li>
+                  <li>• Possible adjustments to the Funding Program up-front fee (for qualifying promotions)</li>
                 </ul>
+                <p>
+                  These offers depend on inventory levels, demand, and the specific promotions available at the time.
+                </p>
+                <p>
+                  If the proposal expires, these terms may no longer be available — and in many cases, they never return.
+                </p>
+                <p className="font-semibold text-[#091e36]">
+                  This is why taking timely action protects both your pricing and your access to the corporation and program terms you prefer.
+                </p>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 8 - 100% Clean-Record Guarantee */}
+        <section className="py-8 md:py-12 bg-[#f3f3f3]">
+          <div className="container max-w-4xl mx-auto px-4">
+            <div className="text-center">
+              <h2 className="text-4xl font-bold text-[#091e36] mb-8 font-montserrat">
+                Your Corporation Comes With a 100% Clean-Record Guarantee
+              </h2>
+              <div className="space-y-6 text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto">
+                <p>
+                  Every corporation we sell is guaranteed to be:
+                </p>
+                <ul className="text-left space-y-2 text-gray-700 font-semibold">
+                  <li>✓ 100% free of debt</li>
+                  <li>✓ 100% free of judgments</li>
+                  <li>✓ 100% free of liens</li>
+                  <li>✓ 100% free of tax issues</li>
+                  <li>✓ 100% free of hidden obligations</li>
+                </ul>
+                <p className="text-lg font-semibold text-[#091e36]">
+                  If anything undisclosed is ever found, we immediately replace the corporation with one of equal or greater value.
+                </p>
+                <p>
+                  This ensures your foundation is clean, safe, and ready for funding.
+                </p>
+              </div>
+              <div className="mt-8">
+                <div className="inline-flex items-center gap-3 bg-white p-6 rounded-lg shadow-md">
+                  <CheckCircle className="w-12 h-12 text-[#c7a86d]" />
+                  <span className="text-lg font-bold text-[#091e36]">100% Clean-Record Guarantee</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 9 - Primary CTA */}
+        <section className="py-12 md:py-16 bg-[#091e36]">
+          <div className="container max-w-4xl mx-auto px-4">
+            <div className="text-center">
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-8 font-montserrat">
+                Your Next Step: Book Your Strategy Call
+              </h2>
+              <div className="space-y-6 text-lg text-gray-300 leading-relaxed max-w-3xl mx-auto mb-8">
+                <p>
+                  During your Strategy Call, we will:
+                </p>
+                <ul className="text-left space-y-2">
+                  <li>• Review your funding goals</li>
+                  <li>• Confirm your best-fit corporation</li>
+                  <li>• Explain your personalized funding strategy</li>
+                  <li>• Discuss whether the Funding Program is appropriate for your situation</li>
+                  <li>• Prepare your proposal with pricing and purchase link</li>
+                </ul>
+                <p>
+                  After you book, you receive your three best-fit corporations via email.
+                </p>
+              </div>
+              <div className="mb-6">
+                <Button className="bg-[#c7a86d] hover:bg-[#b89850] text-[#091e36] font-bold py-4 px-10 rounded-lg text-lg">
+                  Book Your Strategy Call
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </Button>
+              </div>
+              <p className="text-gray-400 text-sm">
+                Appointments are limited. If the calendar is full, please check again in 24-48 hours.
+              </p>
             </div>
           </div>
         </section>
