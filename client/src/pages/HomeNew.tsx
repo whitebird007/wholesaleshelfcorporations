@@ -87,7 +87,7 @@ export default function HomeNew() {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                       </svg>
                     </div>
-                    <p className="text-xs md:text-sm font-semibold text-gray-700">Instant Approval</p>
+                    <p className="text-xs md:text-sm font-semibold text-gray-700">Instant Credibility</p>
                   </div>
                   <div className="flex flex-col items-center text-center">
                     <div className="bg-green-100 rounded-full p-4 mb-2">
