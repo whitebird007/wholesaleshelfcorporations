@@ -1054,3 +1054,14 @@
 - [x] Check Section 1 visuals render properly
 - [x] Ensure responsive design works
 - [x] Save final checkpoint
+
+
+## Phase 17: Fix Hero Section - Use Dark Navy Gradient Version
+
+- [x] Replace current Hero.tsx with Dark Navy gradient version
+- [x] Ensure hero has Dark Navy (#091e36) to white gradient background
+- [x] Keep TrustPilot, Google, Facebook badges with 5-star ratings
+- [x] Keep video thumbnail on right side
+- [x] Verify hero displays correctly in browser
+- [x] Test on mobile and desktop
+- [x] Save final checkpoint

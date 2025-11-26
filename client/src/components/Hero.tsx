@@ -1,39 +1,31 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Star } from "lucide-react";
 import { useState } from "react";
-import ParticlesBackground from "@/components/ui/ParticlesBackground";
 
 export default function Hero() {
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
 
   return (
-    <section className="relative min-h-[600px] flex items-center bg-grid-pattern-large overflow-hidden">
-      <ParticlesBackground
-        colors={['#5B5FFF', '#00FF87', '#FF6B9D']}
-        size={3}
-        countDesktop={50}
-        countTablet={35}
-        countMobile={25}
-        zIndex={0}
-        height="100%"
-      />
+    <section className="relative min-h-[600px] flex items-center overflow-hidden" style={{
+      background: 'linear-gradient(135deg, #091e36 0%, #0d2847 50%, #ffffff 100%)'
+    }}>
       <div className="container py-12 md:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Column - Content */}
           <div className="space-y-8">
             {/* Hero Headline */}
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-black leading-tight">
-              <span className="text-gradient-primary">Get Instant</span>{" "}
-              <span className="text-foreground">Time-In-Business</span>
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-black leading-tight text-white">
+              Get Instant{" "}
+              <span style={{ color: '#c7a86d' }}>Time-In-Business</span>
             </h1>
 
             {/* Subheadline */}
-            <p className="text-xl md:text-2xl font-semibold text-foreground">
+            <p className="text-xl md:text-2xl font-semibold text-white/90">
               You Buy The Corp. We Get You Funded.
             </p>
 
             {/* Description */}
-            <p className="text-base md:text-lg text-muted-foreground">
+            <p className="text-base md:text-lg text-white/80">
               Credit-ready aged shelf corporations offering real-time access to corporate credit, 
               business credibility, and funding capabilities up to $750,000 per corporation.
             </p>
@@ -42,7 +34,8 @@ export default function Hero() {
             <div className="flex flex-col sm:flex-row items-start gap-4 pt-4">
               <Button
                 size="lg"
-                className="bg-primary text-primary-foreground hover:bg-primary/90 font-bold uppercase text-sm tracking-wide px-8 py-6 rounded-xl group"
+                className="font-bold uppercase text-sm tracking-wide px-8 py-6 rounded-xl group"
+                style={{ backgroundColor: '#c7a86d', color: '#091e36' }}
                 onClick={() => document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 SCHEDULE STRATEGY CALL
@@ -51,7 +44,8 @@ export default function Hero() {
               <Button
                 size="lg"
                 variant="outline"
-                className="border-2 border-secondary text-secondary hover:bg-secondary hover:text-secondary-foreground font-bold uppercase text-sm tracking-wide px-8 py-6 rounded-xl"
+                className="border-2 text-white font-bold uppercase text-sm tracking-wide px-8 py-6 rounded-xl hover:bg-white/10"
+                style={{ borderColor: '#c7a86d' }}
                 onClick={() => document.getElementById('inventory')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 VIEW INVENTORY
@@ -61,16 +55,16 @@ export default function Hero() {
             {/* Trust Indicators */}
             <div className="grid grid-cols-3 gap-6 pt-8">
               <div>
-                <div className="text-3xl md:text-4xl font-black text-gradient-primary">$750K</div>
-                <div className="text-xs text-muted-foreground mt-1">Funding Per Corp</div>
+                <div className="text-3xl md:text-4xl font-black" style={{ color: '#c7a86d' }}>$750K</div>
+                <div className="text-xs text-white/70 mt-1">Funding Per Corp</div>
               </div>
               <div>
-                <div className="text-3xl md:text-4xl font-black text-gradient-primary">20+</div>
-                <div className="text-xs text-muted-foreground mt-1">Years Experience</div>
+                <div className="text-3xl md:text-4xl font-black" style={{ color: '#c7a86d' }}>20+</div>
+                <div className="text-xs text-white/70 mt-1">Years Experience</div>
               </div>
               <div>
-                <div className="text-3xl md:text-4xl font-black text-gradient-primary">5000+</div>
-                <div className="text-xs text-muted-foreground mt-1">Satisfied Clients</div>
+                <div className="text-3xl md:text-4xl font-black" style={{ color: '#c7a86d' }}>5000+</div>
+                <div className="text-xs text-white/70 mt-1">Satisfied Clients</div>
               </div>
             </div>
           </div>
@@ -80,41 +74,41 @@ export default function Hero() {
             {/* Review Badges - Trustpilot, Google, Facebook */}
             <div className="grid grid-cols-3 gap-3">
               {/* Trustpilot */}
-              <div className="flex flex-col items-center space-y-1 bg-card/50 backdrop-blur-sm rounded-lg p-3 border border-border">
-                <span className="text-sm font-bold text-foreground">Trustpilot</span>
+              <div className="flex flex-col items-center space-y-1 bg-white/10 backdrop-blur-sm rounded-lg p-3 border border-white/20">
+                <span className="text-sm font-bold text-white">Trustpilot</span>
                 <div className="flex">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-[oklch(0.75_0.20_160)] text-[oklch(0.75_0.20_160)]" />
+                    <Star key={i} className="h-4 w-4 fill-green-400 text-green-400" />
                   ))}
                 </div>
-                <span className="text-xs font-semibold text-foreground">5.0</span>
+                <span className="text-xs font-semibold text-white">5.0</span>
               </div>
 
               {/* Google */}
-              <div className="flex flex-col items-center space-y-1 bg-card/50 backdrop-blur-sm rounded-lg p-3 border border-border">
-                <span className="text-sm font-bold text-foreground">Google</span>
+              <div className="flex flex-col items-center space-y-1 bg-white/10 backdrop-blur-sm rounded-lg p-3 border border-white/20">
+                <span className="text-sm font-bold text-white">Google</span>
                 <div className="flex">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-[#FBBC04] text-[#FBBC04]" />
+                    <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
                   ))}
                 </div>
-                <span className="text-xs font-semibold text-foreground">5.0</span>
+                <span className="text-xs font-semibold text-white">5.0</span>
               </div>
 
               {/* Facebook */}
-              <div className="flex flex-col items-center space-y-1 bg-card/50 backdrop-blur-sm rounded-lg p-3 border border-border">
-                <span className="text-sm font-bold text-foreground">Facebook</span>
+              <div className="flex flex-col items-center space-y-1 bg-white/10 backdrop-blur-sm rounded-lg p-3 border border-white/20">
+                <span className="text-sm font-bold text-white">Facebook</span>
                 <div className="flex">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-[#1877F2] text-[#1877F2]" />
+                    <Star key={i} className="h-4 w-4 fill-blue-400 text-blue-400" />
                   ))}
                 </div>
-                <span className="text-xs font-semibold text-foreground">5.0</span>
+                <span className="text-xs font-semibold text-white">5.0</span>
               </div>
             </div>
 
             {/* Video with Thumbnail */}
-            <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-2xl">
+            <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border-2" style={{ borderColor: '#c7a86d' }}>
               {!isVideoPlaying ? (
                 // Thumbnail - Click to Play (thumbnail already has play button)
                 <div 
