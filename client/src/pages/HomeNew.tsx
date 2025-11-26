@@ -202,7 +202,12 @@ export default function HomeNew() {
                         <p className="text-xl text-gray-800 font-semibold">Years to qualify</p>
                       </div>
                     </div>
-                    <p className="text-gray-600 text-base">Traditional path: waiting for business history</p>
+                    <p className="text-gray-600 text-base mb-3">Traditional path: waiting for business history</p>
+                    <div className="space-y-2 text-sm text-gray-700">
+                      <p>• Most lenders require 2-3 years of established business history before considering any application</p>
+                      <p>• During this waiting period, you cannot access meaningful unsecured credit facilities</p>
+                      <p>• Your business growth is limited by artificial time barriers, not your actual creditworthiness</p>
+                    </div>
                   </div>
 
                   {/* Stat Card 2 */}
@@ -214,7 +219,12 @@ export default function HomeNew() {
                         <p className="text-xl text-gray-800 font-semibold">Time-in-business</p>
                       </div>
                     </div>
-                    <p className="text-gray-600 text-base">Credit-Ready solution: ready from day one</p>
+                    <p className="text-gray-600 text-base mb-3">Credit-Ready solution: ready from day one</p>
+                    <div className="space-y-2 text-sm text-gray-700">
+                      <p>• A Credit-Ready Aged Shelf Corporation was established years ago with clean business history</p>
+                      <p>• When you acquire it, you immediately gain the time-in-business lenders require</p>
+                      <p>• No waiting period - you can apply for funding on day one with full credibility</p>
+                    </div>
                   </div>
 
                   {/* Stat Card 3 */}
@@ -226,7 +236,12 @@ export default function HomeNew() {
                         <p className="text-xl text-gray-800 font-semibold">With proper structure</p>
                       </div>
                     </div>
-                    <p className="text-gray-600 text-base">Lenders approve credit-ready corporations</p>
+                    <p className="text-gray-600 text-base mb-3">Lenders approve credit-ready corporations</p>
+                    <div className="space-y-2 text-sm text-gray-700">
+                      <p>• Proper business structure is what lenders actually evaluate, not just time in business</p>
+                      <p>• A well-structured, aged corporation signals credibility and reduces perceived risk</p>
+                      <p>• This dramatically improves approval odds - from 5% to 80%+ - for the same business</p>
+                    </div>
                   </div>
               </div>
             </div>
