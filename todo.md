@@ -1217,3 +1217,14 @@
 - [x] Test navigation on desktop and mobile
 - [x] Ensure navigation is sticky/fixed at top
 - [x] Save checkpoint with navigation restored
+
+
+## Phase 31: Remove App Title Text from Navigation
+
+- [x] Remove "Wholesale Shelf" text from navigation
+- [x] Keep only the logo in the header
+- [x] Increase logo size from h-8 to h-12
+- [x] Maintain all navigation links and buttons
+- [x] Verify clean, minimalist navigation design
+- [x] Test on desktop and mobile
+- [x] Save checkpoint with logo-only navigation
