@@ -256,7 +256,7 @@ export default function HomeNew() {
         <section className="py-12 md:py-20 bg-gradient-to-b from-white via-blue-50/30 to-white">
           <div className="w-full px-4 md:px-8 lg:px-12">
             <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold text-[#091e36] mb-6 font-montserrat">
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 font-montserrat bg-gradient-to-r from-[#c7a86d] via-[#d4b896] to-[#e8d4b8] rounded-2xl p-8 md:p-10">
                 Age Alone Is Not Enough — Structure Determines Approval
               </h2>
               <p className="text-xl text-gray-700 mb-6 font-semibold">
