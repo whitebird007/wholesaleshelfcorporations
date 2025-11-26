@@ -1,22 +1,21 @@
-import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import Hero from "@/components/Hero";
 import DenialBarrierChart from "@/components/DenialBarrierChart";
-import { ChevronDown, ArrowRight, TrendingUp, Lock, Zap } from "lucide-react";
+import { ChevronDown, ArrowRight, TrendingUp, Lock, Zap, CheckCircle, XCircle } from "lucide-react";
+import Footer from "@/components/Footer";
 
 export default function HomeNew() {
-  const [, navigate] = useLocation();
 
   return (
-    <div className="flex flexlex-col">
+    <div className="flex flex-col">
       <main className="flex-1">
         {/* HERO SECTION - includes trust badges */}
         <Hero />
 
         {/* SECTION 1 - Why Time-In-Business Is the Real Barrier - MODERN REDESIGN */}
-        <section className="relative py-16 md:py-24 overflow-hidden bg-gradient-to-b from-white via-blue-50/20 to-white">
+        <section className="relative py-8 md:py-12 overflow-hidden bg-gradient-to-b from-white via-blue-50/20 to-white">
           {/* Section Heading with Background */}
-          <div className="w-full px-4 md:px-8 lg:px-12 mb-12 md:mb-16">
+          <div className="w-full px-4 md:px-8 lg:px-12 mb-8 md:mb-10">
             <div className="bg-gradient-to-r from-[#c7a86d] via-[#d4b896] to-[#e8d4b8] rounded-2xl p-6 md:p-10 shadow-lg">
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#091e36] font-montserrat mb-3 text-center">
                 Why Most Entrepreneurs Are Denied Before They Even Apply
@@ -30,7 +29,7 @@ export default function HomeNew() {
           {/* Main Content - Full Width */}
           <div className="relative z-10 w-full px-4 md:px-8 lg:px-12">
             {/* Main Content Grid - Full Width */}
-            <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-start mb-12 md:mb-16">
+            <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-start mb-8 md:mb-10">
               {/* Left: Chart with modern styling */}
               <div className="relative">
                 <div className="bg-white rounded-2xl shadow-lg p-8 md:p-12 border border-blue-100/50">
@@ -124,7 +123,7 @@ export default function HomeNew() {
         </section>
 
         {/* SECTION 2 - The Strategic Advantage */}
-        <section className="py-16 md:py-24 bg-gradient-to-r from-[#f3f3f3] to-[#ffffff]">
+        <section className="py-8 md:py-12 bg-gradient-to-r from-[#f3f3f3] to-[#ffffff]">
           <div className="container max-w-6xl mx-auto px-4">
             <div className="flex items-start gap-6">
               <ChevronDown className="h-12 w-12 text-[#c7a86d] flex-shrink-0 mt-1" />
@@ -143,18 +142,107 @@ export default function HomeNew() {
           </div>
         </section>
         {/* SECTION 3 - Age Alone Is Not Enough */}
-        <section className="py-16 md:py-24 bg-white">
+        <section className="py-8 md:py-12 bg-gradient-to-b from-white to-gray-50">
           <div className="container max-w-6xl mx-auto px-4">
-            <h2 className="text-4xl font-bold text-[#091e36] mb-12 font-montserrat text-center">
+            <h2 className="text-4xl font-bold text-[#091e36] mb-8 font-montserrat text-center">
               Age Alone Is Not Enough — Structure Determines Approval
             </h2>
             
             <div className="grid md:grid-cols-3 gap-8">
-              <div className="bg-gray-50 p-8 rounded-lg"></div>
+              {/* Card 1: New Business Structure */}
+              <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow p-8 border-t-4 border-red-500">
+                <div className="flex items-center justify-between mb-6">
+                  <h3 className="text-xl font-bold text-gray-900">New Business Structure</h3>
+                  <XCircle className="w-6 h-6 text-red-500" />
+                </div>
+                <ul className="space-y-3">
+                  <li className="flex items-start gap-3">
+                    <XCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">No business history</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <XCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">Unproven track record</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <XCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">95% denial rate</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <XCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">2-3 year waiting period</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <XCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">Limited funding access</span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Card 2: Shelf Corporation Structure */}
+              <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow p-8 border-t-4 border-green-500 md:scale-105">
+                <div className="flex items-center justify-between mb-6">
+                  <h3 className="text-xl font-bold text-gray-900">Shelf Corporation Structure</h3>
+                  <CheckCircle className="w-6 h-6 text-green-500" />
+                </div>
+                <ul className="space-y-3">
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">Instant business age</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">Proven corporate structure</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">80%+ approval rate</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">Immediate funding access</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">Up to $750K funding capacity</span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Card 3: Why Structure Matters */}
+              <div className="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow p-8 border-t-4 border-blue-500">
+                <div className="flex items-center justify-between mb-6">
+                  <h3 className="text-xl font-bold text-gray-900">Why Structure Matters</h3>
+                  <TrendingUp className="w-6 h-6 text-blue-500" />
+                </div>
+                <ul className="space-y-3">
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">Lenders evaluate structure first</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">Age + structure = approval</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">Established credit profile</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">Professional business image</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <CheckCircle className="w-5 h-5 text-blue-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">Strategic business positioning</span>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </section>
       </main>
+      <Footer />
     </div>
   );
 }
