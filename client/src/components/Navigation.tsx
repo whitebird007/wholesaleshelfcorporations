@@ -24,7 +24,7 @@ export default function Navigation() {
         {/* Logo Only - Larger Size */}
         <Link href="/" className="flex items-center flex-shrink-0">
           {APP_LOGO && (
-            <img src={APP_LOGO} alt="Logo" className="h-24 w-auto" />
+            <img src={APP_LOGO} alt="Logo" className="h-24 w-auto" style={{ minWidth: '280px', objectFit: 'contain' }} />
           )}
         </Link>
 
