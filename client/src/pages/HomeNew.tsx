@@ -2,7 +2,7 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import Hero from "@/components/Hero";
 import DenialBarrierChart from "@/components/DenialBarrierChart";
-import { ChevronDown, ArrowRight } from "lucide-react";
+import { ChevronDown, ArrowRight, TrendingUp, Lock, Zap } from "lucide-react";
 
 export default function HomeNew() {
   const [, navigate] = useLocation();
@@ -13,83 +13,115 @@ export default function HomeNew() {
         {/* HERO SECTION - includes trust badges */}
         <Hero />
 
-        {/* SECTION 1 - Why Time-In-Business Is the Real Barrier - FULL WIDTH */}
-        <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden">
-          {/* Heading with Rounded Navy Background - Separated from Hero */}
-          <div className="pt-20 pb-12 px-4 w-full">
-            <div className="max-w-6xl mx-auto" style={{
-              backgroundColor: '#091e36',
-              borderRadius: '20px',
-              padding: '40px 30px',
-              boxShadow: '0 10px 40px rgba(9, 30, 54, 0.15)'
-            }}>
-              <h2 className="text-3xl md:text-4xl lg:text-4xl font-bold text-white font-montserrat text-center whitespace-nowrap">
+        {/* SECTION 1 - Why Time-In-Business Is the Real Barrier - MODERN REDESIGN */}
+        <section className="relative py-20 md:py-32 overflow-hidden">
+          {/* Background gradient */}
+          <div className="absolute inset-0 bg-gradient-to-b from-white via-blue-50/30 to-white pointer-events-none"></div>
+          
+          <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8">
+            {/* Section Heading */}
+            <div className="text-center mb-16 md:mb-20">
+              <h2 className="text-4xl md:text-5xl lg:text-5xl font-bold text-[#091e36] font-montserrat mb-4">
                 Why Most Entrepreneurs Are Denied Before They Even Apply
               </h2>
+              <p className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
+                Understanding the barrier that stops 95% of new businesses from accessing meaningful funding
+              </p>
             </div>
-          </div>
-          
-          <div className="w-full flex-1 flex items-stretch">
-            <div className="grid lg:grid-cols-2 gap-0 items-stretch w-full h-full">
-              {/* Left: Chart/Visual with gradient background - aligned to top */}
-              <div className="flex justify-center items-start px-8 py-4" style={{
-                background: 'linear-gradient(135deg, #ffffff 0%, #f0f4fa 50%, #e8f1f9 100%)'
-              }}>
-                <DenialBarrierChart />
-              </div>
-              
-              {/* Right: Text Content - Light blue/white gradient background */}
-              <div className="p-8 shadow-lg h-full flex items-start justify-center pt-12" style={{
-                background: 'linear-gradient(135deg, #ffffff 0%, #f0f4fa 50%, #e8f1f9 100%)'
-              }}>
-                <div className="flex flex-col gap-8 w-full max-w-lg text-center">
-                  {/* The Problem Section */}
-                  <div>
-                    <div className="flex items-center justify-center gap-3 mb-4">
-                      <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
-                        <span className="text-xl">⚠️</span>
-                      </div>
-                      <h3 className="text-2xl md:text-3xl font-bold text-[#091e36]">The Problem</h3>
-                    </div>
-                    <p className="text-base md:text-lg text-gray-700 leading-relaxed mb-4">
-                      New businesses face a <span className="font-semibold text-red-600">95% denial rate</span> when applying for unsecured credit. Lenders require 2-3 years of business history before even reviewing applications. This time-in-business requirement is the single largest obstacle preventing entrepreneurs from accessing meaningful funding.
-                    </p>
-                    <p className="text-base md:text-lg text-gray-600 italic">
-                      "I'm sorry, we can't proceed. Please come back in a few years."
-                    </p>
-                  </div>
 
-                  {/* The Solution Section */}
-                  <div>
-                    <div className="flex items-center justify-center gap-3 mb-4">
-                      <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
-                        <span className="text-xl">✅</span>
+            {/* Main Content Grid */}
+            <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+              {/* Left: Chart with modern styling */}
+              <div className="relative">
+                <div className="bg-white rounded-2xl shadow-lg p-8 md:p-12 border border-blue-100/50">
+                  <DenialBarrierChart />
+                </div>
+                {/* Decorative element */}
+                <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-gradient-to-br from-[#c7a86d]/10 to-blue-100/10 rounded-full blur-2xl"></div>
+              </div>
+
+              {/* Right: Content Cards with modern design */}
+              <div className="space-y-6">
+                {/* Problem Card */}
+                <div className="bg-gradient-to-br from-red-50 to-red-50/50 rounded-2xl p-8 md:p-10 border-l-4 border-red-500 shadow-md hover:shadow-lg transition-shadow duration-300">
+                  <div className="flex items-start gap-4 mb-4">
+                    <div className="flex-shrink-0">
+                      <div className="flex items-center justify-center h-12 w-12 rounded-full bg-red-500/10">
+                        <span className="text-2xl">⚠️</span>
                       </div>
-                      <h3 className="text-2xl md:text-3xl font-bold text-[#091e36]">The Solution</h3>
                     </div>
-                    <p className="text-base md:text-lg text-gray-700 leading-relaxed mb-6">
-                      A Credit-Ready Aged Shelf Corporation instantly removes this barrier. You get the time-in-business lenders require immediately, positioning your business as credit-ready from day one. This strategic move jumps your approval rate to <span className="font-semibold text-green-600">80%+</span>.
-                    </p>
-                    
-                    {/* CTA Buttons */}
-                    <div className="flex flex-col gap-3">
-                      <Button 
-                        className="w-full bg-[#c7a86d] hover:bg-[#b89850] text-white font-semibold py-4 md:py-5 rounded-lg flex items-center justify-center gap-2 text-base md:text-lg"
-                      >
-                        Book Your Strategy Call
-                        <ArrowRight className="w-5 h-5" />
-                      </Button>
-                      <Button 
-                        variant="outline"
-                        className="w-full border-2 border-[#091e36] text-[#091e36] hover:bg-[#091e36]/5 font-semibold py-4 md:py-5 rounded-lg text-base md:text-lg"
-                      >
-                        Learn More About Shelf Corps
-                      </Button>
+                    <div>
+                      <h3 className="text-2xl md:text-3xl font-bold text-red-900">The Problem</h3>
                     </div>
                   </div>
+                  <p className="text-base md:text-lg text-gray-700 leading-relaxed mb-3">
+                    New businesses face a <span className="font-bold text-red-600 text-xl">95% denial rate</span> when applying for unsecured credit. Lenders require 2-3 years of business history before even reviewing applications.
+                  </p>
+                  <p className="text-base text-gray-600 italic border-l-2 border-red-300 pl-4">
+                    "I'm sorry, we can't proceed. Please come back in a few years."
+                  </p>
+                </div>
+
+                {/* Solution Card */}
+                <div className="bg-gradient-to-br from-green-50 to-green-50/50 rounded-2xl p-8 md:p-10 border-l-4 border-green-500 shadow-md hover:shadow-lg transition-shadow duration-300">
+                  <div className="flex items-start gap-4 mb-4">
+                    <div className="flex-shrink-0">
+                      <div className="flex items-center justify-center h-12 w-12 rounded-full bg-green-500/10">
+                        <span className="text-2xl">✅</span>
+                      </div>
+                    </div>
+                    <div>
+                      <h3 className="text-2xl md:text-3xl font-bold text-green-900">The Solution</h3>
+                    </div>
+                  </div>
+                  <p className="text-base md:text-lg text-gray-700 leading-relaxed">
+                    A Credit-Ready Aged Shelf Corporation instantly removes this barrier. You get the time-in-business lenders require immediately, positioning your business as credit-ready from day one. This strategic move jumps your approval rate to <span className="font-bold text-green-600 text-xl">80%+</span>.
+                  </p>
+                </div>
+
+                {/* CTA Button - Single Button */}
+                <div className="pt-4">
+                  <Button 
+                    className="w-full bg-gradient-to-r from-[#c7a86d] to-[#d4b896] hover:from-[#b89850] hover:to-[#c7a86d] text-white font-bold py-6 md:py-7 rounded-xl flex items-center justify-center gap-3 text-lg md:text-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                  >
+                    Book Your Strategy Call
+                    <ArrowRight className="w-6 h-6" />
+                  </Button>
                 </div>
               </div>
-              
+            </div>
+
+            {/* Key Insights Section */}
+            <div className="grid md:grid-cols-3 gap-6 mt-16 md:mt-24">
+              <div className="bg-white rounded-xl p-6 border border-blue-100/50 shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="p-2 bg-red-100 rounded-lg">
+                    <TrendingUp className="w-6 h-6 text-red-600" />
+                  </div>
+                  <h4 className="font-bold text-gray-900">95% Denial Rate</h4>
+                </div>
+                <p className="text-sm text-gray-600">New businesses face rejection before lenders even review their applications</p>
+              </div>
+
+              <div className="bg-white rounded-xl p-6 border border-blue-100/50 shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="p-2 bg-amber-100 rounded-lg">
+                    <Lock className="w-6 h-6 text-amber-600" />
+                  </div>
+                  <h4 className="font-bold text-gray-900">2-3 Year Barrier</h4>
+                </div>
+                <p className="text-sm text-gray-600">Time-in-business is the single largest obstacle preventing access to funding</p>
+              </div>
+
+              <div className="bg-white rounded-xl p-6 border border-blue-100/50 shadow-sm hover:shadow-md transition-shadow">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="p-2 bg-green-100 rounded-lg">
+                    <Zap className="w-6 h-6 text-green-600" />
+                  </div>
+                  <h4 className="font-bold text-gray-900">80%+ Approval</h4>
+                </div>
+                <p className="text-sm text-gray-600">Shelf corporations instantly provide the time-in-business lenders require</p>
+              </div>
             </div>
           </div>
         </section>
@@ -113,7 +145,6 @@ export default function HomeNew() {
             </div>
           </div>
         </section>
-
         {/* SECTION 3 - Age Alone Is Not Enough */}
         <section className="py-16 md:py-24 bg-white">
           <div className="container max-w-6xl mx-auto px-4">
