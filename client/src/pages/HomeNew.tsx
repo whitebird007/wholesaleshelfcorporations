@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import TrustBadges from "@/components/TrustBadges";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle, Award, Clock, Shield, TrendingUp, Lock, FileText, Zap } from "lucide-react";
+import { CheckCircle, Award, Clock, Shield, TrendingUp, Lock, FileText, Zap, BarChart3 } from "lucide-react";
+import DenialBarrierChart from "@/components/DenialBarrierChart";
 
 export default function HomeNew() {
   const [showInventory, setShowInventory] = useState(false);
@@ -36,47 +36,47 @@ export default function HomeNew() {
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">
-        {/* HERO SECTION */}
+        {/* HERO SECTION - includes trust badges */}
         <Hero />
-        
-        {/* TRUST BADGES */}
-        <TrustBadges />
 
         {/* SECTION 1 - Why Time-In-Business Is the Real Barrier */}
         <section className="py-16 md:py-24 bg-white">
-          <div className="container max-w-4xl mx-auto px-4">
-            <div className="flex items-start gap-6 mb-8">
-              <Clock className="h-12 w-12 text-[#c7a86d] flex-shrink-0 mt-1" />
-              <div>
-                <h2 className="text-4xl font-bold text-[#091e36] mb-6 font-montserrat">
-                  Why Most Entrepreneurs Are Denied Before They Even Apply
-                </h2>
-                
-                <div className="space-y-6 text-gray-700 font-inter text-lg leading-relaxed">
-                  <p>
-                    For most attractive unsecured credit facilities, lenders require two to three years in business before they will even review the application.
-                  </p>
+          <div className="container max-w-7xl mx-auto px-4">
+            <h2 className="text-4xl font-bold text-[#091e36] mb-12 font-montserrat text-center">
+              Why Most Entrepreneurs Are Denied Before They Even Apply
+            </h2>
+            
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              {/* Left: Chart/Visual */}
+              <div className="flex justify-center">
+                <DenialBarrierChart />
+              </div>
+              
+              {/* Right: Text Content */}
+              <div className="space-y-6 text-gray-700 font-inter text-lg leading-relaxed">
+                <p>
+                  For most attractive unsecured credit facilities, lenders require two to three years in business before they will even review the application.
+                </p>
 
-                  <p>
-                    If your corporation is younger than that, the typical response is:
-                  </p>
+                <p>
+                  If your corporation is younger than that, the typical response is:
+                </p>
 
-                  <p className="text-xl font-semibold text-[#091e36] italic border-l-4 border-l-[#c7a86d] pl-6">
-                    "I'm sorry, we can't proceed. Please come back in a few years."
-                  </p>
+                <p className="text-xl font-semibold text-[#091e36] italic border-l-4 border-l-[#c7a86d] pl-6">
+                  "I'm sorry, we can't proceed. Please come back in a few years."
+                </p>
 
-                  <p>
-                    This requirement is the single biggest barrier preventing entrepreneurs from accessing meaningful unsecured business funding.
-                  </p>
+                <p>
+                  This requirement is the single biggest barrier preventing entrepreneurs from accessing meaningful unsecured business funding.
+                </p>
 
-                  <p>
-                    And when lenders ask, "How long have you been in business?" they mean on paper — legally formed.
-                  </p>
+                <p>
+                  And when lenders ask, "How long have you been in business?" they mean on paper — legally formed.
+                </p>
 
-                  <p className="text-xl font-semibold text-[#091e36]">
-                    A Credit-Ready Aged Shelf Corporation removes this barrier immediately.
-                  </p>
-                </div>
+                <p className="text-xl font-semibold text-[#091e36]">
+                  A Credit-Ready Aged Shelf Corporation removes this barrier immediately.
+                </p>
               </div>
             </div>
           </div>
@@ -84,7 +84,7 @@ export default function HomeNew() {
 
         {/* SECTION 2 - The Strategic Advantage */}
         <section className="py-16 md:py-24 bg-gradient-to-r from-[#f3f3f3] to-[#ffffff]">
-          <div className="container max-w-4xl mx-auto px-4">
+          <div className="container max-w-6xl mx-auto px-4">
             <div className="flex items-start gap-6">
               <TrendingUp className="h-12 w-12 text-[#c7a86d] flex-shrink-0 mt-1" />
               <div>
@@ -125,7 +125,7 @@ export default function HomeNew() {
 
         {/* SECTION 3 - Credit-Ready Features */}
         <section className="py-16 md:py-24 bg-white">
-          <div className="container max-w-6xl mx-auto px-4">
+          <div className="container max-w-7xl mx-auto px-4">
             <div className="flex items-start gap-6 mb-12">
               <Shield className="h-12 w-12 text-[#c7a86d] flex-shrink-0 mt-1" />
               <div>
@@ -257,7 +257,7 @@ export default function HomeNew() {
 
         {/* SECTION 4 - End-To-End Strategic Guidance */}
         <section className="py-16 md:py-24 bg-gradient-to-r from-[#f3f3f3] to-[#ffffff]">
-          <div className="container max-w-4xl mx-auto px-4">
+          <div className="container max-w-6xl mx-auto px-4">
             <div className="flex items-start gap-6">
               <Zap className="h-12 w-12 text-[#c7a86d] flex-shrink-0 mt-1" />
               <div>
@@ -317,7 +317,7 @@ export default function HomeNew() {
 
         {/* SECTION 5 - Private Inventory */}
         <section className="py-16 md:py-24 bg-white">
-          <div className="container max-w-4xl mx-auto px-4">
+          <div className="container max-w-6xl mx-auto px-4">
             <div className="flex items-start gap-6">
               <Lock className="h-12 w-12 text-[#c7a86d] flex-shrink-0 mt-1" />
               <div>
@@ -360,7 +360,7 @@ export default function HomeNew() {
 
         {/* SECTION 6 - Funding Program */}
         <section className="py-16 md:py-24 bg-gradient-to-r from-[#f3f3f3] to-[#ffffff]">
-          <div className="container max-w-4xl mx-auto px-4">
+          <div className="container max-w-6xl mx-auto px-4">
             <div className="flex items-start gap-6">
               <TrendingUp className="h-12 w-12 text-[#c7a86d] flex-shrink-0 mt-1" />
               <div>
@@ -437,7 +437,7 @@ export default function HomeNew() {
 
         {/* SECTION 7 - Proposal Expiration */}
         <section className="py-16 md:py-24 bg-white">
-          <div className="container max-w-4xl mx-auto px-4">
+          <div className="container max-w-6xl mx-auto px-4">
             <div className="flex items-start gap-6">
               <Clock className="h-12 w-12 text-[#c7a86d] flex-shrink-0 mt-1" />
               <div>
@@ -484,7 +484,7 @@ export default function HomeNew() {
 
         {/* SECTION 8 - 100% Clean-Record Guarantee */}
         <section className="py-16 md:py-24 bg-gradient-to-r from-[#f3f3f3] to-[#ffffff]">
-          <div className="container max-w-4xl mx-auto px-4">
+          <div className="container max-w-6xl mx-auto px-4">
             <div className="flex items-start gap-6">
               <Award className="h-12 w-12 text-[#c7a86d] flex-shrink-0 mt-1" />
               <div>
