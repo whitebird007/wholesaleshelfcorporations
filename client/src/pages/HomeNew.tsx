@@ -40,14 +40,24 @@ export default function HomeNew() {
         <Hero />
 
         {/* SECTION 1 - Why Time-In-Business Is the Real Barrier */}
-        <section className="py-16 md:py-24 bg-gray-50">
-          <div className="container max-w-7xl mx-auto px-4">
-            <h2 className="text-4xl font-bold text-[#091e36] mb-12 font-montserrat text-center">
+        <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden" style={{
+          background: 'linear-gradient(135deg, #f5f7fa 0%, #e8eef5 50%, #f0f4f9 100%)'
+        }}>
+          {/* Heading with Navy Background */}
+          <div className="w-full py-12 mb-8" style={{ backgroundColor: '#091e36' }}>
+            <h2 className="text-4xl md:text-5xl font-bold text-white font-montserrat text-center">
               Why Most Entrepreneurs Are Denied Before They Even Apply
             </h2>
-            
-            <div className="grid lg:grid-cols-2 gap-12 items-start">
-              {/* Left: Text Content */}
+          </div>
+          
+          <div className="container max-w-7xl mx-auto px-4 flex-1 flex items-center">
+            <div className="grid lg:grid-cols-2 gap-12 items-center w-full">
+              {/* Left: Chart/Visual */}
+              <div className="flex justify-center">
+                <DenialBarrierChart />
+              </div>
+              
+              {/* Right: Text Content */}
               <div className="space-y-6 text-gray-700 font-inter text-lg leading-relaxed">
                 <p className="mt-0 bg-blue-50 p-4 rounded-lg">
                   For most attractive unsecured credit facilities, lenders require two to three years in business before they will even review the application.
@@ -74,10 +84,6 @@ export default function HomeNew() {
                 </p>
               </div>
               
-              {/* Right: Chart/Visual */}
-              <div className="flex justify-center">
-                <DenialBarrierChart />
-              </div>
             </div>
           </div>
         </section>
