@@ -1414,3 +1414,12 @@
 - [x] Ensure responsive layout on mobile and desktop (grid-cols-3)
 - [x] Test visual appearance
 - [x] Save checkpoint with icons above CTA button
+
+## Phase 50: Remove Key Insights Metric Cards
+
+- [x] Remove the three metric cards from Key Insights section
+- [x] Remove 95% Denial Rate card
+- [x] Remove 2-3 Year Barrier card
+- [x] Remove 80%+ Approval card
+- [x] Test layout after removal
+- [x] Save checkpoint with cards removed

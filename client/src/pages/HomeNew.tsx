@@ -119,38 +119,7 @@ export default function HomeNew() {
               </div>
             </div>
 
-            {/* Key Insights Section */}
-            <div className="grid md:grid-cols-3 gap-6 mt-16 md:mt-24">
-              <div className="bg-white rounded-xl p-6 border border-blue-100/50 shadow-sm hover:shadow-md transition-shadow">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="p-2 bg-red-100 rounded-lg">
-                    <TrendingUp className="w-6 h-6 text-red-600" />
-                  </div>
-                  <h4 className="font-bold text-gray-900">95% Denial Rate</h4>
-                </div>
-                <p className="text-sm text-gray-600">New businesses face rejection before lenders even review their applications</p>
-              </div>
 
-              <div className="bg-white rounded-xl p-6 border border-blue-100/50 shadow-sm hover:shadow-md transition-shadow">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="p-2 bg-amber-100 rounded-lg">
-                    <Lock className="w-6 h-6 text-amber-600" />
-                  </div>
-                  <h4 className="font-bold text-gray-900">2-3 Year Barrier</h4>
-                </div>
-                <p className="text-sm text-gray-600">Time-in-business is the single largest obstacle preventing access to funding</p>
-              </div>
-
-              <div className="bg-white rounded-xl p-6 border border-blue-100/50 shadow-sm hover:shadow-md transition-shadow">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="p-2 bg-green-100 rounded-lg">
-                    <Zap className="w-6 h-6 text-green-600" />
-                  </div>
-                  <h4 className="font-bold text-gray-900">80%+ Approval</h4>
-                </div>
-                <p className="text-sm text-gray-600">Shelf corporations instantly provide the time-in-business lenders require</p>
-              </div>
-            </div>
           </div>
         </section>
 
