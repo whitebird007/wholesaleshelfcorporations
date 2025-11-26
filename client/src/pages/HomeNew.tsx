@@ -14,11 +14,9 @@ export default function HomeNew() {
         <Hero />
 
         {/* SECTION 1 - Why Time-In-Business Is the Real Barrier - MODERN REDESIGN */}
-        <section className="relative py-20 md:py-32 overflow-hidden">
-          {/* Background gradient */}
-          <div className="absolute inset-0 bg-gradient-to-b from-white via-blue-50/30 to-white pointer-events-none"></div>
-          
-          <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8">
+        <section className="relative py-20 md:py-32 overflow-hidden bg-gradient-to-b from-white via-blue-50/20 to-white">
+          <div className="relative z-10 w-full px-4 md:px-8 lg:px-12">
+            <div className="max-w-7xl mx-auto">
             {/* Section Heading */}
             <div className="text-center mb-16 md:mb-20">
               <h2 className="text-4xl md:text-5xl lg:text-5xl font-bold text-[#091e36] font-montserrat mb-4">
@@ -122,6 +120,7 @@ export default function HomeNew() {
                 </div>
                 <p className="text-sm text-gray-600">Shelf corporations instantly provide the time-in-business lenders require</p>
               </div>
+            </div>
             </div>
           </div>
         </section>
