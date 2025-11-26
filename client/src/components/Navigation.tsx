@@ -16,20 +16,21 @@ export default function Navigation() {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white shadow-md" style={{
+    <nav className="sticky top-0 left-0 right-0 z-50 bg-white shadow-md" style={{
       backgroundColor: '#ffffff',
       borderBottom: '1px solid #e5e7eb'
     }}>
-      <div className="container max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 font-bold text-xl">
+      <div className="container max-w-7xl mx-auto px-4 py-2 flex items-center justify-between">
+        {/* Logo with Text */}
+        <Link href="/" className="flex items-center gap-3 font-bold">
           {APP_LOGO && (
-            <img src={APP_LOGO} alt="Logo" className="h-12 w-auto" />
+            <img src={APP_LOGO} alt="Logo" className="h-20 w-auto" />
           )}
+          <span className="text-lg text-[#091e36] hidden sm:inline">Wholesale Shelf</span>
         </Link>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-8">
+        {/* Desktop Navigation - Pushed to Right */}
+        <div className="hidden md:flex items-center gap-8 ml-auto">
           {navLinks.map((link) => (
             <Link
               key={link.href}

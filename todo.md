@@ -1228,3 +1228,12 @@
 - [x] Verify clean, minimalist navigation design
 - [x] Test on desktop and mobile
 - [x] Save checkpoint with logo-only navigation
+
+## Phase 32: Navigation Bar Improvements
+
+- [x] Restore "Wholesale Shelf" text next to logo
+- [x] Increase logo size back to original larger dimensions (h-20)
+- [x] Move navigation buttons further to the right (using ml-auto)
+- [x] Make navigation bar sticky at top (changed from fixed to sticky)
+- [x] Test navigation on desktop and mobile
+- [x] Save checkpoint with improved navigation
