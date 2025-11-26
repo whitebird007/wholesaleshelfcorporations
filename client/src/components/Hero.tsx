@@ -104,10 +104,10 @@ export default function Hero() {
             </div>
 
             {/* CTA Button Below Video */}
-            <div className="pt-4">
+            <div className="pt-4 flex justify-center">
               <Button
                 size="lg"
-                className="font-bold text-sm tracking-wide px-8 py-6 rounded-xl group w-full"
+                className="font-bold text-sm tracking-wide px-8 py-6 rounded-xl group"
                 style={{ backgroundColor: '#c7a86d', color: '#091e36' }}
                 onClick={() => document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' })}
               >
