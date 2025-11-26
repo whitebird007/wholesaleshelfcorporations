@@ -16,10 +16,10 @@ export default function Navigation() {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white shadow-md w-full" style={{
+    <nav className="sticky top-0 left-0 right-0 z-50 bg-white shadow-md w-full" style={{
       backgroundColor: '#ffffff',
       borderBottom: '1px solid #e5e7eb',
-      position: 'fixed',
+      position: 'sticky',
       top: '0',
       left: '0',
       right: '0',

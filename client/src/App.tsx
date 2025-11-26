@@ -122,7 +122,7 @@ function App() {
         <TooltipProvider>
           <Toaster />
           <Navigation />
-          <main className="pt-32">
+          <main>
             <Router />
           </main>
         </TooltipProvider>
