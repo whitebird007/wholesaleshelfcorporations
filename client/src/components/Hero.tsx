@@ -10,9 +10,9 @@ export default function Hero() {
       background: 'linear-gradient(135deg, #091e36 0%, #0d2847 50%, #ffffff 100%)'
     }}>
       <div className="container py-12 md:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start lg:items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Left Column - Content */}
-          <div className="space-y-6 flex flex-col justify-center h-full">
+          <div className="space-y-6 flex flex-col justify-center">
             {/* Hero Headline */}
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-black leading-tight text-white">
               Unlock Meaningful Unsecured Business Funding up to{" "}
@@ -50,9 +50,9 @@ export default function Hero() {
           </div>
 
           {/* Right Column - Reviews + Video */}
-          <div className="space-y-6 flex flex-col justify-center h-full">
+          <div className="flex flex-col justify-start">
             {/* Review Badges - Trustpilot, Google, Facebook */}
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-3 gap-3 mb-4">
               {/* Trustpilot */}
               <div className="flex flex-col items-center space-y-1 bg-white/10 backdrop-blur-sm rounded-lg p-3 border border-white/20">
                 <span className="text-sm font-bold text-white">Trustpilot</span>

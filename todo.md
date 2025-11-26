@@ -1086,3 +1086,12 @@
 - [x] Verify headline and badges are aligned at same height
 - [x] Test on desktop and mobile
 - [x] Save checkpoint with fixed alignment
+
+## Phase 20: Correct Badge Alignment to Match Reference Image
+
+- [x] Move badges to top of right column using justify-start
+- [x] Ensure badges align with headline at same height
+- [x] Remove centering from grid to allow natural top alignment
+- [x] Verify alignment matches user's reference screenshot
+- [x] Test responsive design on mobile and desktop
+- [x] Save checkpoint with correct alignment
