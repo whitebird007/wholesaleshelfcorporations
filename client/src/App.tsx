@@ -34,7 +34,7 @@ import RepDashboard from "@/pages/admin/RepDashboard";
 import BookingAnalytics from "@/pages/admin/BookingAnalytics";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import Home from "./pages/Home";
+import Home from "@/pages/HomeNew";
 import Inventory from "./pages/Inventory";
 import Confirmation from "./pages/Confirmation";
 import BookWithRep from "./pages/BookWithRep";
@@ -46,6 +46,10 @@ import AdminAnalytics from "@/pages/admin/Analytics";
 import LoyaltyJoin from "@/pages/customer/LoyaltyJoin";
 import LoyaltyRules from "@/pages/admin/LoyaltyRules";
 import FundingProgram from "@/pages/FundingProgram";
+import HowItWorks from "@/pages/HowItWorks";
+import CreditReadyFeatures from "@/pages/CreditReadyFeatures";
+import PrivateInventory from "@/pages/PrivateInventory";
+import FAQs from "@/pages/FAQs";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -89,6 +93,11 @@ function Router() {
       <Route path={"admin/analytics"} component={AdminAnalytics} />
       <Route path={"loyalty/join"} component={LoyaltyJoin} />
       <Route path={"funding-program"} component={FundingProgram} />
+      <Route path={"home-new"} component={Home} />
+      <Route path={"how-it-works"} component={HowItWorks} />
+      <Route path={"credit-ready-features"} component={CreditReadyFeatures} />
+      <Route path={"private-inventory"} component={PrivateInventory} />
+      <Route path={"faqs"} component={FAQs} />
       <Route path={"survey/:token"} component={Survey} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}

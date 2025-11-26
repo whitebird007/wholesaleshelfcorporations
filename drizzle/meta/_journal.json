@@ -127,6 +127,13 @@
       "when": 1763763107072,
       "tag": "0017_grey_dagger",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "5",
+      "when": 1764134323899,
+      "tag": "0018_careless_silver_samurai",
+      "breakpoints": true
     }
   ]
 }

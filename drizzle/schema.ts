@@ -822,3 +822,26 @@ export const loyaltyTiers = mysqlTable("loyaltyTiers", {
 
 export type LoyaltyTier = typeof loyaltyTiers.$inferSelect;
 export type InsertLoyaltyTier = typeof loyaltyTiers.$inferInsert;
+
+
+/**
+ * Lead Magnet Submissions table
+ * Stores lead magnet form submissions for the exit-intent modal
+ */
+export const leadMagnetSubmissions = mysqlTable("leadMagnetSubmissions", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // Lead information
+  fullName: varchar("fullName", { length: 255 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  phone: varchar("phone", { length: 32 }).notNull(),
+  
+  // Status
+  guideSent: int("guideSent").default(1).notNull(), // 1 = sent, 0 = pending
+  
+  // Timestamps
+  submittedAt: timestamp("submittedAt").defaultNow().notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+export type LeadMagnetSubmission = typeof leadMagnetSubmissions.$inferSelect;
+export type InsertLeadMagnetSubmission = typeof leadMagnetSubmissions.$inferInsert;

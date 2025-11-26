@@ -73,11 +73,21 @@ export default function ExitIntentModal() {
 
     setIsLoading(true);
     try {
-      // TODO: Send form data to backend/email service
-      console.log("Form submitted:", formData);
+      const response = await fetch("/api/lead-magnet", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: formData.fullName,
+          email: formData.email,
+          phone: formData.phone,
+        }),
+      });
+
+      if (!response.ok) throw new Error("Failed to submit");
       setIsSubmitted(true);
       toast.success("Guide sent to your email!");
     } catch (error) {
+      console.error("Error:", error);
       toast.error("Failed to send guide. Please try again.");
     } finally {
       setIsLoading(false);
