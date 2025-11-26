@@ -107,12 +107,16 @@ export default function Hero() {
             <div className="pt-4 flex justify-center">
               <Button
                 size="lg"
-                className="font-bold text-sm tracking-wide px-8 py-6 rounded-xl group"
-                style={{ backgroundColor: '#c7a86d', color: '#091e36' }}
+                className="font-bold text-sm tracking-wide px-8 py-6 rounded-xl group shadow-2xl hover:shadow-3xl transition-all duration-300 ease-out hover:scale-105 hover:-translate-y-1 active:scale-95 active:translate-y-0"
+                style={{
+                  backgroundColor: '#c7a86d',
+                  color: '#091e36',
+                  boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.1)'
+                }}
                 onClick={() => document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 Book Your Strategy Call
-                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-2 transition-all duration-300" />
               </Button>
             </div>
           </div>
