@@ -40,21 +40,23 @@ export default function HomeNew() {
         <Hero />
 
         {/* SECTION 1 - Why Time-In-Business Is the Real Barrier */}
-        <section className="py-16 md:py-24 bg-white">
+        <section className="py-16 md:py-24" style={{
+          background: 'linear-gradient(to bottom, rgba(255, 255, 255, 0.5) 0%, rgba(13, 40, 71, 0.08) 100%)'
+        }}>
           <div className="container max-w-7xl mx-auto px-4">
             <h2 className="text-4xl font-bold text-[#091e36] mb-12 font-montserrat text-center">
               Why Most Entrepreneurs Are Denied Before They Even Apply
             </h2>
             
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="grid lg:grid-cols-2 gap-12 items-start lg:items-center">
               {/* Left: Chart/Visual */}
               <div className="flex justify-center">
                 <DenialBarrierChart />
               </div>
               
               {/* Right: Text Content */}
-              <div className="space-y-6 text-gray-700 font-inter text-lg leading-relaxed">
-                <p>
+              <div className="space-y-6 text-gray-700 font-inter text-lg leading-relaxed flex flex-col justify-center h-full">
+                <p className="mt-0">
                   For most attractive unsecured credit facilities, lenders require two to three years in business before they will even review the application.
                 </p>
 
