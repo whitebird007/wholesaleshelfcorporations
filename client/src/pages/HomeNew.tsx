@@ -189,12 +189,17 @@ export default function HomeNew() {
               {/* Right: Visual Stats/Benefits */}
               <div className="space-y-8">
                   {/* Stat Card 1 */}
-                  <div className="bg-white rounded-3xl p-10 shadow-lg border-t-4 border-[#c7a86d] hover:shadow-xl transition-shadow">
+                  <div className="bg-white rounded-3xl p-10 shadow-lg border-t-4 border-red-400 hover:shadow-xl transition-shadow">
                     <div className="flex items-start gap-6 mb-6">
-                      <div className="text-5xl font-bold text-[#c7a86d]">2-3</div>
+                      <div className="flex flex-col items-center">
+                        <div className="text-5xl font-bold text-red-500 mb-2">2-3</div>
+                        <svg className="w-8 h-8 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 2m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                      </div>
                       <div>
                         <p className="text-sm text-gray-600 font-semibold uppercase tracking-wide">Typical Wait</p>
-                        <p className="text-xl text-gray-700 font-semibold">Years to qualify</p>
+                        <p className="text-xl text-gray-800 font-semibold">Years to qualify</p>
                       </div>
                     </div>
                     <p className="text-gray-600 text-base">Traditional path: waiting for business history</p>
