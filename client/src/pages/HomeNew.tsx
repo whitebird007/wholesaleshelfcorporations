@@ -39,13 +39,13 @@ export default function HomeNew() {
               </div>
               
               {/* Right: Text Content - Light blue/white gradient background */}
-              <div className="p-8 shadow-lg h-full flex items-start justify-start pt-12" style={{
+              <div className="p-8 shadow-lg h-full flex items-start justify-center pt-12" style={{
                 background: 'linear-gradient(135deg, #ffffff 0%, #f0f4fa 50%, #e8f1f9 100%)'
               }}>
-                <div className="flex flex-col gap-8 w-full max-w-lg">
+                <div className="flex flex-col gap-8 w-full max-w-lg text-center">
                   {/* The Problem Section */}
                   <div>
-                    <div className="flex items-center gap-3 mb-4">
+                    <div className="flex items-center justify-center gap-3 mb-4">
                       <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
                         <span className="text-xl">⚠️</span>
                       </div>
@@ -61,7 +61,7 @@ export default function HomeNew() {
 
                   {/* The Solution Section */}
                   <div>
-                    <div className="flex items-center gap-3 mb-4">
+                    <div className="flex items-center justify-center gap-3 mb-4">
                       <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
                         <span className="text-xl">✅</span>
                       </div>
