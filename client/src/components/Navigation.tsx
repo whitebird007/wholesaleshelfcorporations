@@ -20,26 +20,26 @@ export default function Navigation() {
       backgroundColor: '#ffffff',
       borderBottom: '1px solid #e5e7eb'
     }}>
-      <div className="container max-w-7xl mx-auto px-4 py-1 flex items-center justify-between">
-        {/* Logo Only */}
-        <Link href="/" className="flex items-center">
+      <div className="container max-w-7xl mx-auto px-4 py-2 flex items-center justify-between">
+        {/* Logo Only - Larger Size */}
+        <Link href="/" className="flex items-center flex-shrink-0">
           {APP_LOGO && (
-            <img src={APP_LOGO} alt="Logo" className="h-16 w-auto" />
+            <img src={APP_LOGO} alt="Logo" className="h-24 w-auto" />
           )}
         </Link>
 
-        {/* Desktop Navigation - Pushed to Right */}
-        <div className="hidden md:flex items-center gap-6 ml-auto">
+        {/* Desktop Navigation - Pushed to Far Right */}
+        <div className="hidden md:flex items-center gap-10 ml-auto mr-0">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-gray-700 hover:text-[#c7a86d] transition-colors font-medium text-sm"
+              className="text-gray-700 hover:text-[#c7a86d] transition-colors font-medium text-sm whitespace-nowrap"
             >
               {link.label}
             </Link>
           ))}
-          <button className="bg-[#c7a86d] text-[#091e36] px-4 py-1.5 rounded-lg font-semibold hover:bg-[#b39a5f] transition-colors text-sm">
+          <button className="bg-[#c7a86d] text-[#091e36] px-5 py-2 rounded-lg font-semibold hover:bg-[#b39a5f] transition-colors text-sm whitespace-nowrap">
             Book Strategy Call
           </button>
         </div>
@@ -71,7 +71,7 @@ export default function Navigation() {
                 {link.label}
               </Link>
             ))}
-            <button className="bg-[#c7a86d] text-[#091e36] px-4 py-1.5 rounded-lg font-semibold hover:bg-[#b39a5f] transition-colors w-full text-sm">
+            <button className="bg-[#c7a86d] text-[#091e36] px-5 py-2 rounded-lg font-semibold hover:bg-[#b39a5f] transition-colors w-full text-sm">
               Book Strategy Call
             </button>
           </div>

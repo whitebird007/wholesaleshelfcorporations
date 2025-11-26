@@ -1253,3 +1253,14 @@
 - [x] Hero section now starts immediately below sticky navigation
 - [x] Test alignment on desktop and mobile
 - [x] Save checkpoint with hero white space removed
+
+## Phase 35: Improve Logo Readability and Button Positioning
+
+- [x] Increase logo size from h-16 to h-24 for better readability
+- [x] Add flex-shrink-0 to prevent logo from shrinking
+- [x] Move navigation buttons further right (gap-10, mr-0)
+- [x] Add whitespace-nowrap to prevent text wrapping
+- [x] Adjust button padding from px-4 to px-5 for better proportions
+- [x] Increase py-2 padding for better button appearance
+- [x] Test on desktop and mobile
+- [x] Save checkpoint with improved logo and button positioning
