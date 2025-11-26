@@ -16,14 +16,9 @@ export default function Navigation() {
   ];
 
   return (
-    <nav className="sticky top-0 left-0 right-0 z-50 bg-white shadow-md w-full" style={{
+    <nav className="w-full bg-white shadow-md" style={{
       backgroundColor: '#ffffff',
-      borderBottom: '1px solid #e5e7eb',
-      position: 'sticky',
-      top: '0',
-      left: '0',
-      right: '0',
-      width: '100%'
+      borderBottom: '1px solid #e5e7eb'
     }}>
       <div className="w-full px-4 md:px-8 lg:px-12 py-2 flex items-center justify-between">
         {/* Logo Only - Larger Size */}
