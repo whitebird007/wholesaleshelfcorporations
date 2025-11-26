@@ -49,12 +49,12 @@ export default function HomeNew() {
                       <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
                         <span className="text-xl">⚠️</span>
                       </div>
-                      <h3 className="text-xl font-bold text-[#091e36]">The Problem</h3>
+                      <h3 className="text-2xl md:text-3xl font-bold text-[#091e36]">The Problem</h3>
                     </div>
-                    <p className="text-gray-700 leading-relaxed mb-4">
+                    <p className="text-base md:text-lg text-gray-700 leading-relaxed mb-4">
                       New businesses face a <span className="font-semibold text-red-600">95% denial rate</span> when applying for unsecured credit. Lenders require 2-3 years of business history before even reviewing applications. This time-in-business requirement is the single largest obstacle preventing entrepreneurs from accessing meaningful funding.
                     </p>
-                    <p className="text-sm text-gray-600 italic">
+                    <p className="text-base md:text-lg text-gray-600 italic">
                       "I'm sorry, we can't proceed. Please come back in a few years."
                     </p>
                   </div>
@@ -65,23 +65,23 @@ export default function HomeNew() {
                       <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
                         <span className="text-xl">✅</span>
                       </div>
-                      <h3 className="text-xl font-bold text-[#091e36]">The Solution</h3>
+                      <h3 className="text-2xl md:text-3xl font-bold text-[#091e36]">The Solution</h3>
                     </div>
-                    <p className="text-gray-700 leading-relaxed mb-6">
+                    <p className="text-base md:text-lg text-gray-700 leading-relaxed mb-6">
                       A Credit-Ready Aged Shelf Corporation instantly removes this barrier. You get the time-in-business lenders require immediately, positioning your business as credit-ready from day one. This strategic move jumps your approval rate to <span className="font-semibold text-green-600">80%+</span>.
                     </p>
                     
                     {/* CTA Buttons */}
                     <div className="flex flex-col gap-3">
                       <Button 
-                        className="w-full bg-[#c7a86d] hover:bg-[#b89850] text-white font-semibold py-3 rounded-lg flex items-center justify-center gap-2"
+                        className="w-full bg-[#c7a86d] hover:bg-[#b89850] text-white font-semibold py-4 md:py-5 rounded-lg flex items-center justify-center gap-2 text-base md:text-lg"
                       >
                         Book Your Strategy Call
-                        <ArrowRight className="w-4 h-4" />
+                        <ArrowRight className="w-5 h-5" />
                       </Button>
                       <Button 
                         variant="outline"
-                        className="w-full border-2 border-[#091e36] text-[#091e36] hover:bg-[#091e36]/5 font-semibold py-3 rounded-lg"
+                        className="w-full border-2 border-[#091e36] text-[#091e36] hover:bg-[#091e36]/5 font-semibold py-4 md:py-5 rounded-lg text-base md:text-lg"
                       >
                         Learn More About Shelf Corps
                       </Button>
