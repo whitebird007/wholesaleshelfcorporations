@@ -1150,3 +1150,18 @@
 - [x] Remove excess spacing above first paragraph (mt-0)
 - [x] Verify layout on desktop and mobile
 - [x] Save checkpoint with Section 1 fixes
+
+
+## Phase 26: Reorganize Section 1 - Move Chart and Add Colored Text Boxes
+
+- [x] Move chart to right column
+- [x] Move text content to left column
+- [x] Add blue background to first paragraph
+- [x] Add gray background to second paragraph
+- [x] Add red background to quote paragraph
+- [x] Add yellow background to barrier paragraph
+- [x] Add gray background to "on paper" paragraph
+- [x] Add green background to solution paragraph
+- [x] Add padding and rounded corners to all text boxes
+- [x] Verify layout on desktop and mobile
+- [x] Save checkpoint with reorganized Section 1

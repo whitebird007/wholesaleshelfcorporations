@@ -47,36 +47,36 @@ export default function HomeNew() {
             </h2>
             
             <div className="grid lg:grid-cols-2 gap-12 items-start">
-              {/* Left: Chart/Visual */}
-              <div className="flex justify-center">
-                <DenialBarrierChart />
-              </div>
-              
-              {/* Right: Text Content */}
+              {/* Left: Text Content */}
               <div className="space-y-6 text-gray-700 font-inter text-lg leading-relaxed">
-                <p className="mt-0">
+                <p className="mt-0 bg-blue-50 p-4 rounded-lg">
                   For most attractive unsecured credit facilities, lenders require two to three years in business before they will even review the application.
                 </p>
 
-                <p>
+                <p className="bg-gray-100 p-4 rounded-lg">
                   If your corporation is younger than that, the typical response is:
                 </p>
 
-                <p className="text-xl font-semibold text-[#091e36] italic border-l-4 border-l-[#c7a86d] pl-6">
+                <p className="text-xl font-semibold text-[#091e36] italic border-l-4 border-l-[#c7a86d] bg-red-50 p-4 rounded-lg">
                   "I'm sorry, we can't proceed. Please come back in a few years."
                 </p>
 
-                <p>
+                <p className="bg-yellow-50 p-4 rounded-lg">
                   This requirement is the single biggest barrier preventing entrepreneurs from accessing meaningful unsecured business funding.
                 </p>
 
-                <p>
+                <p className="bg-gray-100 p-4 rounded-lg">
                   And when lenders ask, "How long have you been in business?" they mean on paper — legally formed.
                 </p>
 
-                <p className="text-xl font-semibold text-[#091e36]">
+                <p className="text-xl font-semibold text-[#091e36] bg-green-50 p-4 rounded-lg">
                   A Credit-Ready Aged Shelf Corporation removes this barrier immediately.
                 </p>
+              </div>
+              
+              {/* Right: Chart/Visual */}
+              <div className="flex justify-center">
+                <DenialBarrierChart />
               </div>
             </div>
           </div>
