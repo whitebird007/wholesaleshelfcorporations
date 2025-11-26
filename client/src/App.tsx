@@ -45,6 +45,7 @@ import Retention from "@/pages/admin/Retention";
 import AdminAnalytics from "@/pages/admin/Analytics";
 import LoyaltyJoin from "@/pages/customer/LoyaltyJoin";
 import LoyaltyRules from "@/pages/admin/LoyaltyRules";
+import FundingProgram from "@/pages/FundingProgram";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -87,6 +88,7 @@ function Router() {
       <Route path={"admin/retention"} component={Retention} />
       <Route path={"admin/analytics"} component={AdminAnalytics} />
       <Route path={"loyalty/join"} component={LoyaltyJoin} />
+      <Route path={"funding-program"} component={FundingProgram} />
       <Route path={"survey/:token"} component={Survey} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}

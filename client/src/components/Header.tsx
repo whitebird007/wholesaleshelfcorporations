@@ -5,12 +5,12 @@ import { useState } from "react";
 import { Link } from "wouter";
 
 const navItems = [
-  { name: "Inventory", href: "/inventory" },
-  { name: "Features", href: "#features" },
-  { name: "Funding", href: "#funding" },
-  { name: "Pricing", href: "#pricing" },
-  { name: "FAQs", href: "#faqs" },
-  { name: "Contact", href: "#contact" },
+  { name: "Home", href: "/" },
+  { name: "How It Works", href: "/how-it-works" },
+  { name: "Credit-Ready Features", href: "/credit-ready-features" },
+  { name: "Private Inventory", href: "/private-inventory" },
+  { name: "Funding Program", href: "/funding-program" },
+  { name: "FAQs", href: "/faqs" },
 ];
 
 export default function Header() {
@@ -57,17 +57,10 @@ export default function Header() {
             {/* CTA Buttons */}
             <div className="flex items-center space-x-3">
               <Button
-                variant="outline"
-                className="border-2 border-secondary text-secondary hover:bg-secondary hover:text-secondary-foreground font-semibold uppercase text-xs tracking-wide"
-                onClick={() => window.location.href = 'tel:+17205342065'}
-              >
-                CALL NOW
-              </Button>
-              <Button
-                className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold uppercase text-xs tracking-wide"
+                className="bg-[#c7a86d] text-[#091e36] hover:bg-[#b89a5f] font-semibold uppercase text-xs tracking-wide"
                 onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
               >
-                GET FREE ANALYSIS
+                Book Your Strategy Call
               </Button>
             </div>
           </div>

@@ -899,3 +899,53 @@
 - [ ] Test loyalty enrollment flow end-to-end
 - [ ] Test point award rules trigger correctly
 - [ ] Test admin loyalty rules management interface
+
+
+## Phase 14: Website Redesign with Funding Program (Current)
+
+### Navigation & Global Elements
+- [x] Update header navigation with: Home, How It Works, Credit-Ready Features, Private Inventory, Funding Program, FAQs, Book Strategy Call button
+- [x] Update footer with company info, links, legal, address, and contact details
+- [x] Implement global exit-intent lead magnet modal for lead capture
+- [x] Update color scheme: Dark Navy (#091e36), Gold (#c7a86d), White, Light Gray (#f3f3f3)
+
+### Home Page Updates
+- [ ] Update hero section with new headline and Short VSL video
+- [ ] Add Section 1: Why Time-In-Business Is the Real Barrier
+- [ ] Add Section 2: The Strategic Advantage
+- [ ] Add Section 3: Credit-Ready Features (14-item list)
+- [ ] Add Section 4: End-To-End Strategic Guidance
+- [ ] Add Section 5: Private Inventory (Scarcity Logic)
+- [ ] Add Section 6: Funding Program Overview (NEW)
+- [ ] Add Section 7: Proposal Expiration Logic
+- [ ] Add Section 8: 100% Clean-Record Guarantee
+- [ ] Add Section 9: Primary CTA with Strategy Call button
+
+### New Funding Program Page (/funding-program)
+- [x] Create page with intro explaining 80 Paydex and multi-round funding
+- [x] Section 1: Two Core Components (Paydex building + Unsecured funding)
+- [x] Section 2: How to Use the Program (3 configuration options)
+- [x] Section 3: Pricing ($3,499 + 10% of funding obtained)
+- [x] Section 4: Shelf Corporation Integration (fee reduction/waiver options)
+- [x] Section 5: Expectations and Disclaimers
+- [x] Section 6: CTA to Book Strategy Call
+
+### Inner Pages
+- [ ] Update /how-it-works with 6-step process
+- [ ] Update /credit-ready-features with 14 features grid
+- [ ] Create/Update /private-inventory page
+- [ ] Create/Update /faqs page with Q&A content
+
+### Design & Styling
+- [ ] Apply brand colors throughout (Dark Navy, Gold, White, Light Gray)
+- [ ] Use Montserrat for headings, Inter for body text
+- [ ] Implement subtle animations (fade-in, slide-up)
+- [ ] Ensure responsive design for mobile and desktop
+- [ ] Add whitespace and clean layout
+
+### Testing & Delivery
+- [ ] Test all pages on desktop and mobile
+- [ ] Verify all CTAs and links work correctly
+- [ ] Test lead magnet form submission
+- [ ] Verify video embeds load properly
+- [ ] Save checkpoint

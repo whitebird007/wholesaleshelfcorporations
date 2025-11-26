@@ -2,119 +2,104 @@ import { APP_TITLE } from "@/const";
 import { Phone, Mail } from "lucide-react";
 
 const footerLinks = {
-  services: [
-    { name: "Aged Corp Inventory", href: "#inventory" },
-    { name: "Free Features", href: "#features" },
-    { name: "Funding Program", href: "#funding" },
-    { name: "Pricing", href: "#pricing" },
+  support: [
+    { name: "Support", href: "#support" },
+    { name: "Refer a Friend", href: "#refer" },
+    { name: "Payment", href: "#payment" },
+    { name: "Sign Docs", href: "#docs" },
+    { name: "Credit Monitoring", href: "#monitoring" },
+    { name: "Resources", href: "#resources" },
   ],
-  company: [
-    { name: "About Us", href: "#about" },
-    { name: "FAQs", href: "#faqs" },
-    { name: "Contact", href: "#contact" },
-    { name: "Testimonials", href: "#testimonials" },
-  ],
-  solutions: [
-    { name: "Corporate Credit", href: "#funding" },
-    { name: "Asset Protection", href: "#features" },
-    { name: "Government Contracts", href: "#features" },
-    { name: "USA Expansion", href: "#features" },
+  legal: [
+    { name: "Terms of Use", href: "#terms" },
+    { name: "FTC Disclosures", href: "#ftc" },
+    { name: "Privacy Policy", href: "#privacy" },
   ],
 };
 
 export default function Footer() {
   return (
-    <footer className="bg-foreground text-background">
+    <footer className="bg-[#091e36] text-white">
       <div className="container py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-          {/* Company Info */}
+          {/* Company Info - Column 1 */}
           <div>
-            <h3 className="text-xl font-bold mb-4">{APP_TITLE}</h3>
-            <p className="text-sm text-background/70 mb-6">
-              Providing credit-ready aged shelf corporations with funding capabilities up to $750,000 per corporation.
+            <h3 className="text-lg font-bold mb-4">WholesaleShelfCorporations.com</h3>
+            <p className="text-sm text-gray-300 mb-2">
+              Largest Private Inventory of Credit-Ready Shelf Corporations
             </p>
-            <div className="space-y-3">
-              <div className="flex items-center text-sm">
-                <Phone className="h-4 w-4 mr-2 text-[oklch(0.75_0.20_160)]" />
-                <a href="tel:+17205342065" className="hover:text-[oklch(0.75_0.20_160)] transition-colors">
-                  +1 (720) 534-2065
-                </a>
+            <p className="text-sm text-gray-300">
+              Established 2010 — 14+ Years of Experience
+            </p>
+          </div>
+
+          {/* Support Links - Column 2 */}
+          <div>
+            <h4 className="text-sm font-bold uppercase tracking-wide mb-4 text-white">Support</h4>
+            <ul className="space-y-3">
+              {footerLinks.support.map((link) => (
+                <li key={link.name}>
+                  <a
+                    href={link.href}
+                    className="text-sm text-gray-300 hover:text-[#c7a86d] transition-colors"
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Legal Links - Column 3 */}
+          <div>
+            <h4 className="text-sm font-bold uppercase tracking-wide mb-4 text-white">Legal</h4>
+            <ul className="space-y-3">
+              {footerLinks.legal.map((link) => (
+                <li key={link.name}>
+                  <a
+                    href={link.href}
+                    className="text-sm text-gray-300 hover:text-[#c7a86d] transition-colors"
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Address & Contact - Column 4 */}
+          <div>
+            <h4 className="text-sm font-bold uppercase tracking-wide mb-4 text-white">Contact</h4>
+            <div className="space-y-4 text-sm text-gray-300">
+              <div>
+                <p className="font-semibold text-white mb-2">Address</p>
+                <p>5500 Greenwood Plaza Blvd</p>
+                <p>Suite 130</p>
+                <p>Greenwood Village, CO 80111</p>
               </div>
-              <div className="flex items-center text-sm">
-                <Mail className="h-4 w-4 mr-2 text-[oklch(0.75_0.20_160)]" />
-                <a href="mailto:info@wholesaleshelfcorporations.com" className="hover:text-[oklch(0.75_0.20_160)] transition-colors">
-                  info@wholesaleshelfcorporations.com
-                </a>
+              <div>
+                <p className="font-semibold text-white mb-2">Contact</p>
+                <p>
+                  <a href="mailto:support@wholesaleshelfcorporations.com" className="hover:text-[#c7a86d] transition-colors">
+                    support@wholesaleshelfcorporations.com
+                  </a>
+                </p>
+                <p>
+                  <a href="tel:+17205342065" className="hover:text-[#c7a86d] transition-colors">
+                    (720) 534-2065
+                  </a>
+                </p>
               </div>
             </div>
-          </div>
-
-          {/* Services Links */}
-          <div>
-            <h4 className="text-sm font-bold uppercase tracking-wide mb-4">Services</h4>
-            <ul className="space-y-3">
-              {footerLinks.services.map((link) => (
-                <li key={link.name}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-background/70 hover:text-background transition-colors"
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Solutions Links */}
-          <div>
-            <h4 className="text-sm font-bold uppercase tracking-wide mb-4">Solutions</h4>
-            <ul className="space-y-3">
-              {footerLinks.solutions.map((link) => (
-                <li key={link.name}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-background/70 hover:text-background transition-colors"
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Company Links */}
-          <div>
-            <h4 className="text-sm font-bold uppercase tracking-wide mb-4">Company</h4>
-            <ul className="space-y-3">
-              {footerLinks.company.map((link) => (
-                <li key={link.name}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-background/70 hover:text-background transition-colors"
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-background/20">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <p className="text-sm text-background/70">
-              Copyright © {new Date().getFullYear()} {APP_TITLE}. All rights reserved.
+        <div className="pt-8 border-t border-gray-700">
+          <div className="text-center">
+            <p className="text-sm text-gray-300">
+              © WholesaleShelfCorporations.com. All rights reserved.
             </p>
-            <div className="flex space-x-6">
-              <a href="#privacy" className="text-sm text-background/70 hover:text-background transition-colors">
-                Privacy Policy
-              </a>
-              <a href="#terms" className="text-sm text-background/70 hover:text-background transition-colors">
-                Terms of Use
-              </a>
-            </div>
           </div>
         </div>
       </div>
