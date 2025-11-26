@@ -16,11 +16,11 @@ export default function Navigation() {
   ];
 
   return (
-    <nav className="sticky top-0 left-0 right-0 z-50 bg-white shadow-md" style={{
+    <nav className="sticky top-0 left-0 right-0 z-50 bg-white shadow-md w-full" style={{
       backgroundColor: '#ffffff',
       borderBottom: '1px solid #e5e7eb'
     }}>
-      <div className="container max-w-7xl mx-auto px-4 py-2 flex items-center justify-between">
+      <div className="w-full px-4 md:px-8 lg:px-12 py-2 flex items-center justify-between">
         {/* Logo Only - Larger Size */}
         <Link href="/" className="flex items-center flex-shrink-0">
           {APP_LOGO && (
@@ -59,8 +59,8 @@ export default function Navigation() {
 
       {/* Mobile Navigation */}
       {isOpen && (
-        <div className="md:hidden bg-white border-t border-gray-200">
-          <div className="container max-w-7xl mx-auto px-4 py-3 flex flex-col gap-3">
+        <div className="md:hidden bg-white border-t border-gray-200 w-full">
+          <div className="w-full px-4 md:px-8 lg:px-12 py-3 flex flex-col gap-3">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
