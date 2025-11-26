@@ -12,136 +12,169 @@ export default function HomeNew() {
         {/* HERO SECTION - includes trust badges */}
         <Hero />
 
-        {/* SECTION 1 - Why Time-In-Business Is the Real Barrier - MODERN REDESIGN */}
-        <section className="relative py-16 md:py-24 overflow-hidden" style={{ background: 'linear-gradient(135deg, #f8f9fb 0%, #f0f4f8 100%)' }}>
-          {/* Decorative background elements */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-[#c7a86d]/5 to-transparent rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-blue-100/10 to-transparent rounded-full blur-3xl"></div>
-
+        {/* SECTION 1 - Why Time-In-Business Is the Real Barrier - FIGMA-INSPIRED MODERN DESIGN */}
+        <section className="relative py-20 md:py-32 overflow-hidden" style={{ background: '#ffffff' }}>
           <div className="relative z-10 w-full px-4 md:px-8 lg:px-12">
-            {/* Section Header */}
-            <div className="max-w-3xl mx-auto text-center mb-16 md:mb-20">
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[#091e36] font-montserrat mb-6 leading-tight">
-                Why Most Entrepreneurs Are Denied
+            {/* Section Header - Clean and Minimal */}
+            <div className="max-w-4xl mx-auto mb-20 md:mb-32">
+              <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold text-[#091e36] font-montserrat mb-8 leading-tight tracking-tight">
+                Why 95% of New Businesses Get Rejected
               </h2>
-              <p className="text-lg md:text-xl text-gray-600 leading-relaxed">
-                The barrier isn't your business potential—it's the artificial time requirement that stops 95% of new entrepreneurs before they even apply.
+              <p className="text-xl md:text-2xl text-gray-600 leading-relaxed font-light">
+                It's not about your business idea. It's about one artificial barrier that stops entrepreneurs before they even apply.
               </p>
             </div>
 
-            {/* Main Content Grid */}
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-              {/* Left: Modern Statistics Display */}
-              <div className="space-y-8">
-                {/* Stat 1 - Denial Rate */}
-                <div className="bg-white rounded-3xl p-8 md:p-10 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100/50">
-                  <div className="flex items-start gap-6">
-                    <div className="flex-shrink-0">
-                      <div className="flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-red-100 to-red-50">
-                        <span className="text-3xl font-bold text-red-600">95%</span>
+            {/* Main Content - Two Column Layout */}
+            <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-start">
+              {/* Left: Interactive Problem Visualization */}
+              <div className="space-y-12">
+                {/* Problem Card 1 - Denial Rate with Animated Progress */}
+                <div className="group">
+                  <div className="bg-white rounded-2xl p-8 md:p-10 border border-gray-200/60 backdrop-blur-sm hover:border-gray-300/80 transition-all duration-300 shadow-sm hover:shadow-md">
+                    <div className="flex items-end gap-6 mb-6">
+                      <div className="flex-1">
+                        <p className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">Current Reality</p>
+                        <h3 className="text-5xl md:text-6xl font-bold text-red-600 font-montserrat">95%</h3>
                       </div>
+                      <p className="text-sm text-gray-500 pb-2">Rejection Rate</p>
                     </div>
-                    <div className="flex-1">
-                      <h3 className="text-lg md:text-xl font-bold text-[#091e36] mb-2">Denial Rate</h3>
-                      <p className="text-sm md:text-base text-gray-600 leading-relaxed">
-                        New businesses face a 95% rejection rate when applying for unsecured credit—not because of poor business ideas, but because of missing time-in-business.
-                      </p>
+                    
+                    {/* Animated Progress Bar */}
+                    <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden mb-6">
+                      <div 
+                        className="h-full bg-gradient-to-r from-red-500 to-red-600 rounded-full"
+                        style={{
+                          width: '95%',
+                          animation: 'slideIn 1.2s ease-out forwards',
+                          animationDelay: '0.2s',
+                          opacity: 0
+                        }}
+                      ></div>
                     </div>
+                    <style>{`
+                      @keyframes slideIn {
+                        from { width: 0; opacity: 0; }
+                        to { width: 95%; opacity: 1; }
+                      }
+                    `}</style>
+
+                    <p className="text-gray-600 text-base leading-relaxed">
+                      New businesses face systematic rejection when applying for unsecured credit—regardless of business quality or profitability.
+                    </p>
                   </div>
                 </div>
 
-                {/* Stat 2 - Time Requirement */}
-                <div className="bg-white rounded-3xl p-8 md:p-10 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100/50">
-                  <div className="flex items-start gap-6">
-                    <div className="flex-shrink-0">
-                      <div className="flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-100 to-orange-50">
-                        <span className="text-3xl font-bold text-orange-600">2-3</span>
+                {/* Problem Card 2 - Time Barrier */}
+                <div className="group">
+                  <div className="bg-white rounded-2xl p-8 md:p-10 border border-gray-200/60 backdrop-blur-sm hover:border-gray-300/80 transition-all duration-300 shadow-sm hover:shadow-md">
+                    <div className="flex items-end gap-6 mb-6">
+                      <div className="flex-1">
+                        <p className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">Lender Requirement</p>
+                        <h3 className="text-5xl md:text-6xl font-bold text-amber-600 font-montserrat">2-3</h3>
                       </div>
+                      <p className="text-sm text-gray-500 pb-2">Years Minimum</p>
                     </div>
-                    <div className="flex-1">
-                      <h3 className="text-lg md:text-xl font-bold text-[#091e36] mb-2">Years Required</h3>
-                      <p className="text-sm md:text-base text-gray-600 leading-relaxed">
-                        Most lenders won't even review applications from businesses with less than 2-3 years of documented history, regardless of profitability.
-                      </p>
+                    
+                    {/* Timeline Visualization */}
+                    <div className="flex gap-2 mb-6">
+                      {[...Array(5)].map((_, i) => (
+                        <div
+                          key={i}
+                          className="flex-1 h-3 bg-gray-100 rounded-full"
+                          style={{
+                            background: i < 2 ? 'rgb(217, 119, 6)' : '#e5e7eb',
+                            animation: i < 2 ? 'pulse 2s ease-in-out infinite' : 'none',
+                            animationDelay: `${i * 0.1}s`
+                          }}
+                        ></div>
+                      ))}
                     </div>
+                    <style>{`
+                      @keyframes pulse {
+                        0%, 100% { opacity: 1; }
+                        50% { opacity: 0.5; }
+                      }
+                    `}</style>
+
+                    <p className="text-gray-600 text-base leading-relaxed">
+                      Lenders won't even review applications from businesses with less than 2-3 years of documented operating history.
+                    </p>
                   </div>
                 </div>
 
-                {/* Stat 3 - The Catch */}
-                <div className="bg-white rounded-3xl p-8 md:p-10 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100/50">
-                  <div className="flex items-start gap-6">
-                    <div className="flex-shrink-0">
-                      <div className="flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-100 to-amber-50">
-                        <svg className="w-8 h-8 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4v2m0 4v2M6.343 3.665c-.256-.256-.256-.671 0-.927l.707-.707c.256-.256.671-.256.927 0l14.142 14.142c.256.256.256.671 0 .927l-.707.707c-.256.256-.671.256-.927 0L6.343 3.665z" />
-                        </svg>
-                      </div>
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="text-lg md:text-xl font-bold text-[#091e36] mb-2">The Catch-22</h3>
-                      <p className="text-sm md:text-base text-gray-600 leading-relaxed">
-                        You can't grow without funding, but you can't get funding without years of history. This artificial barrier keeps promising entrepreneurs stuck.
-                      </p>
+                {/* Problem Card 3 - The Paradox */}
+                <div className="group">
+                  <div className="bg-white rounded-2xl p-8 md:p-10 border border-gray-200/60 backdrop-blur-sm hover:border-gray-300/80 transition-all duration-300 shadow-sm hover:shadow-md">
+                    <p className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">The Paradox</p>
+                    <h3 className="text-2xl md:text-3xl font-bold text-[#091e36] mb-6 leading-tight">
+                      You need funding to grow, but you can't get funding without years of history.
+                    </h3>
+                    
+                    {/* Circular Flow Diagram */}
+                    <div className="flex items-center justify-between gap-4 text-sm text-gray-600 p-6 bg-gray-50 rounded-xl">
+                      <span className="font-semibold">No History</span>
+                      <span className="text-gray-400">→</span>
+                      <span className="font-semibold">No Funding</span>
+                      <span className="text-gray-400">→</span>
+                      <span className="font-semibold">No Growth</span>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Right: Solution Highlight */}
+              {/* Right: Solution with Glassmorphism */}
               <div className="relative">
-                {/* Main Solution Card */}
-                <div className="bg-gradient-to-br from-[#091e36] to-[#0d2847] rounded-3xl p-10 md:p-12 shadow-2xl relative overflow-hidden">
-                  {/* Accent decoration */}
-                  <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-[#c7a86d]/20 to-transparent rounded-full blur-2xl"></div>
-                  
-                  <div className="relative z-10">
-                    <div className="inline-block bg-gradient-to-r from-[#c7a86d] to-[#d4b896] rounded-full px-4 py-2 mb-6">
-                      <span className="text-sm font-bold text-white">✨ The Solution</span>
-                    </div>
+                {/* Glassmorphic Solution Card */}
+                <div className="sticky top-32 group">
+                  <div className="relative rounded-3xl overflow-hidden">
+                    {/* Glassmorphic Background */}
+                    <div className="absolute inset-0 bg-white/70 backdrop-blur-xl border border-white/30"></div>
                     
-                    <h3 className="text-3xl md:text-4xl font-bold text-white mb-6 leading-tight">
-                      Age Unlocks Funding
-                    </h3>
+                    {/* Gradient Accent */}
+                    <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#c7a86d]/10 to-transparent rounded-full blur-3xl"></div>
                     
-                    <p className="text-lg text-white/90 mb-8 leading-relaxed">
-                      A Credit-Ready Aged Shelf Corporation was established years ago with clean business history. When you acquire it, you instantly gain the time-in-business lenders require.
-                    </p>
+                    <div className="relative z-10 p-10 md:p-12">
+                      {/* Solution Badge */}
+                      <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-50 rounded-full mb-8">
+                        <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                        <span className="text-sm font-semibold text-green-700">The Solution</span>
+                      </div>
 
-                    {/* Key Benefits */}
-                    <div className="space-y-4 mb-10">
-                      <div className="flex items-start gap-4">
-                        <div className="flex-shrink-0 mt-1">
-                          <svg className="w-5 h-5 text-[#c7a86d]" fill="currentColor" viewBox="0 0 20 20">
-                            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                          </svg>
+                      {/* Solution Headline */}
+                      <h3 className="text-4xl md:text-5xl font-bold text-[#091e36] mb-8 leading-tight font-montserrat">
+                        Instant Time-In-Business
+                      </h3>
+
+                      {/* Solution Description */}
+                      <p className="text-lg text-gray-700 mb-10 leading-relaxed">
+                        A Credit-Ready Aged Shelf Corporation gives you the established business history lenders require—instantly. No waiting. No artificial barriers.
+                      </p>
+
+                      {/* Key Metrics */}
+                      <div className="space-y-4 mb-10">
+                        <div className="flex items-center gap-4 p-4 bg-white/50 rounded-xl border border-white/50">
+                          <div className="text-3xl font-bold text-green-600">80%+</div>
+                          <p className="text-gray-700">Approval rate with proper structure</p>
                         </div>
-                        <p className="text-white/90">Apply for funding on day one with full credibility</p>
-                      </div>
-                      <div className="flex items-start gap-4">
-                        <div className="flex-shrink-0 mt-1">
-                          <svg className="w-5 h-5 text-[#c7a86d]" fill="currentColor" viewBox="0 0 20 20">
-                            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                          </svg>
+                        <div className="flex items-center gap-4 p-4 bg-white/50 rounded-xl border border-white/50">
+                          <div className="text-3xl font-bold text-green-600">Day 1</div>
+                          <p className="text-gray-700">Apply for funding immediately</p>
                         </div>
-                        <p className="text-white/90">Improve approval odds from 5% to 80%+</p>
-                      </div>
-                      <div className="flex items-start gap-4">
-                        <div className="flex-shrink-0 mt-1">
-                          <svg className="w-5 h-5 text-[#c7a86d]" fill="currentColor" viewBox="0 0 20 20">
-                            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                          </svg>
+                        <div className="flex items-center gap-4 p-4 bg-white/50 rounded-xl border border-white/50">
+                          <div className="text-3xl font-bold text-green-600">$750K</div>
+                          <p className="text-gray-700">Potential unsecured funding</p>
                         </div>
-                        <p className="text-white/90">Skip the 2-3 year waiting period entirely</p>
                       </div>
+
+                      {/* CTA Button */}
+                      <Button 
+                        className="w-full bg-gradient-to-r from-[#c7a86d] to-[#d4b896] hover:from-[#b89850] hover:to-[#c7a86d] text-[#091e36] font-bold py-5 px-8 rounded-xl flex items-center justify-center gap-3 text-lg shadow-lg hover:shadow-xl transition-all duration-300 group-hover:scale-105"
+                      >
+                        Book Your Strategy Call
+                        <ArrowRight className="w-5 h-5" />
+                      </Button>
                     </div>
-
-                    {/* CTA */}
-                    <Button 
-                      className="w-full bg-gradient-to-r from-[#c7a86d] to-[#d4b896] hover:from-[#b89850] hover:to-[#c7a86d] text-[#091e36] font-bold py-4 rounded-xl flex items-center justify-center gap-3 text-lg shadow-lg hover:shadow-xl transition-all duration-300"
-                    >
-                      Discover Your Shelf Corp
-                      <ArrowRight className="w-5 h-5" />
-                    </Button>
                   </div>
                 </div>
               </div>
