@@ -123,32 +123,115 @@ export default function HomeNew() {
         </section>
 
         {/* SECTION 2 - The Strategic Advantage */}
-        <section className="py-8 md:py-12 bg-[#f3f3f3]">
-          <div className="container max-w-4xl mx-auto px-4">
-            <div className="text-center">
-              <h2 className="text-4xl md:text-5xl font-bold text-[#091e36] mb-8 font-montserrat">
-                A Smarter, Faster, More Strategic Path to Funding
-              </h2>
-              <div className="space-y-6 text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto">
-                <p>
-                  Strategic entrepreneurs do not wait years hoping banks will someday take their applications seriously.
-                </p>
-                <p>
-                  They use a Credit-Ready Aged Shelf Corporation - a legally formed corporation established years ago, fully structured for modern lender requirements.
-                </p>
-                <p>
-                  The moment it transfers to you, you gain the Time-In-Business lenders require to even consider offering a meaningful unsecured credit facility.
-                </p>
-                <p className="text-xl font-semibold text-[#091e36] pt-4">
-                  Age unlocks funding opportunities. Waiting years is optional.
-                </p>
+        <section className="py-12 md:py-16 bg-gradient-to-r from-[#f3f3f3] via-[#ffffff] to-[#f3f3f3] relative overflow-hidden">
+          {/* Decorative elements */}
+          <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-[#c7a86d]/5 to-transparent rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 left-0 w-80 h-80 bg-gradient-to-tr from-[#c7a86d]/5 to-transparent rounded-full blur-3xl"></div>
+          
+          <div className="container max-w-6xl mx-auto px-4 relative z-10">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              {/* Left: Content */}
+              <div>
+                <h2 className="text-4xl md:text-5xl font-bold text-[#091e36] mb-8 font-montserrat leading-tight">
+                  A Smarter, Faster, More Strategic Path to Funding
+                </h2>
+                <div className="space-y-6">
+                  <div className="flex gap-4">
+                    <div className="flex-shrink-0">
+                      <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-[#c7a86d]/20">
+                        <Zap className="h-6 w-6 text-[#c7a86d]" />
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-lg text-gray-700 leading-relaxed">
+                        Strategic entrepreneurs do not wait years hoping banks will someday take their applications seriously.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-4">
+                    <div className="flex-shrink-0">
+                      <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-[#c7a86d]/20">
+                        <Lock className="h-6 w-6 text-[#c7a86d]" />
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-lg text-gray-700 leading-relaxed">
+                        They use a Credit-Ready Aged Shelf Corporation - a legally formed corporation established years ago, fully structured for modern lender requirements.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-4">
+                    <div className="flex-shrink-0">
+                      <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-[#c7a86d]/20">
+                        <TrendingUp className="h-6 w-6 text-[#c7a86d]" />
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-lg text-gray-700 leading-relaxed">
+                        The moment it transfers to you, you gain the Time-In-Business lenders require to even consider offering a meaningful unsecured credit facility.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-10 p-6 bg-gradient-to-r from-[#c7a86d]/10 to-[#c7a86d]/5 rounded-xl border-l-4 border-[#c7a86d]">
+                  <p className="text-xl font-bold text-[#091e36]">
+                    Age unlocks funding opportunities.
+                  </p>
+                  <p className="text-xl font-bold text-[#091e36] mt-2">
+                    Waiting years is optional.
+                  </p>
+                </div>
               </div>
-              <div className="mt-12">
-                <Button className="bg-[#c7a86d] hover:bg-[#b89850] text-[#091e36] font-bold py-3 px-8 rounded-lg text-lg">
-                  See How the Process Works
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Button>
+
+              {/* Right: Visual Stats/Benefits */}
+              <div className="space-y-6">
+                {/* Stat Card 1 */}
+                <div className="bg-white rounded-2xl p-8 shadow-lg border-t-4 border-[#c7a86d] hover:shadow-xl transition-shadow">
+                  <div className="flex items-start gap-4 mb-4">
+                    <div className="text-4xl font-bold text-[#c7a86d]">2-3</div>
+                    <div>
+                      <p className="text-sm text-gray-600 font-semibold">TYPICAL WAIT</p>
+                      <p className="text-gray-700">Years to qualify</p>
+                    </div>
+                  </div>
+                  <p className="text-gray-600 text-sm">Traditional path: waiting for business history</p>
+                </div>
+
+                {/* Stat Card 2 */}
+                <div className="bg-white rounded-2xl p-8 shadow-lg border-t-4 border-[#c7a86d] hover:shadow-xl transition-shadow">
+                  <div className="flex items-start gap-4 mb-4">
+                    <div className="text-4xl font-bold text-[#c7a86d]">INSTANT</div>
+                    <div>
+                      <p className="text-sm text-gray-600 font-semibold">WITH SHELF CORP</p>
+                      <p className="text-gray-700">Time-in-business</p>
+                    </div>
+                  </div>
+                  <p className="text-gray-600 text-sm">Credit-Ready solution: ready from day one</p>
+                </div>
+
+                {/* Stat Card 3 */}
+                <div className="bg-white rounded-2xl p-8 shadow-lg border-t-4 border-[#c7a86d] hover:shadow-xl transition-shadow">
+                  <div className="flex items-start gap-4 mb-4">
+                    <div className="text-4xl font-bold text-[#c7a86d]">80%+</div>
+                    <div>
+                      <p className="text-sm text-gray-600 font-semibold">APPROVAL RATE</p>
+                      <p className="text-gray-700">With proper structure</p>
+                    </div>
+                  </div>
+                  <p className="text-gray-600 text-sm">Lenders approve credit-ready corporations</p>
+                </div>
               </div>
+            </div>
+
+            {/* CTA Button - Full Width */}
+            <div className="mt-12 text-center">
+              <Button className="bg-[#c7a86d] hover:bg-[#b89850] text-[#091e36] font-bold py-4 px-12 rounded-lg text-lg shadow-lg hover:shadow-xl transition-all">
+                Book Your Strategy Call
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
             </div>
           </div>
         </section>
