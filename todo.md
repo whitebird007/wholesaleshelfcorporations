@@ -1142,11 +1142,11 @@
 
 ## Phase 25: Fix Section 1 Background and Alignment
 
-- [x] Add light gradient background to Section 1 (white to dark navy)
-- [x] Gradient blends smoothly from hero section
-- [x] Fix vertical alignment of right column text with left column chart
-- [x] Use items-start lg:items-center for responsive alignment
-- [x] Add flex flex-col justify-center h-full to right column
+- [x] Add visible light gray background to Section 1 (bg-gray-50)
+- [x] Fix vertical alignment of right column text to start at top of chart
+- [x] Use items-start (no lg:items-center) for proper top alignment
+- [x] Remove flex flex-col justify-center from right column
+- [x] Text now aligns with chart height at top
 - [x] Remove excess spacing above first paragraph (mt-0)
 - [x] Verify layout on desktop and mobile
 - [x] Save checkpoint with Section 1 fixes
