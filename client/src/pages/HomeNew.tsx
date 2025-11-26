@@ -659,86 +659,80 @@ export default function HomeNew() {
           <div className="absolute bottom-10 left-10 w-80 h-80 bg-gradient-to-tr from-[#c7a86d]/10 to-transparent rounded-full blur-3xl"></div>
         </section>
 
-        {/* SECTION 5 - Private Inventory - FULL PAGE WIDTH */}
-        <section className="relative py-12 md:py-16 overflow-hidden bg-gradient-to-b from-white via-amber-50/20 to-white">
-          {/* Section Heading with Background */}
+        {/* SECTION 5 - Private Inventory - MODERN MINIMALIST */}
+        <section className="relative py-12 md:py-16 overflow-hidden bg-white">
+          {/* Section Heading */}
           <div className="w-full px-4 md:px-8 lg:px-12 mb-12 md:mb-16">
-            <div className="bg-gradient-to-r from-[#c7a86d] via-[#d4b896] to-[#e8d4b8] rounded-2xl p-6 md:p-10 shadow-lg">
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#091e36] font-montserrat mb-3 text-center">
+            <div className="max-w-3xl mx-auto">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#091e36] font-montserrat mb-4 text-center">
                 Private Inventory — Kept Offline to Protect Strategic Value
               </h2>
-              <p className="text-base md:text-lg text-[#1a3a52] text-center">
-                Exclusive access to the largest private inventory of Credit-Ready Shelf Corporations in the United States
+              <p className="text-base md:text-lg text-gray-600 text-center">
+                Why we limit public access to our most valuable corporations
               </p>
             </div>
           </div>
 
-          {/* Main Content - Full Width */}
+          {/* Main Content */}
           <div className="relative z-10 w-full px-4 md:px-8 lg:px-12">
-            {/* Key Points Grid */}
-            <div className="grid md:grid-cols-2 gap-6 mb-12 max-w-5xl mx-auto">
+            {/* Inventory Benefits Grid - Minimalist */}
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 max-w-5xl mx-auto">
               {/* Card 1 */}
-              <div className="bg-gradient-to-br from-amber-50 to-amber-50/50 rounded-2xl p-8 border-l-4 border-amber-500 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center h-12 w-12 rounded-full bg-amber-500/10">
-                      <Lock className="w-6 h-6 text-amber-600" />
-                    </div>
+              <div className="bg-white rounded-xl p-8 border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-300">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-gray-100">
+                    <Lock className="w-5 h-5 text-gray-700" />
                   </div>
-                  <h3 className="text-xl font-bold text-amber-900">Never Published Online</h3>
+                  <h3 className="text-lg font-semibold text-[#091e36]">Exclusive Access</h3>
                 </div>
-                <p className="text-gray-700">We maintain strict privacy by keeping our inventory offline, protecting strategic value and preventing unauthorized exposure.</p>
+                <p className="text-gray-600 text-sm leading-relaxed">Only qualified buyers can view our complete inventory through a Strategy Call consultation.</p>
               </div>
 
               {/* Card 2 */}
-              <div className="bg-gradient-to-br from-blue-50 to-blue-50/50 rounded-2xl p-8 border-l-4 border-blue-500 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center h-12 w-12 rounded-full bg-blue-500/10">
-                      <Zap className="w-6 h-6 text-blue-600" />
-                    </div>
+              <div className="bg-white rounded-xl p-8 border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-300">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-gray-100">
+                    <Zap className="w-5 h-5 text-gray-700" />
                   </div>
-                  <h3 className="text-xl font-bold text-blue-900">Largest Private Inventory</h3>
+                  <h3 className="text-lg font-semibold text-[#091e36]">Largest Inventory</h3>
                 </div>
-                <p className="text-gray-700">We maintain the most extensive collection of Credit-Ready Shelf Corporations in the United States for maximum selection.</p>
+                <p className="text-gray-600 text-sm leading-relaxed">We maintain the most extensive collection of Credit-Ready Shelf Corporations in the United States.</p>
               </div>
 
               {/* Card 3 */}
-              <div className="bg-gradient-to-br from-green-50 to-green-50/50 rounded-2xl p-8 border-l-4 border-green-500 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center h-12 w-12 rounded-full bg-green-500/10">
-                      <CheckCircle className="w-6 h-6 text-green-600" />
-                    </div>
+              <div className="bg-white rounded-xl p-8 border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-300">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-gray-100">
+                    <CheckCircle className="w-5 h-5 text-gray-700" />
                   </div>
-                  <h3 className="text-xl font-bold text-green-900">Three Best-Fit Picks</h3>
+                  <h3 className="text-lg font-semibold text-[#091e36]">Three Best-Fit Picks</h3>
                 </div>
-                <p className="text-gray-700">After your Strategy Call, we assign three personalized corporations from our inventory, tailored to your specific funding goals.</p>
+                <p className="text-gray-600 text-sm leading-relaxed">We assign three personalized corporations tailored to your specific funding goals.</p>
               </div>
 
               {/* Card 4 */}
-              <div className="bg-gradient-to-br from-purple-50 to-purple-50/50 rounded-2xl p-8 border-l-4 border-purple-500 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center h-12 w-12 rounded-full bg-purple-500/10">
-                      <TrendingUp className="w-6 h-6 text-purple-600" />
-                    </div>
+              <div className="bg-white rounded-xl p-8 border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-300">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-gray-100">
+                    <TrendingUp className="w-5 h-5 text-gray-700" />
                   </div>
-                  <h3 className="text-xl font-bold text-purple-900">Limited Availability</h3>
+                  <h3 className="text-lg font-semibold text-[#091e36]">Limited Availability</h3>
                 </div>
-                <p className="text-gray-700">Each corporation is considered by multiple qualified buyers. Quick decisions protect your access to preferred corporations.</p>
+                <p className="text-gray-600 text-sm leading-relaxed">Each corporation is considered by multiple buyers. Quick decisions protect your access.</p>
               </div>
             </div>
 
-            {/* Key Message Box */}
-            <div className="max-w-3xl mx-auto bg-gradient-to-r from-[#091e36] to-[#1a3a52] rounded-2xl p-8 md:p-10 text-white shadow-lg mb-12">
+            {/* Key Message Box - Minimalist */}
+            <div className="max-w-3xl mx-auto bg-gray-50 rounded-xl p-8 md:p-10 border border-gray-200 mb-12">
               <div className="flex items-start gap-4">
-                <Lock className="w-8 h-8 text-[#c7a86d] flex-shrink-0 mt-1" />
+                <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-gray-200 flex-shrink-0 mt-0.5">
+                  <Lock className="w-5 h-5 text-gray-700" />
+                </div>
                 <div>
-                  <p className="text-lg md:text-xl font-semibold mb-3">
+                  <p className="text-lg md:text-xl font-semibold text-[#091e36] mb-2">
                     Why Only 3 Corporations?
                   </p>
-                  <p className="text-gray-200 leading-relaxed">
+                  <p className="text-gray-600 leading-relaxed">
                     To protect the privacy and strategic value of our inventory, we show a limited set of options at any given time. This ensures each corporation maintains its exclusivity and value for qualified buyers.
                   </p>
                 </div>
@@ -747,204 +741,192 @@ export default function HomeNew() {
 
             {/* CTA Button */}
             <div className="flex justify-center">
-              <Button className="bg-[#c7a86d] hover:bg-[#d4b896] text-[#091e36] font-bold py-4 md:py-5 px-10 md:px-16 rounded-lg text-lg md:text-xl shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">
+              <button className="bg-[#c7a86d] hover:bg-[#d4b896] text-[#091e36] font-semibold py-3 md:py-4 px-8 md:px-12 rounded-lg text-base md:text-lg shadow-md hover:shadow-lg transition-all duration-300 flex items-center gap-2">
                 View Your Best-Fit Corporations
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
+                <ArrowRight className="w-5 h-5" />
+              </button>
             </div>
           </div>
-
-          {/* Decorative Elements */}
-          <div className="absolute top-20 right-10 w-96 h-96 bg-gradient-to-br from-amber-100/20 to-transparent rounded-full blur-3xl"></div>
-          <div className="absolute bottom-10 left-10 w-80 h-80 bg-gradient-to-tr from-[#c7a86d]/10 to-transparent rounded-full blur-3xl"></div>
         </section>
 
-        {/* SECTION 6 - Funding Program Overview - FULL PAGE WIDTH */}
-        <section className="relative py-12 md:py-16 overflow-hidden bg-gradient-to-b from-white via-blue-50/20 to-white">
-          {/* Section Heading with Background */}
+        {/* SECTION 6 - Funding Program Overview - MODERN MINIMALIST */}
+        <section className="relative py-12 md:py-16 overflow-hidden bg-white">
+          {/* Section Heading */}
           <div className="w-full px-4 md:px-8 lg:px-12 mb-12 md:mb-16">
-            <div className="bg-gradient-to-r from-[#c7a86d] via-[#d4b896] to-[#e8d4b8] rounded-2xl p-6 md:p-10 shadow-lg">
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#091e36] font-montserrat mb-3 text-center">
-                The Funding Program — 80 Paydex and Multi-Round Unsecured Funding
+            <div className="max-w-3xl mx-auto">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#091e36] font-montserrat mb-4 text-center">
+                The Funding Program
               </h2>
-              <p className="text-base md:text-lg text-[#1a3a52] text-center">
-                A structured program to build corporate credit and pursue unsecured business funding in multiple rounds
+              <p className="text-base md:text-lg text-gray-600 text-center">
+                80 Paydex and Multi-Round Unsecured Funding
               </p>
             </div>
           </div>
 
-          {/* Main Content - Full Width */}
+          {/* Main Content */}
           <div className="relative z-10 w-full px-4 md:px-8 lg:px-12">
-            {/* Program Options Grid */}
+            {/* Program Options Grid - Minimalist */}
             <div className="grid md:grid-cols-3 gap-6 mb-12 max-w-5xl mx-auto">
               {/* Option 1 */}
-              <div className="bg-gradient-to-br from-blue-50 to-blue-50/50 rounded-2xl p-8 border-l-4 border-blue-500 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center h-12 w-12 rounded-full bg-blue-500/10">
-                      <TrendingUp className="w-6 h-6 text-blue-600" />
-                    </div>
+              <div className="bg-white rounded-xl p-8 border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-300">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-gray-100">
+                    <TrendingUp className="w-5 h-5 text-gray-700" />
                   </div>
-                  <h3 className="text-xl font-bold text-blue-900">80 Paydex First</h3>
+                  <h3 className="text-lg font-semibold text-[#091e36]">80 Paydex First</h3>
                 </div>
-                <p className="text-gray-700">Build an 80 Paydex Score with Dun & Bradstreet, then pursue unsecured business funding.</p>
+                <p className="text-gray-600 text-sm leading-relaxed">Build an 80 Paydex Score with Dun & Bradstreet, then pursue unsecured business funding.</p>
               </div>
 
               {/* Option 2 */}
-              <div className="bg-gradient-to-br from-green-50 to-green-50/50 rounded-2xl p-8 border-l-4 border-green-500 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center h-12 w-12 rounded-full bg-green-500/10">
-                      <Zap className="w-6 h-6 text-green-600" />
-                    </div>
+              <div className="bg-white rounded-xl p-8 border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-300">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-gray-100">
+                    <Zap className="w-5 h-5 text-gray-700" />
                   </div>
-                  <h3 className="text-xl font-bold text-green-900">Parallel Strategy</h3>
+                  <h3 className="text-lg font-semibold text-[#091e36]">Parallel Strategy</h3>
                 </div>
-                <p className="text-gray-700">Build an 80 Paydex Score and pursue funding simultaneously for maximum efficiency.</p>
+                <p className="text-gray-600 text-sm leading-relaxed">Build an 80 Paydex Score and pursue funding simultaneously for maximum efficiency.</p>
               </div>
 
               {/* Option 3 */}
-              <div className="bg-gradient-to-br from-purple-50 to-purple-50/50 rounded-2xl p-8 border-l-4 border-purple-500 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center h-12 w-12 rounded-full bg-purple-500/10">
-                      <CheckCircle className="w-6 h-6 text-purple-600" />
-                    </div>
+              <div className="bg-white rounded-xl p-8 border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-300">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-gray-100">
+                    <CheckCircle className="w-5 h-5 text-gray-700" />
                   </div>
-                  <h3 className="text-xl font-bold text-purple-900">Funding Only</h3>
+                  <h3 className="text-lg font-semibold text-[#091e36]">Funding Only</h3>
                 </div>
-                <p className="text-gray-700">Skip the Paydex component and focus strictly on unsecured business funding rounds.</p>
+                <p className="text-gray-600 text-sm leading-relaxed">Skip the Paydex component and focus strictly on unsecured business funding rounds.</p>
               </div>
             </div>
 
-            {/* Pricing Box */}
-            <div className="max-w-3xl mx-auto bg-gradient-to-r from-[#091e36] to-[#1a3a52] rounded-2xl p-8 md:p-10 text-white shadow-lg mb-12">
+            {/* Pricing Box - Minimalist */}
+            <div className="max-w-3xl mx-auto bg-gray-50 rounded-xl p-8 md:p-10 border border-gray-200 mb-12">
               <div className="grid md:grid-cols-2 gap-8">
                 <div>
-                  <p className="text-sm uppercase tracking-wide text-[#c7a86d] font-semibold mb-2">Standard Program Fee</p>
-                  <p className="text-4xl font-bold mb-4">$3,499</p>
-                  <p className="text-gray-300 text-sm">Up-front program fee</p>
+                  <p className="text-xs uppercase tracking-widest text-gray-500 font-semibold mb-2">Standard Program Fee</p>
+                  <p className="text-4xl font-bold text-[#091e36] mb-2">$3,499</p>
+                  <p className="text-gray-600 text-sm">Up-front program fee</p>
                 </div>
                 <div>
-                  <p className="text-sm uppercase tracking-wide text-[#c7a86d] font-semibold mb-2">Success Fee</p>
-                  <p className="text-4xl font-bold mb-4">10%</p>
-                  <p className="text-gray-300 text-sm">Of total funding obtained</p>
+                  <p className="text-xs uppercase tracking-widest text-gray-500 font-semibold mb-2">Success Fee</p>
+                  <p className="text-4xl font-bold text-[#091e36] mb-2">10%</p>
+                  <p className="text-gray-600 text-sm">Of total funding obtained</p>
                 </div>
               </div>
-              <div className="border-t border-gray-600 mt-8 pt-8">
-                <p className="text-sm text-gray-300 italic">
-                  <span className="text-[#c7a86d] font-semibold">Limited-Time Offer:</span> If you purchase a Credit-Ready Shelf Corporation from us, we may reduce or waive the $3,499 up-front fee under specific promotions.
+              <div className="border-t border-gray-300 mt-8 pt-8">
+                <p className="text-sm text-gray-600">
+                  <span className="font-semibold text-[#091e36]">Limited-Time Offer:</span> If you purchase a Credit-Ready Shelf Corporation from us, we may reduce or waive the $3,499 up-front fee under specific promotions.
                 </p>
               </div>
             </div>
 
             {/* Disclaimer */}
-            <div className="max-w-3xl mx-auto bg-blue-50 border-l-4 border-blue-500 rounded-lg p-6 mb-12">
-              <p className="text-gray-700 text-sm italic">
+            <div className="max-w-3xl mx-auto bg-gray-50 border-l-4 border-gray-300 rounded-lg p-6 mb-12">
+              <p className="text-gray-600 text-sm">
                 The Funding Program is designed to maximize your funding potential, but no specific funding amount or approval can be guaranteed. All decisions are made by independent lenders.
               </p>
             </div>
 
             {/* CTA Button */}
             <div className="flex justify-center">
-              <Button className="bg-[#c7a86d] hover:bg-[#d4b896] text-[#091e36] font-bold py-4 md:py-5 px-10 md:px-16 rounded-lg text-lg md:text-xl shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">
+              <button className="bg-[#c7a86d] hover:bg-[#d4b896] text-[#091e36] font-semibold py-3 md:py-4 px-8 md:px-12 rounded-lg text-base md:text-lg shadow-md hover:shadow-lg transition-all duration-300 flex items-center gap-2">
                 Learn More About the Funding Program
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
+                <ArrowRight className="w-5 h-5" />
+              </button>
             </div>
           </div>
-
-          {/* Decorative Elements */}
-          <div className="absolute top-20 right-10 w-96 h-96 bg-gradient-to-br from-blue-100/20 to-transparent rounded-full blur-3xl"></div>
-          <div className="absolute bottom-10 left-10 w-80 h-80 bg-gradient-to-tr from-[#c7a86d]/10 to-transparent rounded-full blur-3xl"></div>
         </section>
 
-        {/* SECTION 7 - Proposal Expiration Logic - FULL PAGE WIDTH */}
-        <section className="relative py-12 md:py-16 overflow-hidden bg-gradient-to-b from-white via-red-50/20 to-white">
-          {/* Section Heading with Background */}
+        {/* SECTION 7 - Proposal Expiration Logic - MODERN MINIMALIST */}
+        <section className="relative py-12 md:py-16 overflow-hidden bg-white">
+          {/* Section Heading */}
           <div className="w-full px-4 md:px-8 lg:px-12 mb-12 md:mb-16">
-            <div className="bg-gradient-to-r from-[#c7a86d] via-[#d4b896] to-[#e8d4b8] rounded-2xl p-6 md:p-10 shadow-lg">
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#091e36] font-montserrat mb-3 text-center">
+            <div className="max-w-3xl mx-auto">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#091e36] font-montserrat mb-4 text-center">
                 Why Your Proposal May Include Limited-Time Terms
               </h2>
-              <p className="text-base md:text-lg text-[#1a3a52] text-center">
+              <p className="text-base md:text-lg text-gray-600 text-center">
                 Understanding the urgency behind special offers and favorable terms
               </p>
             </div>
           </div>
 
-          {/* Main Content - Full Width */}
+          {/* Main Content */}
           <div className="relative z-10 w-full px-4 md:px-8 lg:px-12">
-            {/* Offer Components Grid */}
+            {/* Offer Components Grid - Minimalist */}
             <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-4 mb-12 max-w-6xl mx-auto">
               {/* Component 1 */}
-              <div className="bg-gradient-to-br from-amber-50 to-amber-50/50 rounded-2xl p-6 border-l-4 border-amber-500 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 text-center">
+              <div className="bg-white rounded-xl p-6 border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-300 text-center">
                 <div className="flex justify-center mb-4">
-                  <div className="flex items-center justify-center h-12 w-12 rounded-full bg-amber-500/10">
-                    <DollarSign className="w-6 h-6 text-amber-600" />
+                  <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-gray-100">
+                    <DollarSign className="w-5 h-5 text-gray-700" />
                   </div>
                 </div>
-                <h3 className="font-bold text-amber-900 mb-2">Special Pricing</h3>
-                <p className="text-gray-700 text-sm">Exclusive rates available for limited time</p>
+                <h3 className="font-semibold text-[#091e36] mb-2">Special Pricing</h3>
+                <p className="text-gray-600 text-sm">Exclusive rates available for limited time</p>
               </div>
 
               {/* Component 2 */}
-              <div className="bg-gradient-to-br from-blue-50 to-blue-50/50 rounded-2xl p-6 border-l-4 border-blue-500 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 text-center">
+              <div className="bg-white rounded-xl p-6 border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-300 text-center">
                 <div className="flex justify-center mb-4">
-                  <div className="flex items-center justify-center h-12 w-12 rounded-full bg-blue-500/10">
-                    <Gift className="w-6 h-6 text-blue-600" />
+                  <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-gray-100">
+                    <Gift className="w-5 h-5 text-gray-700" />
                   </div>
                 </div>
-                <h3 className="font-bold text-blue-900 mb-2">Discounted Packages</h3>
-                <p className="text-gray-700 text-sm">Bundle deals and package savings</p>
+                <h3 className="font-semibold text-[#091e36] mb-2">Discounted Packages</h3>
+                <p className="text-gray-600 text-sm">Bundle deals and package savings</p>
               </div>
 
               {/* Component 3 */}
-              <div className="bg-gradient-to-br from-green-50 to-green-50/50 rounded-2xl p-6 border-l-4 border-green-500 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 text-center">
+              <div className="bg-white rounded-xl p-6 border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-300 text-center">
                 <div className="flex justify-center mb-4">
-                  <div className="flex items-center justify-center h-12 w-12 rounded-full bg-green-500/10">
-                    <Star className="w-6 h-6 text-green-600" />
+                  <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-gray-100">
+                    <Star className="w-5 h-5 text-gray-700" />
                   </div>
                 </div>
-                <h3 className="font-bold text-green-900 mb-2">Favorable Add-ons</h3>
-                <p className="text-gray-700 text-sm">Premium features included at no extra cost</p>
+                <h3 className="font-semibold text-[#091e36] mb-2">Favorable Add-ons</h3>
+                <p className="text-gray-600 text-sm">Premium features included at no extra cost</p>
               </div>
 
               {/* Component 4 */}
-              <div className="bg-gradient-to-br from-purple-50 to-purple-50/50 rounded-2xl p-6 border-l-4 border-purple-500 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 text-center">
+              <div className="bg-white rounded-xl p-6 border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-300 text-center">
                 <div className="flex justify-center mb-4">
-                  <div className="flex items-center justify-center h-12 w-12 rounded-full bg-purple-500/10">
-                    <Zap className="w-6 h-6 text-purple-600" />
+                  <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-gray-100">
+                    <Zap className="w-5 h-5 text-gray-700" />
                   </div>
                 </div>
-                <h3 className="font-bold text-purple-900 mb-2">Priority Processing</h3>
-                <p className="text-gray-700 text-sm">Expedited handling and faster turnaround</p>
+                <h3 className="font-semibold text-[#091e36] mb-2">Priority Processing</h3>
+                <p className="text-gray-600 text-sm">Expedited handling and faster turnaround</p>
               </div>
 
               {/* Component 5 */}
-              <div className="bg-gradient-to-br from-red-50 to-red-50/50 rounded-2xl p-6 border-l-4 border-red-500 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 text-center">
+              <div className="bg-white rounded-xl p-6 border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-300 text-center">
                 <div className="flex justify-center mb-4">
-                  <div className="flex items-center justify-center h-12 w-12 rounded-full bg-red-500/10">
-                    <TrendingUp className="w-6 h-6 text-red-600" />
+                  <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-gray-100">
+                    <TrendingUp className="w-5 h-5 text-gray-700" />
                   </div>
                 </div>
-                <h3 className="font-bold text-red-900 mb-2">Fee Adjustments</h3>
-                <p className="text-gray-700 text-sm">Reduced or waived Funding Program fees</p>
+                <h3 className="font-semibold text-[#091e36] mb-2">Fee Adjustments</h3>
+                <p className="text-gray-600 text-sm">Reduced or waived Funding Program fees</p>
               </div>
             </div>
 
-            {/* Key Message Box */}
-            <div className="max-w-3xl mx-auto bg-gradient-to-r from-[#091e36] to-[#1a3a52] rounded-2xl p-8 md:p-10 text-white shadow-lg mb-12">
+            {/* Key Message Box - Minimalist */}
+            <div className="max-w-3xl mx-auto bg-gray-50 rounded-xl p-8 md:p-10 border border-gray-200 mb-12">
               <div className="flex items-start gap-4">
-                <Clock className="w-8 h-8 text-[#c7a86d] flex-shrink-0 mt-1" />
+                <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-gray-200 flex-shrink-0 mt-0.5">
+                  <Clock className="w-5 h-5 text-gray-700" />
+                </div>
                 <div>
-                  <p className="text-lg md:text-xl font-semibold mb-3">
+                  <p className="text-lg md:text-xl font-semibold text-[#091e36] mb-2">
                     Limited-Time Terms
                   </p>
-                  <p className="text-gray-200 leading-relaxed mb-4">
-                    These offers depend on inventory levels, demand, and the specific promotions available at the time. If your proposal expires, these terms may no longer be available — and in many cases, they never return.
+                  <p className="text-gray-600 leading-relaxed mb-3">
+                    These offers depend on inventory levels, demand, and the specific promotions available at the time. If your proposal expires, these terms may no longer be available and in many cases, they never return.
                   </p>
-                  <p className="text-[#c7a86d] font-semibold text-lg">
+                  <p className="text-[#091e36] font-semibold">
                     Taking timely action protects both your pricing and your access to preferred terms.
                   </p>
                 </div>
@@ -953,104 +935,102 @@ export default function HomeNew() {
 
             {/* CTA Button */}
             <div className="flex justify-center">
-              <Button className="bg-[#c7a86d] hover:bg-[#d4b896] text-[#091e36] font-bold py-4 md:py-5 px-10 md:px-16 rounded-lg text-lg md:text-xl shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">
+              <button className="bg-[#c7a86d] hover:bg-[#d4b896] text-[#091e36] font-semibold py-3 md:py-4 px-8 md:px-12 rounded-lg text-base md:text-lg shadow-md hover:shadow-lg transition-all duration-300 flex items-center gap-2">
                 Secure Your Proposal Today
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
+                <ArrowRight className="w-5 h-5" />
+              </button>
             </div>
           </div>
-
-          {/* Decorative Elements */}
-          <div className="absolute top-20 right-10 w-96 h-96 bg-gradient-to-br from-red-100/20 to-transparent rounded-full blur-3xl"></div>
-          <div className="absolute bottom-10 left-10 w-80 h-80 bg-gradient-to-tr from-[#c7a86d]/10 to-transparent rounded-full blur-3xl"></div>
         </section>
 
-        {/* SECTION 8 - 100% Clean-Record Guarantee - FULL PAGE WIDTH */}
-        <section className="relative py-12 md:py-16 overflow-hidden bg-gradient-to-b from-white via-green-50/20 to-white">
-          {/* Section Heading with Background */}
+        {/* SECTION 8 - 100% Clean-Record Guarantee - MODERN MINIMALIST */}
+        <section className="relative py-12 md:py-16 overflow-hidden bg-white">
+          {/* Section Heading */}
           <div className="w-full px-4 md:px-8 lg:px-12 mb-12 md:mb-16">
-            <div className="bg-gradient-to-r from-[#c7a86d] via-[#d4b896] to-[#e8d4b8] rounded-2xl p-6 md:p-10 shadow-lg">
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#091e36] font-montserrat mb-3 text-center">
+            <div className="max-w-3xl mx-auto">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#091e36] font-montserrat mb-4 text-center">
                 Your Corporation Comes With a 100% Clean-Record Guarantee
               </h2>
-              <p className="text-base md:text-lg text-[#1a3a52] text-center">
+              <p className="text-base md:text-lg text-gray-600 text-center">
                 Complete peace of mind with our comprehensive protection guarantee
               </p>
             </div>
           </div>
 
-          {/* Main Content - Full Width */}
+          {/* Main Content */}
           <div className="relative z-10 w-full px-4 md:px-8 lg:px-12">
-            {/* Guarantee Features Grid */}
+            {/* Guarantee Features Grid - Minimalist */}
             <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-4 mb-12 max-w-6xl mx-auto">
               {/* Feature 1 */}
-              <div className="bg-gradient-to-br from-green-50 to-green-50/50 rounded-2xl p-6 border-l-4 border-green-500 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 text-center">
+              <div className="bg-white rounded-xl p-6 border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-300 text-center">
                 <div className="flex justify-center mb-4">
-                  <div className="flex items-center justify-center h-12 w-12 rounded-full bg-green-500/10">
-                    <CheckCircle className="w-6 h-6 text-green-600" />
+                  <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-gray-100">
+                    <CheckCircle className="w-5 h-5 text-gray-700" />
                   </div>
                 </div>
-                <h3 className="font-bold text-green-900 mb-2">Debt-Free</h3>
-                <p className="text-gray-700 text-sm">100% free of all outstanding debt obligations</p>
+                <h3 className="font-semibold text-[#091e36] mb-2">Debt-Free</h3>
+                <p className="text-gray-600 text-sm">100% free of all outstanding debt obligations</p>
               </div>
 
               {/* Feature 2 */}
-              <div className="bg-gradient-to-br from-blue-50 to-blue-50/50 rounded-2xl p-6 border-l-4 border-blue-500 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 text-center">
+              <div className="bg-white rounded-xl p-6 border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-300 text-center">
                 <div className="flex justify-center mb-4">
-                  <div className="flex items-center justify-center h-12 w-12 rounded-full bg-blue-500/10">
-                    <Shield className="w-6 h-6 text-blue-600" />
+                  <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-gray-100">
+                    <Shield className="w-5 h-5 text-gray-700" />
                   </div>
                 </div>
-                <h3 className="font-bold text-blue-900 mb-2">Judgment-Free</h3>
-                <p className="text-gray-700 text-sm">No legal judgments or court orders on record</p>
+                <h3 className="font-semibold text-[#091e36] mb-2">Judgment-Free</h3>
+                <p className="text-gray-600 text-sm">No legal judgments or court orders on record</p>
               </div>
 
               {/* Feature 3 */}
-              <div className="bg-gradient-to-br from-amber-50 to-amber-50/50 rounded-2xl p-6 border-l-4 border-amber-500 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 text-center">
+              <div className="bg-white rounded-xl p-6 border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-300 text-center">
                 <div className="flex justify-center mb-4">
-                  <div className="flex items-center justify-center h-12 w-12 rounded-full bg-amber-500/10">
-                    <Lock className="w-6 h-6 text-amber-600" />
+                  <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-gray-100">
+                    <Lock className="w-5 h-5 text-gray-700" />
                   </div>
                 </div>
-                <h3 className="font-bold text-amber-900 mb-2">Lien-Free</h3>
-                <p className="text-gray-700 text-sm">No liens or encumbrances against the corporation</p>
+                <h3 className="font-semibold text-[#091e36] mb-2">Lien-Free</h3>
+                <p className="text-gray-600 text-sm">No liens or encumbrances against the corporation</p>
               </div>
 
               {/* Feature 4 */}
-              <div className="bg-gradient-to-br from-purple-50 to-purple-50/50 rounded-2xl p-6 border-l-4 border-purple-500 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 text-center">
+              <div className="bg-white rounded-xl p-6 border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-300 text-center">
                 <div className="flex justify-center mb-4">
-                  <div className="flex items-center justify-center h-12 w-12 rounded-full bg-purple-500/10">
-                    <FileCheck className="w-6 h-6 text-purple-600" />
+                  <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-gray-100">
+                    <FileCheck className="w-5 h-5 text-gray-700" />
                   </div>
                 </div>
-                <h3 className="font-bold text-purple-900 mb-2">Tax-Clear</h3>
-                <p className="text-gray-700 text-sm">No tax liens, back taxes, or IRS issues</p>
+                <h3 className="font-semibold text-[#091e36] mb-2">Tax-Clear</h3>
+                <p className="text-gray-600 text-sm">No tax liens, back taxes, or IRS issues</p>
               </div>
 
               {/* Feature 5 */}
-              <div className="bg-gradient-to-br from-red-50 to-red-50/50 rounded-2xl p-6 border-l-4 border-red-500 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300 text-center">
+              <div className="bg-white rounded-xl p-6 border border-gray-200 hover:border-gray-300 hover:shadow-md transition-all duration-300 text-center">
                 <div className="flex justify-center mb-4">
-                  <div className="flex items-center justify-center h-12 w-12 rounded-full bg-red-500/10">
-                    <AlertCircle className="w-6 h-6 text-red-600" />
+                  <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-gray-100">
+                    <AlertCircle className="w-5 h-5 text-gray-700" />
                   </div>
                 </div>
-                <h3 className="font-bold text-red-900 mb-2">Obligation-Free</h3>
-                <p className="text-gray-700 text-sm">No hidden obligations or undisclosed liabilities</p>
+                <h3 className="font-semibold text-[#091e36] mb-2">Obligation-Free</h3>
+                <p className="text-gray-600 text-sm">No hidden obligations or undisclosed liabilities</p>
               </div>
             </div>
 
-            {/* Guarantee Promise Box */}
-            <div className="max-w-3xl mx-auto bg-gradient-to-r from-[#091e36] to-[#1a3a52] rounded-2xl p-8 md:p-10 text-white shadow-lg mb-12">
+            {/* Guarantee Promise Box - Minimalist */}
+            <div className="max-w-3xl mx-auto bg-gray-50 rounded-xl p-8 md:p-10 border border-gray-200 mb-12">
               <div className="flex items-start gap-4">
-                <Shield className="w-8 h-8 text-[#c7a86d] flex-shrink-0 mt-1" />
+                <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-gray-200 flex-shrink-0 mt-0.5">
+                  <Shield className="w-5 h-5 text-gray-700" />
+                </div>
                 <div>
-                  <p className="text-lg md:text-xl font-semibold mb-3">
+                  <p className="text-lg md:text-xl font-semibold text-[#091e36] mb-2">
                     Our Replacement Guarantee
                   </p>
-                  <p className="text-gray-200 leading-relaxed mb-4">
+                  <p className="text-gray-600 leading-relaxed mb-3">
                     If anything undisclosed is ever found after purchase, we immediately replace your corporation with one of equal or greater value at no additional cost.
                   </p>
-                  <p className="text-gray-300 text-sm italic">
+                  <p className="text-gray-600 text-sm">
                     This ensures your foundation is clean, safe, and ready for funding from day one.
                   </p>
                 </div>
@@ -1059,24 +1039,20 @@ export default function HomeNew() {
 
             {/* CTA Button */}
             <div className="flex justify-center">
-              <Button className="bg-[#c7a86d] hover:bg-[#d4b896] text-[#091e36] font-bold py-4 md:py-5 px-10 md:px-16 rounded-lg text-lg md:text-xl shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">
+              <button className="bg-[#c7a86d] hover:bg-[#d4b896] text-[#091e36] font-semibold py-3 md:py-4 px-8 md:px-12 rounded-lg text-base md:text-lg shadow-md hover:shadow-lg transition-all duration-300 flex items-center gap-2">
                 Get Your Clean-Record Corporation
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
+                <ArrowRight className="w-5 h-5" />
+              </button>
             </div>
           </div>
-
-          {/* Decorative Elements */}
-          <div className="absolute top-20 right-10 w-96 h-96 bg-gradient-to-br from-green-100/20 to-transparent rounded-full blur-3xl"></div>
-          <div className="absolute bottom-10 left-10 w-80 h-80 bg-gradient-to-tr from-[#c7a86d]/10 to-transparent rounded-full blur-3xl"></div>
         </section>
 
-        {/* SECTION 9 - Primary CTA - FULL PAGE WIDTH */}
-        <section className="relative py-12 md:py-20 overflow-hidden bg-gradient-to-b from-[#091e36] via-[#1a3a52] to-[#0d1f2d]">
-          {/* Decorative Background Elements */}
+        {/* SECTION 9 - Primary CTA - MODERN DARK AESTHETIC */}
+        <section className="relative py-12 md:py-20 overflow-hidden bg-[#0f1419]">
+          {/* Decorative Background Elements - Subtle */}
           <div className="absolute inset-0 overflow-hidden">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-[#c7a86d]/10 to-transparent rounded-full blur-3xl"></div>
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-blue-500/5 to-transparent rounded-full blur-3xl"></div>
+            <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-[#c7a86d]/5 to-transparent rounded-full blur-3xl"></div>
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-gray-600/5 to-transparent rounded-full blur-3xl"></div>
           </div>
 
           {/* Main Content */}
@@ -1085,70 +1061,70 @@ export default function HomeNew() {
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 md:mb-8 font-montserrat leading-tight">
                 Your Next Step: Book Your Strategy Call
               </h2>
-              <p className="text-lg md:text-xl text-gray-300 mb-10 md:mb-12 leading-relaxed">
+              <p className="text-lg md:text-xl text-gray-400 mb-10 md:mb-12 leading-relaxed">
                 Let our funding strategists review your goals and create a personalized roadmap to corporate credit and unsecured funding.
               </p>
 
-              {/* What Happens During Call */}
+              {/* What Happens During Call - Minimalist */}
               <div className="grid md:grid-cols-2 gap-6 mb-12 max-w-3xl mx-auto">
-                <div className="bg-gradient-to-br from-white/5 to-white/0 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-[#c7a86d]/30 transition-all duration-300">
+                <div className="bg-white/5 rounded-xl p-6 border border-white/10 hover:border-white/20 transition-all duration-300">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="flex items-center justify-center h-10 w-10 rounded-full bg-[#c7a86d]/20">
-                      <CheckCircle className="w-5 h-5 text-[#c7a86d]" />
+                    <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-gray-700">
+                      <CheckCircle className="w-5 h-5 text-gray-300" />
                     </div>
-                    <h3 className="text-lg font-bold text-white">Review Your Goals</h3>
+                    <h3 className="text-lg font-semibold text-white">Review Your Goals</h3>
                   </div>
-                  <p className="text-gray-300 text-sm">We discuss your funding objectives and timeline in detail</p>
+                  <p className="text-gray-400 text-sm">We discuss your funding objectives and timeline in detail</p>
                 </div>
 
-                <div className="bg-gradient-to-br from-white/5 to-white/0 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-[#c7a86d]/30 transition-all duration-300">
+                <div className="bg-white/5 rounded-xl p-6 border border-white/10 hover:border-white/20 transition-all duration-300">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="flex items-center justify-center h-10 w-10 rounded-full bg-[#c7a86d]/20">
-                      <CheckCircle className="w-5 h-5 text-[#c7a86d]" />
+                    <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-gray-700">
+                      <CheckCircle className="w-5 h-5 text-gray-300" />
                     </div>
-                    <h3 className="text-lg font-bold text-white">Confirm Best-Fit Corp</h3>
+                    <h3 className="text-lg font-semibold text-white">Confirm Best-Fit Corp</h3>
                   </div>
-                  <p className="text-gray-300 text-sm">We identify the three corporations that match your needs best</p>
+                  <p className="text-gray-400 text-sm">We identify the three corporations that match your needs best</p>
                 </div>
 
-                <div className="bg-gradient-to-br from-white/5 to-white/0 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-[#c7a86d]/30 transition-all duration-300">
+                <div className="bg-white/5 rounded-xl p-6 border border-white/10 hover:border-white/20 transition-all duration-300">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="flex items-center justify-center h-10 w-10 rounded-full bg-[#c7a86d]/20">
-                      <CheckCircle className="w-5 h-5 text-[#c7a86d]" />
+                    <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-gray-700">
+                      <CheckCircle className="w-5 h-5 text-gray-300" />
                     </div>
-                    <h3 className="text-lg font-bold text-white">Explain Your Strategy</h3>
+                    <h3 className="text-lg font-semibold text-white">Explain Your Strategy</h3>
                   </div>
-                  <p className="text-gray-300 text-sm">We outline your personalized funding strategy and next steps</p>
+                  <p className="text-gray-400 text-sm">We outline your personalized funding strategy and next steps</p>
                 </div>
 
-                <div className="bg-gradient-to-br from-white/5 to-white/0 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-[#c7a86d]/30 transition-all duration-300">
+                <div className="bg-white/5 rounded-xl p-6 border border-white/10 hover:border-white/20 transition-all duration-300">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="flex items-center justify-center h-10 w-10 rounded-full bg-[#c7a86d]/20">
-                      <CheckCircle className="w-5 h-5 text-[#c7a86d]" />
+                    <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-gray-700">
+                      <CheckCircle className="w-5 h-5 text-gray-300" />
                     </div>
-                    <h3 className="text-lg font-bold text-white">Prepare Your Proposal</h3>
+                    <h3 className="text-lg font-semibold text-white">Prepare Your Proposal</h3>
                   </div>
-                  <p className="text-gray-300 text-sm">We create your proposal with pricing and a secure purchase link</p>
+                  <p className="text-gray-400 text-sm">We create your proposal with pricing and a secure purchase link</p>
                 </div>
               </div>
 
-              {/* What You Receive */}
-              <div className="bg-gradient-to-r from-[#c7a86d]/10 to-[#d4b896]/10 backdrop-blur-sm rounded-2xl p-8 md:p-10 border border-[#c7a86d]/20 mb-12">
-                <p className="text-gray-200 text-lg mb-4">
+              {/* What You Receive - Minimalist */}
+              <div className="bg-white/5 rounded-xl p-8 md:p-10 border border-white/10 mb-12">
+                <p className="text-gray-300 text-lg">
                   <span className="text-[#c7a86d] font-semibold">After you book:</span> You receive your three best-fit corporations via email within 24 hours, along with detailed information about each option.
                 </p>
               </div>
 
               {/* Primary CTA Button */}
               <div className="mb-8">
-                <Button className="bg-gradient-to-r from-[#c7a86d] to-[#d4b896] hover:from-[#d4b896] hover:to-[#e8d4b8] text-[#091e36] font-bold py-5 md:py-6 px-12 md:px-20 rounded-lg text-lg md:text-xl shadow-2xl hover:shadow-3xl hover:scale-105 transition-all duration-300">
+                <button className="bg-[#c7a86d] hover:bg-[#d4b896] text-[#091e36] font-bold py-4 md:py-5 px-10 md:px-16 rounded-lg text-lg md:text-xl shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-3 mx-auto">
                   Book Your Strategy Call Now
-                  <ArrowRight className="w-6 h-6 ml-3" />
-                </Button>
+                  <ArrowRight className="w-6 h-6" />
+                </button>
               </div>
 
               {/* Availability Note */}
-              <p className="text-gray-400 text-sm md:text-base">
+              <p className="text-gray-400 text-sm md:text-base text-center">
                 <span className="text-[#c7a86d] font-semibold">Limited Availability:</span> Appointments are limited and fill quickly. If the calendar is full, please check again in 24-48 hours.
               </p>
             </div>
