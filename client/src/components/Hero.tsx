@@ -21,12 +21,12 @@ export default function Hero() {
             </h1>
 
             {/* Subheadline */}
-            <p className="text-lg md:text-xl font-semibold text-white/90">
+            <p className="text-lg md:text-xl font-semibold text-white/90 bg-black/20 backdrop-blur-sm rounded-lg px-4 py-3">
               Credit-Ready Aged Shelf Corporations give you instant Time-In-Business and the essential structure lenders require to even review your application.
             </p>
 
             {/* Microcopy Under Button */}
-            <p className="text-sm md:text-base text-white/80">
+            <p className="text-sm md:text-base text-white/80 bg-black/20 backdrop-blur-sm rounded-lg px-4 py-2">
               No cost. No pressure. We simply show you your 3 best-fit Shelf Corporations.
             </p>
 

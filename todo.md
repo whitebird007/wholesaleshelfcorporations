@@ -1114,3 +1114,14 @@
 - [x] Verify button is centered below video
 - [x] Test button sizing on desktop and mobile
 - [x] Save checkpoint with adjusted button
+
+
+## Phase 23: Add Text Backgrounds to Hero Section
+
+- [x] Add semi-transparent dark background to subheadline "Credit-Ready Aged Shelf Corporations..."
+- [x] Add backdrop blur effect for glass morphism appearance
+- [x] Add rounded corners and padding to subheadline
+- [x] Add same styling to microcopy "No cost. No pressure..."
+- [x] Verify backgrounds look good against gradient
+- [x] Test on desktop and mobile
+- [x] Save checkpoint with text backgrounds
