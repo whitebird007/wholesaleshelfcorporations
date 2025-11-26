@@ -129,9 +129,9 @@ export default function HomeNew() {
           <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-[#c7a86d]/5 to-transparent rounded-full blur-3xl"></div>
           
           <div className="w-full px-4 md:px-8 lg:px-12 relative z-10">
-            <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div className="grid lg:grid-cols-2 gap-16">
               {/* Left: Content */}
-              <div>
+              <div className="flex flex-col justify-start">
                   <h2 className="text-5xl md:text-6xl font-bold text-white mb-10 font-montserrat leading-tight">
                     A Smarter, Faster, More Strategic Path to Funding
                   </h2>
@@ -187,9 +187,9 @@ export default function HomeNew() {
               </div>
 
               {/* Right: Visual Stats/Benefits */}
-              <div className="space-y-8">
+              <div className="space-y-8 flex flex-col">
                   {/* Stat Card 1 */}
-                  <div className="bg-gradient-to-br from-white to-gray-50 rounded-3xl p-10 shadow-lg border-t-4 border-red-400 hover:shadow-xl transition-shadow">
+                  <div className="bg-gradient-to-br from-white to-gray-50 rounded-3xl p-10 shadow-lg border-t-4 border-red-400 hover:shadow-xl transition-shadow mt-0">
                     <div className="flex items-start gap-6 mb-6">
                       <div className="flex flex-col items-center">
                         <div className="text-5xl font-bold text-red-500 mb-2">2-3</div>
@@ -204,9 +204,8 @@ export default function HomeNew() {
                     </div>
                     <p className="text-gray-600 text-base mb-3">Traditional path: waiting for business history</p>
                     <div className="space-y-2 text-sm text-gray-700">
-                      <p>• Most lenders require 2-3 years of established business history before considering any application</p>
-                      <p>• During this waiting period, you cannot access meaningful unsecured credit facilities</p>
-                      <p>• Your business growth is limited by artificial time barriers, not your actual creditworthiness</p>
+                      <p>• Most lenders require 2-3 years of established business history</p>
+                      <p>• Your growth is limited by artificial time barriers, not creditworthiness</p>
                     </div>
                   </div>
 
@@ -221,9 +220,8 @@ export default function HomeNew() {
                     </div>
                     <p className="text-gray-600 text-base mb-3">Credit-Ready solution: ready from day one</p>
                     <div className="space-y-2 text-sm text-gray-700">
-                      <p>• A Credit-Ready Aged Shelf Corporation was established years ago with clean business history</p>
-                      <p>• When you acquire it, you immediately gain the time-in-business lenders require</p>
-                      <p>• No waiting period - you can apply for funding on day one with full credibility</p>
+                      <p>• Established years ago with clean business history</p>
+                      <p>• Apply for funding on day one with full credibility</p>
                     </div>
                   </div>
 
@@ -238,9 +236,8 @@ export default function HomeNew() {
                     </div>
                     <p className="text-gray-600 text-base mb-3">Lenders approve credit-ready corporations</p>
                     <div className="space-y-2 text-sm text-gray-700">
-                      <p>• Proper business structure is what lenders actually evaluate, not just time in business</p>
-                      <p>• A well-structured, aged corporation signals credibility and reduces perceived risk</p>
-                      <p>• This dramatically improves approval odds - from 5% to 80%+ - for the same business</p>
+                      <p>• Proper structure signals credibility and reduces risk</p>
+                      <p>• Improves approval odds from 5% to 80%+ dramatically</p>
                     </div>
                   </div>
               </div>
