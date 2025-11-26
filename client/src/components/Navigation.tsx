@@ -20,27 +20,26 @@ export default function Navigation() {
       backgroundColor: '#ffffff',
       borderBottom: '1px solid #e5e7eb'
     }}>
-      <div className="container max-w-7xl mx-auto px-4 py-2 flex items-center justify-between">
-        {/* Logo with Text */}
-        <Link href="/" className="flex items-center gap-3 font-bold">
+      <div className="container max-w-7xl mx-auto px-4 py-1 flex items-center justify-between">
+        {/* Logo Only */}
+        <Link href="/" className="flex items-center">
           {APP_LOGO && (
-            <img src={APP_LOGO} alt="Logo" className="h-20 w-auto" />
+            <img src={APP_LOGO} alt="Logo" className="h-16 w-auto" />
           )}
-          <span className="text-lg text-[#091e36] hidden sm:inline">Wholesale Shelf</span>
         </Link>
 
         {/* Desktop Navigation - Pushed to Right */}
-        <div className="hidden md:flex items-center gap-8 ml-auto">
+        <div className="hidden md:flex items-center gap-6 ml-auto">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="text-gray-700 hover:text-[#c7a86d] transition-colors font-medium"
+              className="text-gray-700 hover:text-[#c7a86d] transition-colors font-medium text-sm"
             >
               {link.label}
             </Link>
           ))}
-          <button className="bg-[#c7a86d] text-[#091e36] px-6 py-2 rounded-lg font-semibold hover:bg-[#b39a5f] transition-colors">
+          <button className="bg-[#c7a86d] text-[#091e36] px-4 py-1.5 rounded-lg font-semibold hover:bg-[#b39a5f] transition-colors text-sm">
             Book Strategy Call
           </button>
         </div>
@@ -61,18 +60,18 @@ export default function Navigation() {
       {/* Mobile Navigation */}
       {isOpen && (
         <div className="md:hidden bg-white border-t border-gray-200">
-          <div className="container max-w-7xl mx-auto px-4 py-4 flex flex-col gap-4">
+          <div className="container max-w-7xl mx-auto px-4 py-3 flex flex-col gap-3">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-gray-700 hover:text-[#c7a86d] transition-colors font-medium py-2"
+                className="text-gray-700 hover:text-[#c7a86d] transition-colors font-medium text-sm py-1"
                 onClick={() => setIsOpen(false)}
               >
                 {link.label}
               </Link>
             ))}
-            <button className="bg-[#c7a86d] text-[#091e36] px-6 py-2 rounded-lg font-semibold hover:bg-[#b39a5f] transition-colors w-full">
+            <button className="bg-[#c7a86d] text-[#091e36] px-4 py-1.5 rounded-lg font-semibold hover:bg-[#b39a5f] transition-colors w-full text-sm">
               Book Strategy Call
             </button>
           </div>
