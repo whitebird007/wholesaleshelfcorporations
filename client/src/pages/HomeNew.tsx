@@ -241,115 +241,278 @@ export default function HomeNew() {
           </div>
         </section>
         {/* SECTION 3 - Credit-Ready Features - FULL PAGE WIDTH */}
-        <section className="py-8 md:py-12 bg-white">
+        <section className="py-12 md:py-20 bg-gradient-to-b from-white via-blue-50/30 to-white">
           <div className="w-full px-4 md:px-8 lg:px-12">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-[#091e36] mb-4 font-montserrat">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-5xl font-bold text-[#091e36] mb-6 font-montserrat">
                 Age Alone Is Not Enough — Structure Determines Approval
               </h2>
-              <p className="text-lg text-gray-700 mb-6">
+              <p className="text-xl text-gray-700 mb-6 font-semibold">
                 Your corporation must be properly prepared before you apply for funding.
               </p>
-              <p className="text-base text-gray-600 max-w-3xl mx-auto">
+              <p className="text-base text-gray-600 max-w-4xl mx-auto leading-relaxed">
                 Lenders do not just look at how old your corporation is. They review a series of credibility, compliance, and structural indicators to decide whether your application should move forward. Every Credit-Ready Shelf Corporation from WholesaleShelfCorporations.com includes a complete suite of Credit-Ready Features designed to align with lender expectations and strengthen approval potential.
               </p>
             </div>
 
-            {/* Features Grid */}
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* Section Categories */}
+            <div className="mb-16">
+              {/* Structural Features Category */}
+              <div className="mb-16">
+                <div className="flex items-center gap-4 mb-8">
+                  <div className="flex items-center justify-center w-12 h-12 rounded-lg bg-blue-100">
+                    <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                    </svg>
+                  </div>
+                  <h3 className="text-2xl font-bold text-[#091e36] font-montserrat">Structural Foundation</h3>
+                </div>
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {/* Structural Features */}
-              <div className="bg-gray-50 p-6 rounded-lg">
-                <h4 className="font-bold text-[#091e36] mb-4 text-lg">Professional Business Address Structure</h4>
-                <p className="text-sm text-gray-700 mb-2">Worth $150</p>
-                <p className="text-gray-600">A lender-credible address configuration that aligns with your business model and passes basic underwriting checks.</p>
+                  <div className="bg-white rounded-2xl p-8 shadow-md border-l-4 border-blue-500 hover:shadow-lg transition-all duration-300">
+                    <div className="flex items-start gap-4 mb-4">
+                      <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-blue-100 flex-shrink-0">
+                        <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        </svg>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-[#091e36] mb-2 text-lg">Professional Business Address</h4>
+                        <p className="text-sm text-blue-600 font-semibold">Worth $150</p>
+                      </div>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed">A lender-credible address configuration that aligns with your business model and passes basic underwriting checks.</p>
+                  </div>
+
+                  <div className="bg-white rounded-2xl p-8 shadow-md border-l-4 border-blue-500 hover:shadow-lg transition-all duration-300">
+                    <div className="flex items-start gap-4 mb-4">
+                      <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-blue-100 flex-shrink-0">
+                        <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-[#091e36] mb-2 text-lg">IRS Registration & Tax ID</h4>
+                        <p className="text-sm text-blue-600 font-semibold">Worth $100</p>
+                      </div>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed">Ensures your corporation's IRS records are properly established for banking and funding.</p>
+                  </div>
+
+                  <div className="bg-white rounded-2xl p-8 shadow-md border-l-4 border-blue-500 hover:shadow-lg transition-all duration-300">
+                    <div className="flex items-start gap-4 mb-4">
+                      <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-blue-100 flex-shrink-0">
+                        <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m7-4a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-[#091e36] mb-2 text-lg">IRS & State Compliance</h4>
+                        <p className="text-sm text-blue-600 font-semibold">Worth $150</p>
+                      </div>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed">Filings, record alignment, and state-level structure reviewed for lender readiness.</p>
+                  </div>
+
+                  <div className="bg-white rounded-2xl p-8 shadow-md border-l-4 border-blue-500 hover:shadow-lg transition-all duration-300">
+                    <div className="flex items-start gap-4 mb-4">
+                      <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-blue-100 flex-shrink-0">
+                        <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-[#091e36] mb-2 text-lg">Annual Report Filing</h4>
+                        <p className="text-sm text-blue-600 font-semibold">Worth $150</p>
+                      </div>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed">Public records and officer information properly configured for lender review.</p>
+                  </div>
+
+                  <div className="bg-white rounded-2xl p-8 shadow-md border-l-4 border-blue-500 hover:shadow-lg transition-all duration-300">
+                    <div className="flex items-start gap-4 mb-4">
+                      <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-blue-100 flex-shrink-0">
+                        <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                        </svg>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-[#091e36] mb-2 text-lg">NAICS Code Alignment</h4>
+                        <p className="text-sm text-blue-600 font-semibold">Worth $100</p>
+                      </div>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed">Classification matched to lender-preferred, lower-risk industries.</p>
+                  </div>
+
+                  <div className="bg-white rounded-2xl p-8 shadow-md border-l-4 border-blue-500 hover:shadow-lg transition-all duration-300">
+                    <div className="flex items-start gap-4 mb-4">
+                      <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-blue-100 flex-shrink-0">
+                        <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-[#091e36] mb-2 text-lg">Bank-Account-Ready Profile</h4>
+                        <p className="text-sm text-blue-600 font-semibold">Worth $150</p>
+                      </div>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed">Corporate structure prepared for seamless business banking setup.</p>
+                  </div>
+                </div>
               </div>
 
-              <div className="bg-gray-50 p-6 rounded-lg">
-                <h4 className="font-bold text-[#091e36] mb-4 text-lg">IRS Company Registration — Tax ID / EIN Setup</h4>
-                <p className="text-sm text-gray-700 mb-2">Worth $100</p>
-                <p className="text-gray-600">Ensures your corporation's IRS records are properly established for banking and funding.</p>
+              {/* Credibility Features Category */}
+              <div className="mb-16">
+                <div className="flex items-center gap-4 mb-8">
+                  <div className="flex items-center justify-center w-12 h-12 rounded-lg bg-green-100">
+                    <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                  </div>
+                  <h3 className="text-2xl font-bold text-[#091e36] font-montserrat">Credibility & Verification</h3>
+                </div>
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div className="bg-white rounded-2xl p-8 shadow-md border-l-4 border-green-500 hover:shadow-lg transition-all duration-300">
+                    <div className="flex items-start gap-4 mb-4">
+                      <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-green-100 flex-shrink-0">
+                        <svg className="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 00.948-.684l1.498-4.493a1 1 0 011.502-.684l1.498 4.493a1 1 0 00.948.684H19a2 2 0 012 2v2a2 2 0 01-2 2H5a2 2 0 01-2-2V5z" />
+                        </svg>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-[#091e36] mb-2 text-lg">Business Phone System</h4>
+                        <p className="text-sm text-green-600 font-semibold">Worth $250</p>
+                      </div>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed">Professional phone line configured to match lender verification standards.</p>
+                  </div>
+
+                  <div className="bg-white rounded-2xl p-8 shadow-md border-l-4 border-green-500 hover:shadow-lg transition-all duration-300">
+                    <div className="flex items-start gap-4 mb-4">
+                      <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-green-100 flex-shrink-0">
+                        <svg className="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-[#091e36] mb-2 text-lg">411 Directory Listing</h4>
+                        <p className="text-sm text-green-600 font-semibold">Worth $100</p>
+                      </div>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed">National directory listing for lender corporate identity validation.</p>
+                  </div>
+
+                  <div className="bg-white rounded-2xl p-8 shadow-md border-l-4 border-green-500 hover:shadow-lg transition-all duration-300">
+                    <div className="flex items-start gap-4 mb-4">
+                      <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-green-100 flex-shrink-0">
+                        <svg className="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 2m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-[#091e36] mb-2 text-lg">Yellow Pages Listing</h4>
+                        <p className="text-sm text-green-600 font-semibold">Worth $100</p>
+                      </div>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed">Lender-verification directory reinforcing business legitimacy.</p>
+                  </div>
+
+                  <div className="bg-white rounded-2xl p-8 shadow-md border-l-4 border-green-500 hover:shadow-lg transition-all duration-300">
+                    <div className="flex items-start gap-4 mb-4">
+                      <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-green-100 flex-shrink-0">
+                        <svg className="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-[#091e36] mb-2 text-lg">Super Pages Listing</h4>
+                        <p className="text-sm text-green-600 font-semibold">Worth $100</p>
+                      </div>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed">Used by banks and underwriters for legitimacy verification checks.</p>
+                  </div>
+
+                  <div className="bg-white rounded-2xl p-8 shadow-md border-l-4 border-green-500 hover:shadow-lg transition-all duration-300">
+                    <div className="flex items-start gap-4 mb-4">
+                      <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-green-100 flex-shrink-0">
+                        <svg className="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                        </svg>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-[#091e36] mb-2 text-lg">Yelp Business Listing</h4>
+                        <p className="text-sm text-green-600 font-semibold">Worth $100</p>
+                      </div>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed">Modern, publicly verifiable business listing for lender cross-reference.</p>
+                  </div>
+
+                  <div className="bg-white rounded-2xl p-8 shadow-md border-l-4 border-green-500 hover:shadow-lg transition-all duration-300">
+                    <div className="flex items-start gap-4 mb-4">
+                      <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-green-100 flex-shrink-0">
+                        <svg className="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-[#091e36] mb-2 text-lg">Bing Search Listing</h4>
+                        <p className="text-sm text-green-600 font-semibold">Worth $100</p>
+                      </div>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed">Visibility across major search engines for corporate verification.</p>
+                  </div>
+                </div>
               </div>
 
-              <div className="bg-gray-50 p-6 rounded-lg">
-                <h4 className="font-bold text-[#091e36] mb-4 text-lg">IRS & State Compliance Setup</h4>
-                <p className="text-sm text-gray-700 mb-2">Worth $150</p>
-                <p className="text-gray-600">Filings, record alignment, and state-level structure reviewed so the entity is ready for lender review.</p>
-              </div>
+              {/* Advisory Features Category */}
+              <div>
+                <div className="flex items-center gap-4 mb-8">
+                  <div className="flex items-center justify-center w-12 h-12 rounded-lg bg-purple-100">
+                    <svg className="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                    </svg>
+                  </div>
+                  <h3 className="text-2xl font-bold text-[#091e36] font-montserrat">Professional Advisory</h3>
+                </div>
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="bg-white rounded-2xl p-8 shadow-md border-l-4 border-purple-500 hover:shadow-lg transition-all duration-300">
+                    <div className="flex items-start gap-4 mb-4">
+                      <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-purple-100 flex-shrink-0">
+                        <svg className="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-[#091e36] mb-2 text-lg">Asset Protection Attorney</h4>
+                        <p className="text-sm text-purple-600 font-semibold">Worth $400</p>
+                      </div>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed">Expert guidance on entity protection, liability structure, and long-term corporate safety.</p>
+                  </div>
 
-              <div className="bg-gray-50 p-6 rounded-lg">
-                <h4 className="font-bold text-[#091e36] mb-4 text-lg">1st Annual Report / Secretary of State Update</h4>
-                <p className="text-sm text-gray-700 mb-2">Worth $150</p>
-                <p className="text-gray-600">Ensures your corporation's public records and officer information are properly configured.</p>
-              </div>
-
-              <div className="bg-gray-50 p-6 rounded-lg">
-                <h4 className="font-bold text-[#091e36] mb-4 text-lg">NAICS Code Alignment — Low-Risk Category</h4>
-                <p className="text-sm text-gray-700 mb-2">Worth $100</p>
-                <p className="text-gray-600">Your NAICS classification is intentionally selected to match lender-preferred, lower-risk industries.</p>
-              </div>
-
-              <div className="bg-gray-50 p-6 rounded-lg">
-                <h4 className="font-bold text-[#091e36] mb-4 text-lg">Bank-Account-Ready Corporate Profile</h4>
-                <p className="text-sm text-gray-700 mb-2">Worth $150</p>
-                <p className="text-gray-600">Your corporate structure is prepared so you can open a business bank account without unnecessary friction.</p>
-              </div>
-
-              {/* Credibility Features */}
-              <div className="bg-gray-50 p-6 rounded-lg">
-                <h4 className="font-bold text-[#091e36] mb-4 text-lg">Lender-Compliant Business Phone System Setup</h4>
-                <p className="text-sm text-gray-700 mb-2">Worth $250</p>
-                <p className="text-gray-600">A dedicated, professional business phone line configured to match lender verification standards.</p>
-              </div>
-
-              <div className="bg-gray-50 p-6 rounded-lg">
-                <h4 className="font-bold text-[#091e36] mb-4 text-lg">411 Directory Listing</h4>
-                <p className="text-sm text-gray-700 mb-2">Worth $100</p>
-                <p className="text-gray-600">Your business phone number listed in the national 411 directory so lenders can validate your corporate identity.</p>
-              </div>
-
-              <div className="bg-gray-50 p-6 rounded-lg">
-                <h4 className="font-bold text-[#091e36] mb-4 text-lg">Yellow Pages Listing</h4>
-                <p className="text-sm text-gray-700 mb-2">Worth $100</p>
-                <p className="text-gray-600">Lender-verification directory listing that reinforces legitimacy.</p>
-              </div>
-
-              <div className="bg-gray-50 p-6 rounded-lg">
-                <h4 className="font-bold text-[#091e36] mb-4 text-lg">Super Pages Listing</h4>
-                <p className="text-sm text-gray-700 mb-2">Worth $100</p>
-                <p className="text-gray-600">Still used by many banks and underwriters for basic legitimacy checks — lenders want to see it.</p>
-              </div>
-
-              <div className="bg-gray-50 p-6 rounded-lg">
-                <h4 className="font-bold text-[#091e36] mb-4 text-lg">Yelp.com Business Listing</h4>
-                <p className="text-sm text-gray-700 mb-2">Worth $100</p>
-                <p className="text-gray-600">A modern, publicly verifiable business listing lenders can cross-reference.</p>
-              </div>
-
-              <div className="bg-gray-50 p-6 rounded-lg">
-                <h4 className="font-bold text-[#091e36] mb-4 text-lg">Bing Search Engine Listing</h4>
-                <p className="text-sm text-gray-700 mb-2">Worth $100</p>
-                <p className="text-gray-600">Ensures your corporation is visible and verifiable across major search engines.</p>
-              </div>
-
-              {/* Advisory Features */}
-              <div className="bg-gray-50 p-6 rounded-lg">
-                <h4 className="font-bold text-[#091e36] mb-4 text-lg">Consultation With Asset Protection Attorney</h4>
-                <p className="text-sm text-gray-700 mb-2">Worth $400</p>
-                <p className="text-gray-600">Initial guidance on entity protection, liability structure, and long-term safety.</p>
-              </div>
-
-              <div className="bg-gray-50 p-6 rounded-lg">
-                <h4 className="font-bold text-[#091e36] mb-4 text-lg">Consultation With Corporate CPA</h4>
-                <p className="text-sm text-gray-700 mb-2">Worth $350</p>
-                <p className="text-gray-600">Professional consultation covering business structure, taxes, and corporate compliance fundamentals.</p>
+                  <div className="bg-white rounded-2xl p-8 shadow-md border-l-4 border-purple-500 hover:shadow-lg transition-all duration-300">
+                    <div className="flex items-start gap-4 mb-4">
+                      <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-purple-100 flex-shrink-0">
+                        <svg className="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-[#091e36] mb-2 text-lg">Corporate CPA Consultation</h4>
+                        <p className="text-sm text-purple-600 font-semibold">Worth $350</p>
+                      </div>
+                    </div>
+                    <p className="text-gray-600 text-sm leading-relaxed">Professional guidance on business structure, taxes, and corporate compliance fundamentals.</p>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div className="mt-12 text-center">
-              <p className="text-lg text-gray-700 font-semibold">
+            <div className="mt-16 p-8 md:p-12 bg-gradient-to-r from-[#091e36] to-[#1a3a52] rounded-3xl text-center">
+              <p className="text-xl text-white font-semibold mb-4">
                 These credibility and structural features are what lenders expect to see before even reviewing an application.
               </p>
-              <p className="text-lg text-gray-700 font-semibold mt-4">
+              <p className="text-2xl font-bold text-[#e8d4b8]">
                 This is the difference between a corporation with age... and a fully Credit-Ready Shelf Corporation.
               </p>
             </div>
