@@ -114,4 +114,56 @@ export const loyaltyRouter = router({
   getLoyaltyAnalytics: adminProcedure.query(async () => {
     return await loyaltyOperations.getLoyaltyAnalytics();
   }),
+
+  getLoyaltyRules: adminProcedure.query(async () => {
+    return await loyaltyOperations.getLoyaltyRules();
+  }),
+
+  createLoyaltyRule: adminProcedure
+    .input(z.object({
+      ruleType: z.string(),
+      pointsAwarded: z.number().min(0),
+      description: z.string(),
+      isActive: z.boolean(),
+      multiplier: z.number().min(0.1),
+    }))
+    .mutation(async ({ input }) => {
+      return await loyaltyOperations.createLoyaltyRule(input);
+    }),
+
+  updateLoyaltyRule: adminProcedure
+    .input(z.object({
+      id: z.number(),
+      ruleType: z.string(),
+      pointsAwarded: z.number().min(0),
+      description: z.string(),
+      isActive: z.boolean(),
+      multiplier: z.number().min(0.1),
+    }))
+    .mutation(async ({ input }) => {
+      return await loyaltyOperations.updateLoyaltyRule(input);
+    }),
+
+  deleteLoyaltyRule: adminProcedure
+    .input(z.object({ id: z.number() }))
+    .mutation(async ({ input }) => {
+      return await loyaltyOperations.deleteLoyaltyRule(input.id);
+    }),
+
+  joinLoyaltyProgram: protectedProcedure
+    .input(z.object({
+      firstName: z.string(),
+      lastName: z.string().optional(),
+      email: z.string().email(),
+      phone: z.string().optional(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      return await loyaltyOperations.joinLoyaltyProgram(
+        ctx.user.id,
+        input.firstName,
+        input.lastName,
+        input.email,
+        input.phone
+      );
+    }),
 });

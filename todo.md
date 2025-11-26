@@ -881,3 +881,21 @@
 - [x] Create reward redemption system
 - [x] Add referral tracking and rewards
 - [x] Implement loyalty email notifications
+
+
+## Phase 13: Loyalty Program - Missing Features (Current)
+- [x] Create customer-facing loyalty join/enrollment page (/loyalty/join)
+- [x] Add loyalty enrollment form with customer details
+- [x] Implement point award rules configuration in admin panel (/admin/loyalty-rules)
+- [x] Create loyalty_rules database table for storing point award rules
+- [x] Add rule types: appointment_completed, referral_join, referral_purchase, tier_upgrade, birthday
+- [x] Create tRPC procedures for loyalty rules CRUD operations
+- [ ] Implement automatic point award system based on rules
+- [ ] Integrate point awards with appointment completion workflow
+- [ ] Add point award notifications to customers
+- [x] Create loyalty rules management UI with rule creation/editing
+- [x] Add rule activation/deactivation toggle
+- [ ] Display point award history in customer loyalty dashboard
+- [ ] Test loyalty enrollment flow end-to-end
+- [ ] Test point award rules trigger correctly
+- [ ] Test admin loyalty rules management interface

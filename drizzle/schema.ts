@@ -714,3 +714,111 @@ export const bookingLinkClicks = mysqlTable("bookingLinkClicks", {
 
 export type BookingLinkClick = typeof bookingLinkClicks.$inferSelect;
 export type InsertBookingLinkClick = typeof bookingLinkClicks.$inferInsert;
+
+
+/**
+ * Loyalty Rules table
+ * Defines how points are awarded based on customer actions
+ */
+export const loyaltyRules = mysqlTable("loyaltyRules", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // Rule configuration
+  ruleType: mysqlEnum("ruleType", [
+    "appointment_completed",
+    "referral_join",
+    "referral_purchase",
+    "tier_upgrade",
+    "birthday",
+    "anniversary",
+    "manual_adjustment"
+  ]).notNull(),
+  
+  // Points awarded
+  pointsAwarded: int("pointsAwarded").notNull(),
+  
+  // Rule parameters
+  description: varchar("description", { length: 500 }).notNull(),
+  isActive: int("isActive").default(1).notNull(), // boolean as int
+  
+  // Multiplier for special occasions
+  multiplier: int("multiplier").default(1).notNull(),
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type LoyaltyRule = typeof loyaltyRules.$inferSelect;
+export type InsertLoyaltyRule = typeof loyaltyRules.$inferInsert;
+
+/**
+ * Point Transactions table
+ * Tracks all point transactions for customers
+ */
+export const pointTransactions = mysqlTable("pointTransactions", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // Customer reference
+  customerId: int("customerId").notNull(),
+  customerEmail: varchar("customerEmail", { length: 320 }).notNull(),
+  
+  // Transaction details
+  ruleId: int("ruleId"),
+  transactionType: mysqlEnum("transactionType", [
+    "earned",
+    "redeemed",
+    "expired",
+    "adjusted",
+    "referral_bonus"
+  ]).notNull(),
+  
+  // Points
+  pointsAmount: int("pointsAmount").notNull(),
+  balanceBefore: int("balanceBefore").default(0).notNull(),
+  balanceAfter: int("balanceAfter").default(0).notNull(),
+  
+  // Reference
+  referenceId: varchar("referenceId", { length: 100 }), // appointment_id, reward_id, etc.
+  referenceType: varchar("referenceType", { length: 50 }), // appointment, reward, referral, etc.
+  
+  // Description
+  description: text("description"),
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type PointTransaction = typeof pointTransactions.$inferSelect;
+export type InsertPointTransaction = typeof pointTransactions.$inferInsert;
+
+/**
+ * Loyalty Tiers table
+ * Defines the loyalty program tiers
+ */
+export const loyaltyTiers = mysqlTable("loyaltyTiers", {
+  id: int("id").autoincrement().primaryKey(),
+  
+  // Tier information
+  tierName: varchar("tierName", { length: 100 }).notNull(),
+  tierLevel: int("tierLevel").notNull(), // 1=Bronze, 2=Silver, 3=Gold, 4=Platinum
+  
+  // Point requirements
+  minPoints: int("minPoints").notNull(),
+  maxPoints: int("maxPoints"),
+  
+  // Benefits
+  discountPercentage: int("discountPercentage").default(0).notNull(),
+  pointsMultiplier: int("pointsMultiplier").default(1).notNull(),
+  benefits: text("benefits"), // JSON or comma-separated list
+  
+  // Status
+  isActive: int("isActive").default(1).notNull(),
+  
+  // Timestamps
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type LoyaltyTier = typeof loyaltyTiers.$inferSelect;
+export type InsertLoyaltyTier = typeof loyaltyTiers.$inferInsert;
