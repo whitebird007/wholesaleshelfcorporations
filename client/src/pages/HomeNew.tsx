@@ -122,17 +122,16 @@ export default function HomeNew() {
           </div>
         </section>
 
-        {/* SECTION 2 - The Strategic Advantage */}
+        {/* SECTION 2 - The Strategic Advantage - FULL PAGE WIDTH */}
         <section className="py-12 md:py-20 bg-gradient-to-r from-[#f3f3f3] via-[#ffffff] to-[#f3f3f3] relative overflow-hidden w-full">
           {/* Decorative elements */}
           <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-br from-[#c7a86d]/5 to-transparent rounded-full blur-3xl"></div>
           <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-[#c7a86d]/5 to-transparent rounded-full blur-3xl"></div>
           
-          <div className="w-full px-4 md:px-8 relative z-10">
-            <div className="max-w-7xl mx-auto">
-              <div className="grid lg:grid-cols-2 gap-16 items-center">
-                {/* Left: Content */}
-                <div>
+          <div className="w-full px-4 md:px-8 lg:px-12 relative z-10">
+            <div className="grid lg:grid-cols-2 gap-16 items-center">
+              {/* Left: Content */}
+              <div>
                   <h2 className="text-5xl md:text-6xl font-bold text-[#091e36] mb-10 font-montserrat leading-tight">
                     A Smarter, Faster, More Strategic Path to Funding
                   </h2>
@@ -185,10 +184,10 @@ export default function HomeNew() {
                       Waiting years is optional.
                     </p>
                   </div>
-                </div>
+              </div>
 
-                {/* Right: Visual Stats/Benefits */}
-                <div className="space-y-8">
+              {/* Right: Visual Stats/Benefits */}
+              <div className="space-y-8">
                   {/* Stat Card 1 */}
                   <div className="bg-white rounded-3xl p-10 shadow-lg border-t-4 border-[#c7a86d] hover:shadow-xl transition-shadow">
                     <div className="flex items-start gap-6 mb-6">
@@ -224,22 +223,21 @@ export default function HomeNew() {
                     </div>
                     <p className="text-gray-600 text-base">Lenders approve credit-ready corporations</p>
                   </div>
-                </div>
               </div>
+            </div>
 
-              {/* CTA Button - Full Width */}
-              <div className="mt-16 text-center">
+            {/* CTA Button - Full Width */}
+            <div className="mt-16 text-center">
                 <Button className="bg-[#c7a86d] hover:bg-[#b89850] text-[#091e36] font-bold py-5 px-16 rounded-lg text-xl shadow-lg hover:shadow-xl transition-all">
                   Book Your Strategy Call
                   <ArrowRight className="w-6 h-6 ml-3" />
                 </Button>
-              </div>
             </div>
           </div>
         </section>
-        {/* SECTION 3 - Credit-Ready Features */}
+        {/* SECTION 3 - Credit-Ready Features - FULL PAGE WIDTH */}
         <section className="py-8 md:py-12 bg-white">
-          <div className="container max-w-6xl mx-auto px-4">
+          <div className="w-full px-4 md:px-8 lg:px-12">
             <div className="text-center mb-12">
               <h2 className="text-4xl font-bold text-[#091e36] mb-4 font-montserrat">
                 Age Alone Is Not Enough — Structure Determines Approval
@@ -353,9 +351,9 @@ export default function HomeNew() {
           </div>
         </section>
 
-        {/* SECTION 4 - End-To-End Strategic Guidance */}
+        {/* SECTION 4 - End-To-End Strategic Guidance - FULL PAGE WIDTH */}
         <section className="py-8 md:py-12 bg-[#f3f3f3]">
-          <div className="container max-w-4xl mx-auto px-4">
+          <div className="w-full px-4 md:px-8 lg:px-12">
             <div className="text-center">
               <h2 className="text-4xl font-bold text-[#091e36] mb-8 font-montserrat">
                 You're Not Navigating Funding Alone
@@ -389,9 +387,9 @@ export default function HomeNew() {
           </div>
         </section>
 
-        {/* SECTION 5 - Private Inventory */}
+        {/* SECTION 5 - Private Inventory - FULL PAGE WIDTH */}
         <section className="py-8 md:py-12 bg-white">
-          <div className="container max-w-4xl mx-auto px-4">
+          <div className="w-full px-4 md:px-8 lg:px-12">
             <div className="text-center">
               <h2 className="text-4xl font-bold text-[#091e36] mb-8 font-montserrat">
                 Private Inventory — Kept Offline to Protect Strategic Value
@@ -423,9 +421,9 @@ export default function HomeNew() {
           </div>
         </section>
 
-        {/* SECTION 6 - Funding Program Overview */}
+        {/* SECTION 6 - Funding Program Overview - FULL PAGE WIDTH */}
         <section className="py-8 md:py-12 bg-[#f3f3f3]">
-          <div className="container max-w-4xl mx-auto px-4">
+          <div className="w-full px-4 md:px-8 lg:px-12">
             <div className="text-center">
               <h2 className="text-4xl font-bold text-[#091e36] mb-4 font-montserrat">
                 The Funding Program — 80 Paydex and Multi-Round Unsecured Funding
@@ -471,9 +469,9 @@ export default function HomeNew() {
           </div>
         </section>
 
-        {/* SECTION 7 - Proposal Expiration Logic */}
+        {/* SECTION 7 - Proposal Expiration Logic - FULL PAGE WIDTH */}
         <section className="py-8 md:py-12 bg-white">
-          <div className="container max-w-4xl mx-auto px-4">
+          <div className="w-full px-4 md:px-8 lg:px-12">
             <div className="text-center">
               <h2 className="text-4xl font-bold text-[#091e36] mb-8 font-montserrat">
                 Why Your Proposal May Include Limited-Time Terms
@@ -503,9 +501,9 @@ export default function HomeNew() {
           </div>
         </section>
 
-        {/* SECTION 8 - 100% Clean-Record Guarantee */}
+        {/* SECTION 8 - 100% Clean-Record Guarantee - FULL PAGE WIDTH */}
         <section className="py-8 md:py-12 bg-[#f3f3f3]">
-          <div className="container max-w-4xl mx-auto px-4">
+          <div className="w-full px-4 md:px-8 lg:px-12">
             <div className="text-center">
               <h2 className="text-4xl font-bold text-[#091e36] mb-8 font-montserrat">
                 Your Corporation Comes With a 100% Clean-Record Guarantee
@@ -538,9 +536,9 @@ export default function HomeNew() {
           </div>
         </section>
 
-        {/* SECTION 9 - Primary CTA */}
+        {/* SECTION 9 - Primary CTA - FULL PAGE WIDTH */}
         <section className="py-12 md:py-16 bg-[#091e36]">
-          <div className="container max-w-4xl mx-auto px-4">
+          <div className="w-full px-4 md:px-8 lg:px-12">
             <div className="text-center">
               <h2 className="text-4xl md:text-5xl font-bold text-white mb-8 font-montserrat">
                 Your Next Step: Book Your Strategy Call
