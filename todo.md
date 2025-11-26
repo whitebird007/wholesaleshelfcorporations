@@ -1264,3 +1264,12 @@
 - [x] Increase py-2 padding for better button appearance
 - [x] Test on desktop and mobile
 - [x] Save checkpoint with improved logo and button positioning
+
+## Phase 36: Adjust Hero Button Spacing
+
+- [x] Move button down from video box by increasing padding
+- [x] Changed pt-4 to pt-8 to create more separation
+- [x] Button now has better visual separation from video box
+- [x] Uses available empty space below video
+- [x] Test button positioning on desktop and mobile
+- [x] Save checkpoint with adjusted button spacing

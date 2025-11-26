@@ -104,7 +104,7 @@ export default function Hero() {
             </div>
 
             {/* CTA Button Below Video */}
-            <div className="pt-4 flex justify-center">
+            <div className="pt-8 flex justify-center">
               <Button
                 size="lg"
                 className="font-bold text-sm tracking-wide px-8 py-6 rounded-xl group shadow-2xl hover:shadow-3xl transition-all duration-300 ease-out hover:scale-105 hover:-translate-y-1 active:scale-95 active:translate-y-0"
