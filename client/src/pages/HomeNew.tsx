@@ -74,17 +74,7 @@ export default function HomeNew() {
                     <DenialBarrierChart />
                   </div>
 
-                  {/* Stats */}
-                  <div className="grid grid-cols-2 gap-3 mt-8 pt-6 border-t border-gray-200">
-                    <div className="bg-red-50 rounded-lg p-4">
-                      <p className="text-xs text-gray-600">Typical Denial Rate</p>
-                      <p className="text-2xl font-bold text-gray-900">95%</p>
-                    </div>
-                    <div className="bg-amber-50 rounded-lg p-4">
-                      <p className="text-xs text-gray-600">With Shelf Corp</p>
-                      <p className="text-2xl font-bold text-gray-900">80%+</p>
-                    </div>
-                  </div>
+                  {/* Stats removed - duplicate 95% Denial rate shown in right column cards instead */}
                 </div>
               </div>
 
