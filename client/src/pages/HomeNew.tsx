@@ -12,113 +12,130 @@ export default function HomeNew() {
         {/* HERO SECTION - includes trust badges */}
         <Hero />
 
-        {/* SECTION 1 - Why Time-In-Business Is the Real Barrier - MODERN REDESIGN */}
-        <section className="relative py-8 md:py-12 overflow-hidden bg-gradient-to-b from-white via-blue-50/20 to-white">
-          {/* Section Heading with Background */}
-          <div className="w-full px-4 md:px-8 lg:px-12 mb-8 md:mb-10">
-            <div className="bg-gradient-to-r from-[#c7a86d] via-[#d4b896] to-[#e8d4b8] rounded-2xl p-6 md:p-10 shadow-lg">
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#091e36] font-montserrat mb-3 text-center">
+        {/* SECTION 1 - Why Most Entrepreneurs Are Denied - ELEGANT DESIGN */}
+        <section className="relative py-12 md:py-16 overflow-hidden" style={{
+          background: `
+            radial-gradient(circle at 0% 0%, rgba(250, 204, 21, 0.1), transparent 55%),
+            radial-gradient(circle at 100% 0%, rgba(52, 211, 153, 0.12), transparent 55%),
+            #f6f5ff
+          `
+        }}>
+          <div className="max-w-5xl mx-auto px-4 md:px-8">
+            {/* Header */}
+            <div className="text-center mb-10 md:mb-12">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-300 bg-white/70 mb-4">
+                <div className="w-1.5 h-1.5 rounded-full" style={{
+                  background: 'linear-gradient(to right, #f97316, #facc15)'
+                }}></div>
+                <span className="text-xs uppercase tracking-widest text-gray-600 font-medium">Understanding the Barrier</span>
+              </div>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-3 leading-tight" style={{
+                letterSpacing: '-0.03em'
+              }}>
                 Why Most Entrepreneurs Are Denied Before They Even Apply
               </h2>
-              <p className="text-base md:text-lg text-[#1a3a52] text-center">
+              <p className="text-gray-600 text-base md:text-lg max-w-2xl mx-auto">
                 Understanding the barrier that stops 95% of new businesses from accessing meaningful funding
               </p>
             </div>
-          </div>
 
-          {/* Main Content - Full Width */}
-          <div className="relative z-10 w-full px-4 md:px-8 lg:px-12">
-            {/* Main Content Grid - Full Width */}
-            <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-start mb-8 md:mb-10">
-              {/* Left: Chart with modern styling */}
-              <div className="relative">
-                <div className="bg-white rounded-2xl shadow-lg p-8 md:p-12 border border-blue-100/50">
-                  <DenialBarrierChart />
+            {/* Main Grid */}
+            <div className="grid lg:grid-cols-5 gap-8 items-stretch">
+              {/* Left: Chart Card (1.25fr) */}
+              <div className="lg:col-span-3">
+                <div className="bg-white rounded-3xl shadow-lg p-6 md:p-7 border border-gray-200 h-full" style={{
+                  background: `
+                    radial-gradient(circle at 0% 0%, rgba(251, 191, 36, 0.12), transparent 55%),
+                    #ffffff
+                  `,
+                  boxShadow: '0 18px 45px rgba(15, 23, 42, 0.08)'
+                }}>
+                  <div className="flex justify-between items-start gap-3 mb-4">
+                    <div>
+                      <h3 className="text-lg font-semibold text-gray-900">Approval vs. Denial Rates</h3>
+                      <p className="text-xs text-gray-600 mt-1">By business age and credit readiness</p>
+                    </div>
+                  </div>
+
+                  {/* Legend */}
+                  <div className="flex flex-wrap gap-4 mb-5 text-sm">
+                    <div className="flex items-center gap-2 text-gray-700">
+                      <div className="w-3 h-3 rounded-full" style={{ background: '#e0a44b' }}></div>
+                      <span className="text-xs">Approval</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-gray-700">
+                      <div className="w-3 h-3 rounded-full" style={{ background: '#f97373' }}></div>
+                      <span className="text-xs">Denial</span>
+                    </div>
+                  </div>
+
+                  {/* Chart */}
+                  <div className="mt-6">
+                    <DenialBarrierChart />
+                  </div>
+
+                  {/* Stats */}
+                  <div className="grid grid-cols-2 gap-3 mt-5 pt-4 border-t border-gray-200">
+                    <div className="bg-red-50 rounded-lg p-3">
+                      <p className="text-xs text-gray-600">Typical Denial Rate</p>
+                      <p className="text-xl font-bold text-gray-900">95%</p>
+                    </div>
+                    <div className="bg-amber-50 rounded-lg p-3">
+                      <p className="text-xs text-gray-600">With Shelf Corp</p>
+                      <p className="text-xl font-bold text-gray-900">80%+</p>
+                    </div>
+                  </div>
                 </div>
-                {/* Decorative element */}
-                <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-gradient-to-br from-[#c7a86d]/10 to-blue-100/10 rounded-full blur-2xl"></div>
               </div>
 
-              {/* Right: Content Cards with modern design */}
-              <div className="space-y-6">
-                {/* Problem Card */}
-                <div className="bg-gradient-to-br from-red-50 to-red-50/50 rounded-2xl p-8 md:p-10 border-l-4 border-red-500 shadow-md hover:shadow-lg transition-shadow duration-300">
-                  <div className="flex items-start gap-4 mb-4">
-                    <div className="flex-shrink-0">
-                      <div className="flex items-center justify-center h-12 w-12 rounded-full bg-red-500/10">
-                        <span className="text-2xl">⚠️</span>
-                      </div>
-                    </div>
+              {/* Right: Content Cards (1fr) */}
+              <div className="lg:col-span-2 space-y-5">
+                {/* The Problem */}
+                <div className="bg-white rounded-2xl p-5 md:p-6 border border-gray-200 shadow-sm hover:shadow-md transition-shadow" style={{
+                  boxShadow: '0 18px 45px rgba(15, 23, 42, 0.08)'
+                }}>
+                  <div className="flex gap-3 mb-3">
+                    <div className="text-2xl flex-shrink-0">⚠️</div>
                     <div>
-                      <h3 className="text-2xl md:text-3xl font-bold text-red-900">The Problem</h3>
+                      <h3 className="font-semibold text-gray-900 text-base">The Problem</h3>
+                      <p className="text-xs text-gray-600 mt-2 leading-relaxed">
+                        New businesses face a <span className="font-bold text-red-600">95% denial rate</span> when applying for credit. Lenders require 2-3 years of business history before even reviewing applications.
+                      </p>
                     </div>
                   </div>
-                  <p className="text-base md:text-lg text-gray-700 leading-relaxed mb-3">
-                    New businesses face a <span className="font-bold text-red-600 text-xl">95% denial rate</span> when applying for unsecured credit. Lenders require 2-3 years of business history before even reviewing applications.
-                  </p>
-                  <p className="text-base text-gray-600 italic border-l-2 border-red-300 pl-4">
-                    "I'm sorry, we can't proceed. Please come back in a few years."
-                  </p>
                 </div>
 
-                {/* Solution Card */}
-                <div className="bg-gradient-to-br from-green-50 to-green-50/50 rounded-2xl p-8 md:p-10 border-l-4 border-green-500 shadow-md hover:shadow-lg transition-shadow duration-300">
-                  <div className="flex items-start gap-4 mb-4">
-                    <div className="flex-shrink-0">
-                      <div className="flex items-center justify-center h-12 w-12 rounded-full bg-green-500/10">
-                        <span className="text-2xl">✅</span>
-                      </div>
-                    </div>
+                {/* The Solution */}
+                <div className="bg-white rounded-2xl p-5 md:p-6 border border-gray-200 shadow-sm hover:shadow-md transition-shadow" style={{
+                  boxShadow: '0 18px 45px rgba(15, 23, 42, 0.08)'
+                }}>
+                  <div className="flex gap-3 mb-3">
+                    <div className="text-2xl flex-shrink-0">✅</div>
                     <div>
-                      <h3 className="text-2xl md:text-3xl font-bold text-green-900">The Solution</h3>
+                      <h3 className="font-semibold text-gray-900 text-base">The Solution</h3>
+                      <p className="text-xs text-gray-600 mt-2 leading-relaxed">
+                        A Credit-Ready Aged Shelf Corporation removes this barrier instantly. You get the time-in-business lenders require immediately, jumping your approval rate to <span className="font-bold text-green-600">80%+</span>.
+                      </p>
                     </div>
-                  </div>
-                  <p className="text-base md:text-lg text-gray-700 leading-relaxed">
-                    A Credit-Ready Aged Shelf Corporation instantly removes this barrier. You get the time-in-business lenders require immediately, positioning your business as credit-ready from day one. This strategic move jumps your approval rate to <span className="font-bold text-green-600 text-xl">80%+</span>.
-                  </p>
-                </div>
-
-                {/* Benefit Icons Section */}
-                <div className="grid grid-cols-3 gap-4 mb-8 pt-4">
-                  <div className="flex flex-col items-center text-center">
-                    <div className="bg-blue-100 rounded-full p-4 mb-2">
-                      <svg className="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                      </svg>
-                    </div>
-                    <p className="text-xs md:text-sm font-semibold text-gray-700">Instant Credibility</p>
-                  </div>
-                  <div className="flex flex-col items-center text-center">
-                    <div className="bg-green-100 rounded-full p-4 mb-2">
-                      <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                    </div>
-                    <p className="text-xs md:text-sm font-semibold text-gray-700">Time-In-Business</p>
-                  </div>
-                  <div className="flex flex-col items-center text-center">
-                    <div className="bg-amber-100 rounded-full p-4 mb-2">
-                      <svg className="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                    </div>
-                    <p className="text-xs md:text-sm font-semibold text-gray-700">Funding Ready</p>
                   </div>
                 </div>
 
-                {/* CTA Button - Single Button */}
-                <div className="pt-8">
-                  <Button 
-                    className="w-full bg-gradient-to-r from-[#c7a86d] to-[#d4b896] hover:from-[#b89850] hover:to-[#c7a86d] text-white font-bold py-6 md:py-7 rounded-xl flex items-center justify-center gap-3 text-lg md:text-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-                  >
-                    Book Your Strategy Call
-                    <ArrowRight className="w-6 h-6" />
-                  </Button>
+                {/* Key Benefit */}
+                <div className="bg-white rounded-2xl p-5 md:p-6 border border-gray-200 shadow-sm hover:shadow-md transition-shadow" style={{
+                  boxShadow: '0 18px 45px rgba(15, 23, 42, 0.08)'
+                }}>
+                  <div className="flex gap-3">
+                    <div className="text-2xl flex-shrink-0">⚡</div>
+                    <div>
+                      <h3 className="font-semibold text-gray-900 text-base">Instant Credibility</h3>
+                      <p className="text-xs text-gray-600 mt-2 leading-relaxed">
+                        Position your business as credit-ready from day one without waiting years for approval.
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-
-
           </div>
         </section>
 
