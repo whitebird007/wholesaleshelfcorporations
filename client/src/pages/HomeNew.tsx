@@ -81,29 +81,37 @@ export default function HomeNew() {
               {/* Right: Content Cards + CTA Button */}
               <div className="flex flex-col space-y-6">
                 {/* Warning: The Hidden Barrier */}
-                <div className="bg-white rounded-3xl p-8 md:p-10 shadow-lg hover:shadow-xl transition-shadow border-l-8 border-l-red-500" style={{
-                  boxShadow: '0 18px 45px rgba(15, 23, 42, 0.08)'
+                <div className="relative group rounded-3xl p-8 md:p-10 border-l-8 border-l-red-500 overflow-hidden transition-all duration-500 hover:scale-105" style={{
+                  background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.7)), linear-gradient(135deg, rgba(239, 68, 68, 0.05), rgba(239, 68, 68, 0))',
+                  backdropFilter: 'blur(20px)',
+                  boxShadow: '0 25px 50px rgba(15, 23, 42, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(15, 23, 42, 0.1)',
+                  border: '1px solid rgba(255, 255, 255, 0.4)'
                 }}>
-                  <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Warning: The Hidden Barrier</h3>
-                  <p className="text-gray-700 text-base md:text-lg leading-relaxed mb-4">
-                    Most lenders require <span className="font-bold text-gray-900">2-3 years of business history</span> before they'll even review your application for unsecured credit.
-                  </p>
-                  <p className="text-gray-600 text-base md:text-lg leading-relaxed italic">
-                    Typical response: "<span className="font-semibold text-gray-700">I'm sorry, we can't proceed. Please come back in a few years."</span>
-                  </p>
+                  <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white to-transparent opacity-60"></div>
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{ background: 'linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(239, 68, 68, 0.05))' }}></div>
+                  <div className="relative z-10">
+                    <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">The Time-In-Business Barrier</h3>
+                    <p className="text-gray-700 text-base md:text-lg leading-relaxed">
+                      New businesses face a <span className="font-bold text-red-600">95% denial rate</span>. Lenders require <span className="font-bold text-gray-900">2-3 years of history</span> before considering unsecured credit.
+                    </p>
+                  </div>
                 </div>
 
                 {/* Check: The Proven Shortcut */}
-                <div className="bg-white rounded-3xl p-8 md:p-10 shadow-lg hover:shadow-xl transition-shadow border-l-8 border-l-green-500" style={{
-                  boxShadow: '0 18px 45px rgba(15, 23, 42, 0.08)'
+                <div className="relative group rounded-3xl p-8 md:p-10 border-l-8 border-l-green-500 overflow-hidden transition-all duration-500 hover:scale-105" style={{
+                  background: 'linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.7)), linear-gradient(135deg, rgba(34, 197, 94, 0.05), rgba(34, 197, 94, 0))',
+                  backdropFilter: 'blur(20px)',
+                  boxShadow: '0 25px 50px rgba(15, 23, 42, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(15, 23, 42, 0.1)',
+                  border: '1px solid rgba(255, 255, 255, 0.4)'
                 }}>
-                  <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Check: The Proven Shortcut</h3>
-                  <p className="text-gray-700 text-base md:text-lg leading-relaxed mb-4">
-                    A <span className="font-bold text-gray-900">Credit-Ready Aged Shelf Corporation</span> instantly gives you the exact time-in-business lenders demand legally and ethically.
-                  </p>
-                  <p className="text-gray-600 text-base md:text-lg leading-relaxed">
-                    Result: Your approval odds jump from under <span className="font-bold text-gray-900">5% to 80%+</span> from day one.
-                  </p>
+                  <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white to-transparent opacity-60"></div>
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{ background: 'linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(34, 197, 94, 0.05))' }}></div>
+                  <div className="relative z-10">
+                    <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">The Shelf Corporation Solution</h3>
+                    <p className="text-gray-700 text-base md:text-lg leading-relaxed">
+                      An aged shelf corporation instantly gives you the time-in-business lenders require, jumping your approval rate to <span className="font-bold text-green-600">80%+ immediately</span>.
+                    </p>
+                  </div>
                 </div>
 
                 {/* CTA Button */}
