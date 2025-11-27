@@ -14,6 +14,7 @@ import Footer from "@/components/Footer";
 import FAQ from "@/components/FAQ";
 import Pricing from "@/components/Pricing";
 import ExitIntentModal from "@/components/ExitIntentModal";
+import Section2Strategic from "@/components/Section2Strategic";
 
 export default function Home() {
   const [showInventory, setShowInventory] = useState(false);
@@ -59,6 +60,7 @@ export default function Home() {
       <main>
         <Hero />
         <TrustBadges />
+        <Section2Strategic />
         <StrategyCallBooking />
         {showInventory && (
           <div id="inventory-section">
