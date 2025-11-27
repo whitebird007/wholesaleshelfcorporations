@@ -90,49 +90,30 @@ export default function HomeNew() {
 
               {/* Right: Content Cards + CTA Button */}
               <div className="flex flex-col space-y-6">
-                {/* The Problem */}
-                <div className="bg-white rounded-2xl p-6 md:p-7 border border-gray-200 shadow-sm hover:shadow-md transition-shadow" style={{
+                {/* Warning: The Hidden Barrier */}
+                <div className="bg-white rounded-3xl p-8 md:p-10 shadow-lg hover:shadow-xl transition-shadow border-l-8 border-l-red-500" style={{
                   boxShadow: '0 18px 45px rgba(15, 23, 42, 0.08)'
                 }}>
-                  <div className="flex gap-3">
-                    <div className="text-3xl flex-shrink-0">⚠️</div>
-                    <div>
-                      <h3 className="font-semibold text-gray-900 text-base">The Problem</h3>
-                      <p className="text-sm text-gray-600 mt-2 leading-relaxed">
-                        New businesses face a <span className="font-bold text-red-600">95% denial rate</span> when applying for credit. Lenders require 2-3 years of business history before even reviewing applications.
-                      </p>
-                    </div>
-                  </div>
+                  <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Warning: The Hidden Barrier</h3>
+                  <p className="text-gray-700 text-base md:text-lg leading-relaxed mb-4">
+                    Most lenders require <span className="font-bold text-gray-900">2-3 years of business history</span> before they'll even review your application for unsecured credit.
+                  </p>
+                  <p className="text-gray-600 text-base md:text-lg leading-relaxed italic">
+                    Typical response: "<span className="font-semibold text-gray-700">I'm sorry, we can't proceed. Please come back in a few years."</span>
+                  </p>
                 </div>
 
-                {/* The Solution */}
-                <div className="bg-white rounded-2xl p-6 md:p-7 border border-gray-200 shadow-sm hover:shadow-md transition-shadow" style={{
+                {/* Check: The Proven Shortcut */}
+                <div className="bg-white rounded-3xl p-8 md:p-10 shadow-lg hover:shadow-xl transition-shadow border-l-8 border-l-green-500" style={{
                   boxShadow: '0 18px 45px rgba(15, 23, 42, 0.08)'
                 }}>
-                  <div className="flex gap-3">
-                    <div className="text-3xl flex-shrink-0">✅</div>
-                    <div>
-                      <h3 className="font-semibold text-gray-900 text-base">The Solution</h3>
-                      <p className="text-sm text-gray-600 mt-2 leading-relaxed">
-                        A Credit-Ready Aged Shelf Corporation removes this barrier instantly. You get the time-in-business lenders require immediately, jumping your approval rate to <span className="font-bold text-green-600">80%+</span>.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Key Benefit */}
-                <div className="bg-white rounded-2xl p-6 md:p-7 border border-gray-200 shadow-sm hover:shadow-md transition-shadow" style={{
-                  boxShadow: '0 18px 45px rgba(15, 23, 42, 0.08)'
-                }}>
-                  <div className="flex gap-3">
-                    <div className="text-3xl flex-shrink-0">⚡</div>
-                    <div>
-                      <h3 className="font-semibold text-gray-900 text-base">Instant Credibility</h3>
-                      <p className="text-sm text-gray-600 mt-2 leading-relaxed">
-                        Position your business as credit-ready from day one without waiting years for approval.
-                      </p>
-                    </div>
-                  </div>
+                  <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Check: The Proven Shortcut</h3>
+                  <p className="text-gray-700 text-base md:text-lg leading-relaxed mb-4">
+                    A <span className="font-bold text-gray-900">Credit-Ready Aged Shelf Corporation</span> instantly gives you the exact time-in-business lenders demand legally and ethically.
+                  </p>
+                  <p className="text-gray-600 text-base md:text-lg leading-relaxed">
+                    Result: Your approval odds jump from under <span className="font-bold text-gray-900">5% to 80%+</span> from day one.
+                  </p>
                 </div>
 
                 {/* CTA Button */}

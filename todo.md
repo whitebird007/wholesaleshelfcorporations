@@ -295,6 +295,7 @@
 
 ## Phase 3: Elegant Design Updates
 - [x] Update Section 1 (Why Most Entrepreneurs Are Denied) with elegant design - soft purple background, refined chart, clean white cards
+- [x] Redesign Section 1 right-side cards with large colored left borders (red/green), bold headings, and larger text
 
 ## Landing Page Inventory Preview
 - [x] Add inventory preview section to landing page with View Inventory button
