@@ -1,130 +1,173 @@
-import React from 'react';
-import { Zap, Lock, TrendingUp } from 'lucide-react';
+import { Clock, TrendingUp, ArrowRight, Rocket, Shield, BarChart3, Handshake } from 'lucide-react';
 
 export default function Section2Strategic() {
   return (
-    <div className="w-full bg-gradient-to-b from-[#0a1628] via-[#1a3a52] to-[#f5f5f5] py-16 md:py-24">
-      <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-12">
-        {/* Main Container */}
+    <section className="w-full py-24 md:py-32 bg-gradient-to-b from-[#0d2847] via-[#1a3f5c] to-[#0d2847] relative overflow-hidden">
+      {/* Patriotic Background Elements */}
+      <div className="absolute inset-0 pointer-events-none">
+        {/* Stars - Top Right */}
+        <div className="absolute top-0 right-0 w-1/2 h-1/2 opacity-60">
+          <svg className="w-full h-full" viewBox="0 0 400 200" preserveAspectRatio="xMaxYMin slice">
+            <circle cx="50" cy="30" r="4" fill="white" />
+            <circle cx="120" cy="20" r="3" fill="white" />
+            <circle cx="180" cy="40" r="3.5" fill="white" />
+            <circle cx="250" cy="25" r="3" fill="white" />
+            <circle cx="320" cy="35" r="4" fill="white" />
+            <circle cx="370" cy="50" r="3" fill="white" />
+            <circle cx="80" cy="80" r="3" fill="white" />
+            <circle cx="200" cy="100" r="3.5" fill="white" />
+            <circle cx="340" cy="90" r="3" fill="white" />
+            <circle cx="100" cy="140" r="3" fill="white" />
+            <circle cx="280" cy="160" r="3.5" fill="white" />
+          </svg>
+        </div>
+        
+        {/* Red and White Stripes - Bottom Right */}
+        <div className="absolute bottom-0 right-0 w-1/2 h-2/5 opacity-60">
+          <div className="h-full flex flex-col">
+            <div className="flex-1 bg-red-600"></div>
+            <div className="flex-1 bg-white"></div>
+            <div className="flex-1 bg-red-600"></div>
+            <div className="flex-1 bg-white"></div>
+            <div className="flex-1 bg-red-600"></div>
+          </div>
+        </div>
+      </div>
+
+      {/* Content Container */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start">
-          
-          {/* LEFT COLUMN - Dark Navy Background */}
-          <div className="bg-gradient-to-br from-[#0a1628] to-[#1a3a52] rounded-3xl p-8 md:p-12 text-white space-y-8">
-            
-            {/* Main Heading */}
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
-              A Smarter, Faster, More Strategic Path to Funding
-            </h2>
+          {/* LEFT COLUMN */}
+          <div className="space-y-8">
+            {/* Heading in Blue Box */}
+            <div className="bg-gradient-to-r from-blue-500 to-blue-400 rounded-3xl px-8 py-10 md:px-10 md:py-12 shadow-2xl border-2 border-blue-300">
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight">
+                A Smarter, Faster, More Strategic Path to Funding
+              </h2>
+            </div>
 
-            {/* Three Icon Boxes */}
+            {/* Icon Grid - 4 boxes */}
+            <div className="grid grid-cols-4 gap-4">
+              <div className="bg-blue-900/50 border-2 border-yellow-500/70 rounded-2xl p-5 flex items-center justify-center hover:bg-blue-800/60 transition-all">
+                <Rocket className="w-8 h-8 text-yellow-400" strokeWidth={1.5} />
+              </div>
+              <div className="bg-blue-900/50 border-2 border-yellow-500/70 rounded-2xl p-5 flex items-center justify-center hover:bg-blue-800/60 transition-all">
+                <Shield className="w-8 h-8 text-yellow-400" strokeWidth={1.5} />
+              </div>
+              <div className="bg-blue-900/50 border-2 border-yellow-500/70 rounded-2xl p-5 flex items-center justify-center hover:bg-blue-800/60 transition-all">
+                <BarChart3 className="w-8 h-8 text-yellow-400" strokeWidth={1.5} />
+              </div>
+              <div className="bg-blue-900/50 border-2 border-yellow-500/70 rounded-2xl p-5 flex items-center justify-center hover:bg-blue-800/60 transition-all">
+                <Handshake className="w-8 h-8 text-yellow-400" strokeWidth={1.5} />
+              </div>
+            </div>
+
+            {/* Key Messages with Icons */}
             <div className="space-y-6">
-              {/* Icon Box 1 - Zap */}
-              <div className="border-2 border-[#c7a86d] rounded-2xl p-6 bg-white/5 backdrop-blur-sm">
-                <div className="flex items-start gap-4">
-                  <Zap className="w-8 h-8 text-[#c7a86d] flex-shrink-0 mt-1" />
-                  <div>
-                    <p className="text-sm font-semibold text-[#c7a86d] mb-1">INSTANT</p>
-                    <p className="text-white text-base leading-relaxed">
-                      Time-in-business credit established immediately upon transfer
-                    </p>
-                  </div>
+              <div className="flex gap-4 items-start">
+                <Clock className="w-6 h-6 text-yellow-400 flex-shrink-0 mt-1" />
+                <div>
+                  <span className="text-yellow-400 font-bold text-base md:text-lg">Don't Wait Years:</span>
+                  <p className="text-white/90 text-sm md:text-base mt-1">Banks prefer aged businesses, but you don't have to wait.</p>
                 </div>
               </div>
-
-              {/* Icon Box 2 - Lock */}
-              <div className="border-2 border-[#c7a86d] rounded-2xl p-6 bg-white/5 backdrop-blur-sm">
-                <div className="flex items-start gap-4">
-                  <Lock className="w-8 h-8 text-[#c7a86d] flex-shrink-0 mt-1" />
-                  <div>
-                    <p className="text-sm font-semibold text-[#c7a86d] mb-1">STRUCTURED</p>
-                    <p className="text-white text-base leading-relaxed">
-                      Proper structure signals credibility and reduces risk
-                    </p>
-                  </div>
+              <div className="flex gap-4 items-start">
+                <Shield className="w-6 h-6 text-yellow-400 flex-shrink-0 mt-1" />
+                <div>
+                  <span className="text-yellow-400 font-bold text-base md:text-lg">Credit-Ready Solution:</span>
+                  <p className="text-white/90 text-sm md:text-base mt-1">Use an Aged Shelf Corporation – established, structured, and fully compliant.</p>
                 </div>
               </div>
-
-              {/* Icon Box 3 - TrendingUp */}
-              <div className="border-2 border-[#c7a86d] rounded-2xl p-6 bg-white/5 backdrop-blur-sm">
-                <div className="flex items-start gap-4">
-                  <TrendingUp className="w-8 h-8 text-[#c7a86d] flex-shrink-0 mt-1" />
-                  <div>
-                    <p className="text-sm font-semibold text-[#c7a86d] mb-1">APPROVAL-READY</p>
-                    <p className="text-white text-base leading-relaxed">
-                      Lenders approve credit-ready corporations at significantly higher rates
-                    </p>
-                  </div>
+              <div className="flex gap-4 items-start">
+                <Rocket className="w-6 h-6 text-yellow-400 flex-shrink-0 mt-1" />
+                <div>
+                  <span className="text-yellow-400 font-bold text-base md:text-lg">Instant Credibility:</span>
+                  <p className="text-white/90 text-sm md:text-base mt-1">Gain the required "Time-In-Business" immediately for faster unsecured credit access.</p>
                 </div>
               </div>
             </div>
 
-            {/* Gold Quote Box */}
-            <div className="bg-[#c7a86d]/10 border-l-4 border-[#c7a86d] rounded-lg p-6 mt-8">
-              <p className="text-[#c7a86d] text-lg italic leading-relaxed">
+            {/* Quote */}
+            <div className="bg-blue-900/40 border-l-4 border-yellow-400 rounded-xl p-8">
+              <p className="text-yellow-300 text-lg md:text-xl italic font-bold leading-relaxed">
                 "Age unlocks funding opportunities. Waiting years is optional."
               </p>
             </div>
 
             {/* CTA Button */}
-            <button className="w-full bg-[#c7a86d] hover:bg-[#d4b896] text-[#0a1628] font-bold py-4 px-8 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl text-lg">
+            <button className="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-blue-900 font-bold py-4 px-8 rounded-xl flex items-center justify-center gap-3 transition-all duration-300 w-full md:w-auto shadow-xl text-lg">
               Book Your Strategy Call
+              <ArrowRight className="w-6 h-6" />
             </button>
           </div>
 
-          {/* RIGHT COLUMN - Three Stat Cards */}
-          <div className="space-y-6">
-            
-            {/* Card 1: 2-3 Years (Red) */}
-            <div className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-red-500">
-              <div className="text-center">
-                <p className="text-sm text-gray-500 font-semibold mb-2">TYPICAL WAIT</p>
-                <p className="text-6xl font-bold text-red-500 mb-3">2-3</p>
-                <p className="text-lg font-bold text-gray-800 mb-4">Years to qualify</p>
-                <div className="space-y-2 text-sm text-gray-600">
-                  <p>• Most lenders require 2-3 years of established business history</p>
-                  <p>• Your growth is limited by artificial time barriers, not creditworthiness</p>
+          {/* RIGHT COLUMN - STAT CARDS */}
+          <div className="space-y-6 md:space-y-8">
+            {/* Card 1: 2-3 Years with Shield Shape */}
+            <div className="relative">
+              {/* Shield-shaped card with clip-path */}
+              <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-t-3xl rounded-b-lg p-8 md:p-10 shadow-2xl border-4 border-blue-400 relative"
+                   style={{clipPath: 'polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%)'}}>
+                <div className="flex items-start justify-between gap-4 mb-4">
+                  <div>
+                    <div className="text-6xl md:text-7xl font-black text-white">2-3</div>
+                    <div className="text-xs uppercase tracking-widest font-bold text-blue-100 mt-2">Years</div>
+                    <div className="text-sm font-bold text-blue-100 mt-1">to qualify</div>
+                  </div>
+                  <Clock className="w-12 h-12 text-blue-100 opacity-70 flex-shrink-0" />
                 </div>
+              </div>
+              
+              {/* Info box below shield */}
+              <div className="bg-white rounded-2xl p-6 md:p-8 shadow-xl border-2 border-blue-200 -mt-8 relative z-10 ml-4 mr-4">
+                <div className="text-xs uppercase tracking-widest font-bold text-gray-600 mb-2">TYPICAL WAIT</div>
+                <p className="text-sm text-gray-700 font-semibold mb-3">Traditional path: waiting for business history</p>
+                <ul className="space-y-2 text-xs md:text-sm text-gray-600">
+                  <li>• Most lenders require 2-3 years of established business history</li>
+                  <li>• Your growth is limited by artificial time barriers, not creditworthiness</li>
+                </ul>
               </div>
             </div>
 
-            {/* Card 2: INSTANT (Green) */}
-            <div className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-green-500">
-              <div className="text-center">
-                <p className="text-sm text-gray-500 font-semibold mb-2">WITH SHELF CORP</p>
-                <p className="text-6xl font-bold text-green-500 mb-3">INSTANT</p>
-                <p className="text-lg font-bold text-gray-800 mb-4">Time-in-business</p>
-                <div className="space-y-2 text-sm text-gray-600">
-                  <p>• Established years ago with clean business history</p>
-                  <p>• Apply for funding on day one with full credibility</p>
+            {/* Card 2: INSTANT */}
+            <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl p-8 md:p-10 shadow-2xl border-4 border-blue-400">
+              <div className="flex items-start justify-between gap-4 mb-4">
+                <div>
+                  <div className="text-5xl md:text-6xl font-black text-white italic">INSTANT</div>
+                  <div className="text-xs uppercase tracking-widest font-bold text-blue-100 mt-2">With Shelf Corp</div>
+                  <div className="text-sm font-bold text-blue-100 mt-1">Time-in-business</div>
                 </div>
+                <Rocket className="w-12 h-12 text-yellow-300 opacity-70 flex-shrink-0" />
+              </div>
+              <div className="mt-6 text-sm text-white/90 space-y-2">
+                <p className="font-bold">Credit-Ready solution: ready from day one</p>
+                <ul className="space-y-1 text-white/80 text-xs md:text-sm">
+                  <li>• Established years ago with clean business history</li>
+                  <li>• Apply for funding on day one with full credibility</li>
+                </ul>
               </div>
             </div>
 
-            {/* Card 3: 80%+ (Gold) */}
-            <div className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border-l-4 border-[#c7a86d]">
-              <div className="text-center">
-                <p className="text-sm text-gray-500 font-semibold mb-2">APPROVAL RATE</p>
-                <p className="text-6xl font-bold text-[#c7a86d] mb-3">80%+</p>
-                <p className="text-lg font-bold text-gray-800 mb-4">With proper structure</p>
-                <div className="space-y-2 text-sm text-gray-600">
-                  <p>• Proper structure signals credibility and reduces risk</p>
-                  <p>• Improves approval odds from 5% to 80%+ dramatically</p>
+            {/* Card 3: Increased Approval Odds with Gold Border */}
+            <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl p-8 md:p-10 shadow-2xl border-4 border-yellow-500">
+              <div className="flex items-start justify-between gap-4 mb-4">
+                <div>
+                  <div className="text-sm uppercase tracking-widest font-bold text-yellow-300 mb-2">Increased Approval Odds</div>
+                  <div className="text-sm font-bold text-yellow-300">Based on proper structure</div>
                 </div>
+                <TrendingUp className="w-12 h-12 text-yellow-300 opacity-70 flex-shrink-0" />
+              </div>
+              <div className="mt-4 text-sm text-white/90 space-y-2">
+                <ul className="space-y-1 text-white/80 text-xs md:text-sm">
+                  <li>• Significantly higher chance of funding success</li>
+                  <li>• Lenders favor established, structured corporations</li>
+                  <li>• Reduced risk profile leads to better terms</li>
+                </ul>
               </div>
             </div>
           </div>
         </div>
-
-        {/* Bottom Message */}
-        <div className="mt-16 text-center max-w-3xl mx-auto">
-          <p className="text-gray-700 text-lg leading-relaxed mb-4">
-            Strategic entrepreneurs do not wait years hoping banks will someday take their applications seriously.
-          </p>
-          <p className="text-gray-600 text-lg leading-relaxed">
-            They use a Credit-Ready Aged Shelf Corporation—a legally formed corporation established years ago, fully structured for modern lender requirements.
-          </p>
-        </div>
       </div>
-    </div>
+    </section>
   );
 }
