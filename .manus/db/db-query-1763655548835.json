@@ -1,0 +1,9 @@
+{
+  "query": "CREATE TABLE IF NOT EXISTS salesReps (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  name VARCHAR(255) NOT NULL,\n  email VARCHAR(320) NOT NULL UNIQUE,\n  phone VARCHAR(32),\n  status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',\n  appointmentsHandled INT NOT NULL DEFAULT 0,\n  appointmentsCompleted INT NOT NULL DEFAULT 0,\n  conversionRate INT NOT NULL DEFAULT 0,\n  createdAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  updatedAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP\n)",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4NPL8YAmQ49aqo9.root --database G6WiGP3KTwTBex2VGT3SQt --execute CREATE TABLE IF NOT EXISTS salesReps (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  name VARCHAR(255) NOT NULL,\n  email VARCHAR(320) NOT NULL UNIQUE,\n  phone VARCHAR(32),\n  status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',\n  appointmentsHandled INT NOT NULL DEFAULT 0,\n  appointmentsCompleted INT NOT NULL DEFAULT 0,\n  conversionRate INT NOT NULL DEFAULT 0,\n  createdAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  updatedAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP\n)",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1585
+}

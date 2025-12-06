@@ -1,0 +1,139 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1763633180540,
+      "tag": "0000_wonderful_trish_tilby",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1763633289408,
+      "tag": "0001_yielding_the_twelve",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1763636684239,
+      "tag": "0002_freezing_blue_blade",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1763638098147,
+      "tag": "0003_aromatic_veda",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1763639360019,
+      "tag": "0004_polite_brother_voodoo",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1763641306914,
+      "tag": "0005_bouncy_radioactive_man",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1763642170734,
+      "tag": "0006_daily_blazing_skull",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "5",
+      "when": 1763643041386,
+      "tag": "0007_absurd_madame_web",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "5",
+      "when": 1763644766251,
+      "tag": "0008_overconfident_toro",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "5",
+      "when": 1763649935137,
+      "tag": "0009_brainy_colossus",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "5",
+      "when": 1763651797864,
+      "tag": "0010_careful_toro",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "5",
+      "when": 1763656148629,
+      "tag": "0011_white_alex_wilder",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "5",
+      "when": 1763661414640,
+      "tag": "0012_sweet_mongu",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "5",
+      "when": 1763671882198,
+      "tag": "0013_odd_hex",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "5",
+      "when": 1763698568536,
+      "tag": "0014_clever_sabretooth",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "5",
+      "when": 1763699834000,
+      "tag": "0015_young_junta",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "5",
+      "when": 1763700550760,
+      "tag": "0016_same_vulture",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "5",
+      "when": 1763763107072,
+      "tag": "0017_grey_dagger",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "5",
+      "when": 1764134323899,
+      "tag": "0018_careless_silver_samurai",
+      "breakpoints": true
+    }
+  ]
+}

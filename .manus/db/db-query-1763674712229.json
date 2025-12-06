@@ -1,0 +1,9 @@
+{
+  "query": "CREATE TABLE IF NOT EXISTS retention_campaigns (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  customer_email VARCHAR(255) NOT NULL,\n  customer_name VARCHAR(255),\n  last_booking_date DATE,\n  days_inactive INT,\n  campaign_stage VARCHAR(50) DEFAULT 'stage_1',\n  last_email_sent DATETIME,\n  discount_code VARCHAR(50),\n  status VARCHAR(50) DEFAULT 'active',\n  reactivated BOOLEAN DEFAULT FALSE,\n  reactivation_date DATETIME,\n  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,\n  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n  INDEX idx_customer_email (customer_email),\n  INDEX idx_status (status),\n  INDEX idx_campaign_stage (campaign_stage)\n)",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4NPL8YAmQ49aqo9.root --database G6WiGP3KTwTBex2VGT3SQt --execute CREATE TABLE IF NOT EXISTS retention_campaigns (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  customer_email VARCHAR(255) NOT NULL,\n  customer_name VARCHAR(255),\n  last_booking_date DATE,\n  days_inactive INT,\n  campaign_stage VARCHAR(50) DEFAULT 'stage_1',\n  last_email_sent DATETIME,\n  discount_code VARCHAR(50),\n  status VARCHAR(50) DEFAULT 'active',\n  reactivated BOOLEAN DEFAULT FALSE,\n  reactivation_date DATETIME,\n  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,\n  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n  INDEX idx_customer_email (customer_email),\n  INDEX idx_status (status),\n  INDEX idx_campaign_stage (campaign_stage)\n)",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 178
+}
