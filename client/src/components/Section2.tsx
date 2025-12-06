@@ -123,7 +123,7 @@ export default function Section2() {
                 src="/Background1@2x.png"
               />
 
-              <div className="mt-[-486px] w-[1077px] flex items-start pt-[68px] pb-[98px] pl-[109px] pr-[73px] box-border gap-[114px] bg-[url('/Background4@2x.png')] bg-cover bg-no-repeat bg-[top] max-w-full shrink-0 z-[1] mq975:gap-7 mq975:flex-wrap mq975:pl-[27px] mq975:pt-11 mq975:pb-16 mq975:box-border mq1500:gap-[57px] mq1500:pl-[54px] mq1500:pr-9 mq1500:box-border">
+              <div className="mt-[-486px] w-[1077px] flex items-start pt-[68px] pb-[98px] pl-[109px] pr-[73px] box-border gap-[114px] bg-[url('/Background10@2x.png')] bg-cover bg-no-repeat bg-[top] max-w-full shrink-0 z-[1] border-4 border-[#c9a961] rounded-2xl mq975:gap-7 mq975:flex-wrap mq975:pl-[27px] mq975:pt-11 mq975:pb-16 mq975:box-border mq1500:gap-[57px] mq1500:pl-[54px] mq1500:pr-9 mq1500:box-border">
                 <img
                   className="h-[477px] w-[1077px] relative object-cover hidden max-w-full shrink-0"
                   alt=""
@@ -204,7 +204,7 @@ export default function Section2() {
                   </div>
                 </section>
               </div>
-              <section className="self-stretch flex items-start pt-[105px] px-[70px] pb-[72px] box-border gap-[73px] bg-[url('/Background7@2x.png')] bg-cover bg-no-repeat bg-[top] max-w-full shrink-0 z-[1] text-left text-[38.1px] text-[#44423d] font-[Inter] mq450:pt-[68px] mq450:pb-[47px] mq450:box-border mq975:gap-[18px] mq975:flex-wrap mq1500:gap-9 mq1500:pl-[35px] mq1500:pr-[35px] mq1500:box-border">
+              <section className="self-stretch flex items-start pt-[105px] px-[70px] pb-[72px] box-border gap-[73px] bg-[url('/Background13@2x.png')] bg-cover bg-no-repeat bg-[top] max-w-full shrink-0 z-[1] border-4 border-[#c9a961] rounded-2xl text-left text-[38.1px] text-[#44423d] font-[Inter] mq450:pt-[68px] mq450:pb-[47px] mq450:box-border mq975:gap-[18px] mq975:flex-wrap mq1500:gap-9 mq1500:pl-[35px] mq1500:pr-[35px] mq1500:box-border">
                 <img
                   className="h-[440px] w-[1089px] relative object-cover hidden max-w-full shrink-0"
                   alt=""
