@@ -40,7 +40,7 @@ export default function Section2Redesigned() {
               {/* Feature 1 */}
               <div className="flex gap-4 items-start">
                 <div className="flex-shrink-0 mt-1">
-                  <img src="/icon-rocket.png" alt="Speed" className="w-10 h-10 md:w-12 md:h-12" />
+                  <img src="/Image29@2x.png" alt="Speed" className="w-10 h-10 md:w-12 md:h-12" />
                 </div>
                 <div>
                   <p className="text-white font-semibold text-base md:text-lg">
@@ -52,7 +52,7 @@ export default function Section2Redesigned() {
               {/* Feature 2 */}
               <div className="flex gap-4 items-start">
                 <div className="flex-shrink-0 mt-1">
-                  <img src="/icon-document.png" alt="Compliance" className="w-10 h-10 md:w-12 md:h-12" />
+                  <img src="/Image29@2x.png" alt="Compliance" className="w-10 h-10 md:w-12 md:h-12" />
                 </div>
                 <div>
                   <p className="text-white font-semibold text-base md:text-lg">
@@ -64,7 +64,7 @@ export default function Section2Redesigned() {
               {/* Feature 3 */}
               <div className="flex gap-4 items-start">
                 <div className="flex-shrink-0 mt-1">
-                  <img src="/icon-handshake.png" alt="Partnership" className="w-10 h-10 md:w-12 md:h-12" />
+                  <img src="/Image36@2x.png" alt="Partnership" className="w-10 h-10 md:w-12 md:h-12" />
                 </div>
                 <div>
                   <p className="text-white font-semibold text-base md:text-lg">
@@ -94,81 +94,59 @@ export default function Section2Redesigned() {
 
           {/* Right Column - Stat Cards */}
           <div className="space-y-6 lg:space-y-8">
-            {/* Card 1 - Traditional Wait (Red/White Card) */}
-            <div className="bg-white rounded-2xl p-6 md:p-8 shadow-2xl border-l-4 border-red-500 relative overflow-hidden">
-              <div className="absolute top-0 right-0 opacity-5">
-                <svg className="w-40 h-40" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1">
-                  <circle cx="50" cy="50" r="40" className="text-red-500" />
-                  <path d="M50 30V50M50 50L65 65" className="text-red-500" strokeLinecap="round" />
-                </svg>
-              </div>
-              <div className="relative z-10">
-                <div className="flex items-start justify-between mb-4">
-                  <div>
-                    <p className="text-gray-600 text-xs font-bold uppercase tracking-widest">TYPICAL WAIT</p>
-                    <h3 className="text-5xl md:text-6xl font-extrabold text-red-600 mt-2">2-3</h3>
-                    <p className="text-gray-800 text-lg font-bold">Years to qualify</p>
-                  </div>
-                  <img src="/icon-hourglass.png" alt="Time" className="w-12 h-12 md:w-14 md:h-14 opacity-60" />
+            {/* Card 1 - Traditional Wait */}
+            <div className="relative overflow-hidden rounded-3xl shadow-2xl h-56 md:h-64 border-4 border-[#c9a961]">
+              {/* Background Image */}
+              <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{backgroundImage: 'url(/Background10@2x.png)', backgroundPosition: 'center'}}></div>
+              
+              {/* Content */}
+              <div className="relative z-10 h-full flex flex-col justify-between p-6 md:p-8">
+                <div>
+                  <p className="text-white text-xs font-bold uppercase tracking-widest">TYPICAL WAIT</p>
+                  <h3 className="text-5xl md:text-6xl font-extrabold text-white mt-2">2-3</h3>
+                  <p className="text-white text-lg font-bold mt-1">Years to qualify</p>
                 </div>
-                <div className="space-y-2 text-sm text-gray-700 mt-4 border-t pt-4">
-                  <p className="font-bold text-gray-800">Traditional path: waiting for business history</p>
-                  <ul className="space-y-1 text-xs text-gray-600">
-                    <li>• Most lenders require 2-3 years of established business history</li>
-                    <li>• Your growth is limited by artificial time barriers, not creditworthiness</li>
-                  </ul>
+                <div className="space-y-1 text-xs text-white">
+                  <p className="font-semibold">Traditional path: waiting for business history</p>
+                  <p>Most lenders require 2-3 years of established business history</p>
                 </div>
               </div>
             </div>
 
-            {/* Card 2 - Instant (Green/Blue Card) */}
-            <div className="bg-gradient-to-br from-green-50 to-blue-50 rounded-2xl p-6 md:p-8 shadow-2xl border-l-4 border-green-500 relative overflow-hidden">
-              <div className="absolute top-0 right-0 opacity-5">
-                <svg className="w-40 h-40" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1">
-                  <path d="M30 70L50 30L70 70" className="text-green-500" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </div>
-              <div className="relative z-10">
-                <div className="flex items-start justify-between mb-4">
-                  <div>
-                    <p className="text-gray-600 text-xs font-bold uppercase tracking-widest">WITH SHELF CORP</p>
-                    <h3 className="text-5xl md:text-6xl font-extrabold text-green-600 mt-2 italic">INSTANT</h3>
-                    <p className="text-gray-800 text-lg font-bold">Time-in-business</p>
-                  </div>
-                  <img src="/icon-rocket.png" alt="Speed" className="w-12 h-12 md:w-14 md:h-14 opacity-60" />
+            {/* Card 2 - Instant with Shelf Corp */}
+            <div className="relative overflow-hidden rounded-3xl shadow-2xl h-56 md:h-64 border-4 border-[#c9a961]">
+              {/* Background Image */}
+              <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{backgroundImage: 'url(/Background10@2x.png)', backgroundPosition: 'center'}}></div>
+              
+              {/* Content */}
+              <div className="relative z-10 h-full flex flex-col justify-between p-6 md:p-8">
+                <div>
+                  <p className="text-white text-xs font-bold uppercase tracking-widest">WITH SHELF CORP</p>
+                  <h3 className="text-5xl md:text-6xl font-extrabold text-white mt-2 italic">INSTANT</h3>
+                  <p className="text-white text-lg font-bold mt-1">Time-in-business</p>
                 </div>
-                <div className="space-y-2 text-sm text-gray-700 mt-4 border-t pt-4">
-                  <p className="font-bold text-gray-800">Credit-Ready solution: ready from day one</p>
-                  <ul className="space-y-1 text-xs text-gray-600">
-                    <li>• Established years ago with clean business history</li>
-                    <li>• Apply for funding on day one with full credibility</li>
-                  </ul>
+                <div className="space-y-1 text-xs text-white">
+                  <p className="font-semibold">Credit-Ready solution: ready from day one</p>
+                  <p>Established years ago with clean business history</p>
                 </div>
               </div>
             </div>
 
-            {/* Card 3 - Approval Odds (Gold Border Card) */}
-            <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-6 md:p-8 shadow-2xl border-2 border-[#c9a961] relative overflow-hidden">
-              <div className="absolute top-0 right-0 opacity-10">
-                <svg className="w-40 h-40" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1">
-                  <path d="M30 60L45 75L70 35" className="text-[#c9a961]" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </div>
-              <div className="relative z-10">
-                <div className="flex items-start justify-between mb-4">
-                  <div>
-                    <p className="text-[#c9a961] text-xs font-bold uppercase tracking-widest">APPROVAL RATE</p>
-                    <h3 className="text-4xl md:text-5xl font-extrabold text-white mt-2">80%+</h3>
-                    <p className="text-white text-lg font-bold">With proper structure</p>
-                  </div>
-                  <img src="/icon-checkmark-circle.png" alt="Approval" className="w-12 h-12 md:w-14 md:h-14 opacity-70" />
+            {/* Card 3 - Approval Rate */}
+            <div className="relative overflow-hidden rounded-3xl shadow-2xl h-56 md:h-64 border-4 border-[#c9a961]">
+              {/* Background Image with Gold Border Effect */}
+              <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{backgroundImage: 'url(/Background13@2x.png)', backgroundPosition: 'center'}}></div>
+              
+              {/* Content */}
+              <div className="relative z-10 h-full flex flex-col justify-between p-6 md:p-8">
+                <div>
+                  <p className="text-white text-xs font-bold uppercase tracking-widest">APPROVAL RATE</p>
+                  <h3 className="text-5xl md:text-6xl font-extrabold text-white mt-2">80%+</h3>
+                  <p className="text-white text-lg font-bold mt-1">With proper structure</p>
                 </div>
-                <div className="space-y-2 text-sm text-gray-300 mt-4 border-t border-slate-700 pt-4">
-                  <p className="font-bold text-white">Lenders approve credit-ready corporations</p>
-                  <ul className="space-y-1 text-xs text-gray-400">
-                    <li>• Proper structure signals credibility and reduces risk</li>
-                    <li>• Improves approval odds from 5% to 80%+ dramatically</li>
-                  </ul>
+                <div className="space-y-1 text-xs text-white">
+                  <p className="font-semibold">Lenders approve credit-ready corporations</p>
+                  <p>Improves approval odds dramatically with proper structure</p>
                 </div>
               </div>
             </div>
