@@ -1,8 +1,0 @@
-{
-  "query": "ALTER TABLE salesReps ADD COLUMN slug VARCHAR(100) UNIQUE;",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4NPL8YAmQ49aqo9.root --database G6WiGP3KTwTBex2VGT3SQt --execute ALTER TABLE salesReps ADD COLUMN slug VARCHAR(100) UNIQUE;",
-  "returncode": 1,
-  "logs": [
-    "ERROR 8200 (HY000) at line 1: unsupported add column 'slug' constraint UNIQUE KEY when altering 'G6WiGP3KTwTBex2VGT3SQt.salesReps'"
-  ]
-}

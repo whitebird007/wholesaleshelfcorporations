@@ -1,9 +1,0 @@
-{
-  "query": "CREATE TABLE IF NOT EXISTS campaign_analytics (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  campaign_stage VARCHAR(50) NOT NULL,\n  period_start DATE NOT NULL,\n  period_end DATE NOT NULL,\n  emails_sent INT DEFAULT 0,\n  emails_opened INT DEFAULT 0,\n  emails_clicked INT DEFAULT 0,\n  reactivations INT DEFAULT 0,\n  revenue_generated INT DEFAULT 0,\n  discount_codes_used INT DEFAULT 0,\n  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,\n  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n  INDEX idx_period (period_start, period_end),\n  INDEX idx_campaign_stage (campaign_stage)\n)",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4NPL8YAmQ49aqo9.root --database G6WiGP3KTwTBex2VGT3SQt --execute CREATE TABLE IF NOT EXISTS campaign_analytics (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  campaign_stage VARCHAR(50) NOT NULL,\n  period_start DATE NOT NULL,\n  period_end DATE NOT NULL,\n  emails_sent INT DEFAULT 0,\n  emails_opened INT DEFAULT 0,\n  emails_clicked INT DEFAULT 0,\n  reactivations INT DEFAULT 0,\n  revenue_generated INT DEFAULT 0,\n  discount_codes_used INT DEFAULT 0,\n  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,\n  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n  INDEX idx_period (period_start, period_end),\n  INDEX idx_campaign_stage (campaign_stage)\n)",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 204
-}

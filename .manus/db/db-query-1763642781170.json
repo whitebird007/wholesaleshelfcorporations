@@ -1,9 +1,0 @@
-{
-  "query": "CREATE TABLE smsFollowUpCampaigns (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  reservationId INT NOT NULL,\n  customerPhone VARCHAR(32) NOT NULL,\n  customerName VARCHAR(255) NOT NULL,\n  customerEmail VARCHAR(320) NOT NULL,\n  campaignType ENUM('7day_followup', '30day_engagement', 'custom') NOT NULL,\n  messageTemplate TEXT NOT NULL,\n  scheduledFor TIMESTAMP NOT NULL,\n  status ENUM('pending', 'sent', 'failed', 'cancelled') DEFAULT 'pending' NOT NULL,\n  sentAt TIMESTAMP NULL,\n  errorMessage TEXT NULL,\n  createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,\n  updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP NOT NULL\n)",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4NPL8YAmQ49aqo9.root --database G6WiGP3KTwTBex2VGT3SQt --execute CREATE TABLE smsFollowUpCampaigns (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  reservationId INT NOT NULL,\n  customerPhone VARCHAR(32) NOT NULL,\n  customerName VARCHAR(255) NOT NULL,\n  customerEmail VARCHAR(320) NOT NULL,\n  campaignType ENUM('7day_followup', '30day_engagement', 'custom') NOT NULL,\n  messageTemplate TEXT NOT NULL,\n  scheduledFor TIMESTAMP NOT NULL,\n  status ENUM('pending', 'sent', 'failed', 'cancelled') DEFAULT 'pending' NOT NULL,\n  sentAt TIMESTAMP NULL,\n  errorMessage TEXT NULL,\n  createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,\n  updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP NOT NULL\n)",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 1563
-}

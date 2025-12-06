@@ -1,2 +1,0 @@
-ALTER TABLE `emailTemplateSettings` MODIFY COLUMN `reservationGreeting` varchar(500) NOT NULL DEFAULT 'Thank you for reserving a corporation with us!';--> statement-breakpoint
-ALTER TABLE `emailTemplateSettings` MODIFY COLUMN `analysisGreeting` varchar(500) NOT NULL DEFAULT 'Thank you for your interest in our services!';

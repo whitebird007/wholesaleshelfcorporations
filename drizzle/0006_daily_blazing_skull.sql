@@ -1,1 +1,0 @@
-ALTER TABLE `reservations` ADD `smsNotificationsEnabled` boolean DEFAULT true;

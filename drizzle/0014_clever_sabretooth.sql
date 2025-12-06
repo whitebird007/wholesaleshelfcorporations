@@ -1,1 +1,0 @@
-ALTER TABLE `salesReps` ADD `leadAllocationPercentage` int DEFAULT 0 NOT NULL;

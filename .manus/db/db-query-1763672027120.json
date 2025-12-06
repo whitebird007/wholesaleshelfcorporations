@@ -1,9 +1,0 @@
-{
-  "query": "CREATE TABLE IF NOT EXISTS `referrals` (\n  `id` int AUTO_INCREMENT NOT NULL,\n  `referrerId` int NOT NULL,\n  `referrerEmail` varchar(320) NOT NULL,\n  `referrerName` varchar(255) NOT NULL,\n  `referredCustomerEmail` varchar(320) NOT NULL,\n  `referredCustomerName` varchar(255) NOT NULL,\n  `referralCode` varchar(20) NOT NULL,\n  `status` enum('pending','completed','rewarded') NOT NULL DEFAULT 'pending',\n  `bonusPoints` int NOT NULL DEFAULT 0,\n  `bonusAmount` int NOT NULL DEFAULT 0,\n  `rewardedAt` timestamp,\n  `createdAt` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `completedAt` timestamp,\n  CONSTRAINT `referrals_id` PRIMARY KEY(`id`)\n)",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 4NPL8YAmQ49aqo9.root --database G6WiGP3KTwTBex2VGT3SQt --execute CREATE TABLE IF NOT EXISTS `referrals` (\n  `id` int AUTO_INCREMENT NOT NULL,\n  `referrerId` int NOT NULL,\n  `referrerEmail` varchar(320) NOT NULL,\n  `referrerName` varchar(255) NOT NULL,\n  `referredCustomerEmail` varchar(320) NOT NULL,\n  `referredCustomerName` varchar(255) NOT NULL,\n  `referralCode` varchar(20) NOT NULL,\n  `status` enum('pending','completed','rewarded') NOT NULL DEFAULT 'pending',\n  `bonusPoints` int NOT NULL DEFAULT 0,\n  `bonusAmount` int NOT NULL DEFAULT 0,\n  `rewardedAt` timestamp,\n  `createdAt` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `completedAt` timestamp,\n  CONSTRAINT `referrals_id` PRIMARY KEY(`id`)\n)",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 204
-}
